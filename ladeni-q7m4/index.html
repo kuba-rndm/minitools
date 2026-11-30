@@ -254,7 +254,7 @@ table.cmp td.q { color: var(--ink2); width: 200px; }
   var HOW = 'Klepnutí = líbí, druhé klepnutí = nejlepší, ✕ = líbí se nejmíň.';
 
   /* --- state, drafts, saving --- */
-  function blank() { return { dump: { slova: '', veta: '', hodnoty: '', dalsi: '' }, r: {}, one: {}, map: { me: null, them: null }, lim: {} }; }
+  function blank() { return { dump: { slova: '', veta: '', hodnoty: '', dalsi: '', rozbite: '', bojim: '', proc: '' }, r: {}, one: {}, map: { me: null, them: null }, lim: {} }; }
   var S = { id: null, name: '', step: 0, a: blank(), notes: {}, status: 'draft', view: 'flow', saving: '', remote: null };
   function newId() { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '', i; for (i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -332,7 +332,9 @@ table.cmp td.q { color: var(--ink2); width: 200px; }
   function body(st) {
     var a = S.a, h = '';
     if (st.id === 'dump') {
-      h += '<div class="dump">' + field('slova', 'Tři slova, která vás napadnou u FITKOVA', a.dump.slova, true) + field('veta', 'FITKOV jednou větou', a.dump.veta, true) + field('hodnoty', 'Na čem vám nejvíc záleží', a.dump.hodnoty, true) + field('dalsi', 'Cokoli dalšího, co nám chcete říct', a.dump.dalsi, true) + '</div>';
+      h += '<div class="dump">' + field('slova', 'Tři slova, která vás napadnou u FITKOVA', a.dump.slova, true) + field('veta', 'FITKOV jednou větou', a.dump.veta, true) + field('hodnoty', 'Na čem vám nejvíc záleží', a.dump.hodnoty, true) + field('dalsi', 'Cokoli dalšího, co nám chcete říct', a.dump.dalsi, true) + '</div>' +
+        '<h3 style="margin-top:10px">Tři otázky na rovinu</h3><p class="how">Odpovídá každý sám. Ostatní vaše odpovědi neuvidí, dohromady je dáváme my.</p>' +
+        '<div class="dump" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:end">' + field('rozbite', 'Co je na fitkách rozbité, a všichni to berou jako normální?', a.dump.rozbite, true) + field('bojim', 'Na co se bojíte zeptat budoucích členů?', a.dump.bojim, true) + field('proc', 'Proč si FITKOV zaslouží existovat? Co by Berounu chybělo, kdyby nebyl?', a.dump.proc, true) + '</div>';
     } else if (st.id === 'pos') {
       h += qHead('Která věta je FITKOV?', 'pos') + '<p class="how">' + HOW + '</p>' + rateGrid('pos', POS, function (o) { return '<span class="txt">' + esc(o[1]) + '</span>'; }, { cls: 'quote', min: '300px' });
     } else if (st.id === 'mapa') {
@@ -376,6 +378,7 @@ table.cmp td.q { color: var(--ink2); width: 200px; }
     var id = function (x) { return x; }, r = [];
     var d = a.dump || {};
     if (d.slova) r.push(['Tři slova', d.slova]); if (d.veta) r.push(['Jednou větou', d.veta]); if (d.hodnoty) r.push(['Záleží jim na', d.hodnoty]); if (d.dalsi) r.push(['Další', d.dalsi]);
+    if (d.rozbite) r.push(['Co je rozbité', d.rozbite]); if (d.bojim) r.push(['Bojí se zeptat', d.bojim]); if (d.proc) r.push(['Proč existovat', d.proc]);
     r.push(['FITKOV je', rateRow(a, 'pos', function (k) { return lab(POS, k); })]);
     r.push(['Mapa', mapRow(a)]);
     r.push(['Pro koho', rateRow(a, 'who', function (k) { return lab(WHO, k); })]);
