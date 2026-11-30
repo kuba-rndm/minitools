@@ -165,7 +165,7 @@ table.cmp td.q { color: var(--ink2); width: 200px; }
 (function () {
   /* Answers go to Kuba's Google Sheet through an Apps Script web app (no account needed).
      Inside claude.ai the artifact db is used too. Without either, the copy fallback shows. */
-  var SUBMIT_URL = '__SUBMIT_URL__';
+  var SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbwKhY8n47d0F1w7Z0YzsKq9ZhP2HLDBC9UQRRr_7VIvD3_IxhyRZwAaDnwu8V54G2-e/exec';
   if (SUBMIT_URL.indexOf('__') === 0) SUBMIT_URL = '';
   var COL = 'responses_v4', MAILTO = 'me@kubanovak.cz';
   var $app = document.getElementById('app');
