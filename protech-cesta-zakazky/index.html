@@ -1,0 +1,423 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><base target="_blank"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
+<script>window.SAVE_URL="https://script.google.com/macros/s/AKfycbyzyUJ43bCrYQZXkkZKETEDCE0sQoeHSn1O8U1CnCoyspwnJ8XJDJKjdMPqWSD746Xx/exec";</script>
+<title>Protech: cesta zakázky</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: technical drawing. Swimlane map left, detail card right; phase and scenario controls above the map. */
+:root{--bg:#F6F3EC;--card:#FFFFFF;--ink:#253A6E;--ink2:#4A5E92;--muted:#5B6788;--line:#D9DCE4;--sun:#F89D0E;--tint:#FDE6C2;--gate:#253A6E;--gate-ink:#FFFFFF;
+--f:'Carlito',Calibri,'Segoe UI',sans-serif;--m:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A31;--card:#1A2441;--ink:#E8ECF7;--ink2:#B9C4E2;--muted:#9BA6C6;--line:#34406A;--sun:#F89D0E;--tint:#5A431A;--gate:#C9D4F5;--gate-ink:#121A31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121A31;--card:#1A2441;--ink:#E8ECF7;--ink2:#B9C4E2;--muted:#9BA6C6;--line:#34406A;--sun:#F89D0E;--tint:#5A431A;--gate:#C9D4F5;--gate-ink:#121A31;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 var(--f);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 60px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-size:40px;line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:26px;margin:44px 0 10px}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;border-left:14px solid var(--sun);padding-left:8px;margin-bottom:12px}
+p{margin:0 0 8px;max-width:70ch}
+.sub{color:var(--ink2);font-size:19px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.bar b{font-size:14px;letter-spacing:.1em;text-transform:uppercase;min-width:92px}
+button{font:700 16px var(--f);color:var(--ink);background:var(--card);border:1.5px solid var(--line);padding:7px 13px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed="true"]{background:var(--gate);color:var(--gate-ink);border-color:var(--gate)}
+button:focus-visible,g.n:focus-visible rect,g.n:focus-visible polygon{outline:3px solid var(--sun);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font:13px var(--m);color:var(--muted);margin:8px 0 14px}
+.legend span{display:flex;align-items:center;gap:7px}
+.k{width:30px;height:16px;border:1.5px solid var(--ink);background:var(--card);display:inline-block}
+.k.w{background:var(--sun);border-color:var(--sun)}.k.pt{background:var(--tint);border-color:var(--sun)}.k.gap{border-style:dashed}.k.sy{border:1.5px dotted var(--muted)}.k.gt{background:var(--gate);border-color:var(--gate)}
+.k.dc{clip-path:polygon(18% 0,82% 0,100% 50%,82% 100%,18% 100%,0 50%);background:var(--ink2);border:0}
+.k.lp{border:0;border-top:2.5px dashed var(--sun);height:0;background:none}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.scroll{overflow-x:auto;background:var(--card);border:1.5px solid var(--line)}
+svg.map{display:block;width:100%;min-width:1040px;height:auto}
+.lane{fill:var(--ink);font:700 15px var(--f);letter-spacing:.08em;text-transform:uppercase}
+.laneline{stroke:var(--line);stroke-width:1}
+g.n{cursor:pointer}
+g.n .s{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+g.n text{fill:var(--ink);font:400 14.5px var(--f);text-anchor:middle;pointer-events:none}
+g.n.w .s{fill:var(--sun);stroke:var(--sun)}
+g.n.w text{fill:#1B2A55;font-weight:700}
+g.n.pt .s{fill:var(--tint);stroke:var(--sun);stroke-width:2.5}
+g.n.sys .s{fill:transparent;stroke:var(--muted);stroke-dasharray:2 3}
+g.n.sys text{fill:var(--muted);font-size:13.5px}
+g.n.extra .s{opacity:.55}
+.band{fill:var(--bg);opacity:.9}.bandt{fill:var(--ink);font:700 14.5px var(--f);letter-spacing:.12em;text-transform:uppercase}
+.core{fill:var(--sun)}.syszone{fill:var(--bg);opacity:.55}
+.note{background:var(--card);border:1.5px solid var(--sun);padding:10px 14px;max-width:96ch}
+g.n.gap .s{stroke-dasharray:6 4}
+g.n.dec .s{fill:var(--card);stroke:var(--ink2);stroke-width:2.5}
+g.n.gate .s{fill:var(--gate);stroke:var(--gate)}
+g.n.gate text{fill:var(--gate-ink);font-weight:700}
+g.n.sel .s{stroke:var(--sun);stroke-width:4;stroke-dasharray:none}
+g.n,.e{transition:opacity .2s}
+.dim{opacity:.16}
+.e path{fill:none;stroke:var(--muted);stroke-width:1.4}
+.e text{fill:var(--muted);font:12px var(--m);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.e.loop path{stroke:var(--sun);stroke-width:2.4;stroke-dasharray:7 5}
+.e.loop text{fill:var(--ink)}
+.e.loop circle{fill:var(--sun)}
+.e.loop .l{fill:#253A6E;stroke:none;font:700 14px var(--f);text-anchor:middle}
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);background:var(--card);border:1.5px solid var(--ink);padding:16px 18px;max-height:calc(100vh - 24px);overflow:auto}
+aside h3{margin:0 0 8px;font-size:23px;line-height:1.15}
+aside .tag{font:12px var(--m);color:var(--muted);margin-bottom:6px}
+dl{margin:0}dt{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-top:11px}dd{margin:2px 0 0}
+.ask{background:var(--tint);padding:8px 10px;margin-top:12px}
+.nav{display:flex;gap:8px;margin-top:14px;align-items:center;font:13px var(--m)}
+.close{display:none}
+g.n rect.nb{fill:var(--ink);stroke:var(--card);stroke-width:1.5;stroke-dasharray:none}
+g.n text.nt{fill:var(--card);font:500 11.5px var(--m)}
+.cb circle{fill:var(--sun);stroke:var(--card);stroke-width:2}.cb text{fill:#1B2A55!important;font:700 13px var(--f)!important}
+.cmt{border-top:2px solid var(--ink);margin-top:16px;padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.cmt label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cmt input,.cmt textarea{font:16px var(--f);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);padding:7px 9px;width:100%}
+.cmt input:focus,.cmt textarea:focus{outline:3px solid var(--sun);outline-offset:1px}
+.cm{border-bottom:1px solid var(--line);padding:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmh{font:12px var(--m);color:var(--muted);margin:0}
+.cyc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;padding:0;list-style:none;margin:0}
+.cyc li{background:var(--card);border:1.5px solid var(--line);padding:12px 14px}
+.cyc .id{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sun);color:#253A6E;font-weight:700;margin-right:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.opts article{background:var(--card);border:1.5px solid var(--line);padding:14px 16px;min-width:0}
+.opts article.rec{border:2.5px solid var(--sun)}
+.opts h3{margin:0 0 6px;font-size:22px}.opts h3 span{display:block;font:500 12px var(--m);color:var(--muted)}
+.opts dt,.h3{margin-top:10px}.opts dt{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}.opts dd{margin:1px 0 0}
+.h3{font-size:21px;margin:24px 0 8px}
+svg.arch{display:block;width:100%;min-width:860px;height:auto}
+.arch .bx rect{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.arch .hub rect{stroke-width:3}.arch .ok rect{fill:var(--tint);stroke:var(--sun);stroke-width:2.5}
+.arch text{fill:var(--ink);font:15px var(--f);text-anchor:middle}.arch text.b{font-weight:700;font-size:18px}
+.arch .at{fill:var(--muted);font:12px var(--m)}.arch .al{fill:none;stroke:var(--muted);stroke-width:1.5}.arch .mk{fill:var(--muted)}
+a{color:var(--ink)}.facts{font-size:15px;color:var(--muted);max-width:100ch}.facts a{color:var(--ink2)}
+.tune{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:24px;align-items:center}
+.tune svg{width:100%;height:auto}
+.tune rect{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.tune text{fill:var(--ink);font:15px var(--f);text-anchor:middle}
+.tune .a{fill:none;stroke:var(--sun);stroke-width:2.6}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:460px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top}th{font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+footer{font:13px var(--m);color:var(--muted);margin-top:36px}
+@media (max-width:1180px){
+ .main{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;top:auto;left:0;right:0;bottom:0;max-height:46vh;z-index:5;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ aside.off{display:none}.close{display:inline-block;float:right}
+}
+@media (max-width:860px){.tune{grid-template-columns:minmax(0,1fr)}h1{font-size:32px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<div class="eyebrow">Protech Solar · pracovní návrh 30. 11. 2026</div>
+<h1>Cesta zakázky: obchodní proces a napojení</h1>
+<p class="sub">FVE na rodinný dům od poptávky po předání. Jádro je první specifikace a obchodní nabídka. Kroky jsou očíslované. Klikni na krok, přečti si ho a napiš k němu komentář. Nic z toho ještě není schválené.</p>
+<p class="note"><b>Dnes funguje základ:</b> údaje z poptávky, plánek střechy, výkresy, prezentace a její kontrola. Vyzkoušené na zakázkách na jednom účtu, u kolegy ještě ne. Cena, sestava, Raynet, Drive a hlídání obchodu zatím nefungují. Montážní karta funguje, ale teď je navíc.</p>
+
+<div class="bar" id="vwbar"><b>Vrstva</b></div>
+<div class="bar" id="phbar"><b>Fáze</b></div>
+<div class="bar" id="scbar"><b>Scénář</b></div>
+<div class="legend">
+ <span><i class="k w"></i>✓ dnes funguje</span><span><i class="k pt"></i>◐ funguje zčásti</span><span><i class="k"></i>dělá člověk</span><span><i class="k gap"></i>postavit</span><span><i class="k sy"></i>zápis do systému (nenapojeno)</span>
+ <span><i class="k dc"></i>rozhodnutí</span><span><i class="k gt"></i>brána (B)</span><span><i class="k lp"></i>cyklus A až H</span>
+</div>
+
+<div class="main">
+ <div class="scroll" id="scroll"><svg class="map" id="map" role="group" aria-label="Mapa procesu nabídky v pěti drahách"></svg></div>
+ <aside id="panel" aria-live="polite"></aside>
+</div>
+
+<h2>Osm cyklů v procesu</h2>
+<p>Tady se bude točit nejvíc času. U každého cyklu je potřeba vědět, kdo ho ukončí.</p>
+<ul class="cyc" id="cycles"></ul>
+
+<h2>Jak to postavit</h2>
+<p>Mapa je stejná pro všechny tři cesty. Liší se tím, kde proces běží.</p>
+<div class="opts">
+ <article><h3>A · Skill v Claude</h3><p>Dnešní stav rozšířený o pravidla obchodu.</p><dl><dt>Účet Claude u kolegy</dt><dd>ano</dd><dt>Spustí se samo</dt><dd>ne, kolega musí zadat úkol</dd><dt>Raynet a Drive</dt><dd>přes konektory v jeho účtu</dd><dt>Kreslení střechy</dt><dd>dnes funguje zde</dd><dt>K čemu</dt><dd>ladit pravidla na zakázkách hned</dd></dl></article>
+ <article><h3>B · Appka z artefaktu</h3><p>Webová stránka v Claude se sdílenou databází, dotazy na Claude a konektory.</p><dl><dt>Účet Claude u kolegy</dt><dd>ano; konektory běží pod jeho přihlášením a jen lidem z organizace</dd><dt>Spustí se samo</dt><dd>počítám, že ne: jde o stránku, která pracuje, když ji někdo otevře</dd><dt>Raynet a Drive</dt><dd>Drive a Gmail přes konektory; Raynet jako vlastní konektor jsme nezkoušeli</dd><dt>Kreslení střechy</dt><dd>skripty v Pythonu ve stránce neběží</dd><dt>K čemu</dt><dd>rychlý klikací prototyp obchodní obrazovky</dd></dl></article>
+ <article class="rec"><h3>C · Samostatný workflow <span>doporučuju jako cíl</span></h3><p>Procesy běží na firemním účtu a serveru. AI se volá přes API.</p><dl><dt>Účet Claude u kolegy</dt><dd>ne; firma má API klíč a platí spotřebu</dd><dt>Spustí se samo</dt><dd>ano: nová poptávka, změna fáze, termín</dd><dt>Raynet a Drive</dt><dd>přes jejich API</dd><dt>Kreslení střechy</dt><dd>skripty skillu jako služba; prostředí je potřeba ověřit</dd><dt>Cena za to</dt><dd>vývoj, provoz, přihlášení, někdo to musí udržovat</dd></dl></article>
+</div>
+
+<h3 class="h3">Cílová stavba varianty C (návrh)</h3>
+<div class="scroll"><svg class="arch" viewBox="0 0 1180 440" role="img" aria-label="Zdroje poptávek vstupují do workflow. Raynet drží stav zakázky, Drive soubory, tabulka ceník. Workflow volá AI službu se skripty skillu. Člověk schvaluje na jednoduché stránce, potom odchází e-mail.">
+ <defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+ <path class="al" d="M190 220 H420" marker-end="url(#aa)"/><text class="at" x="305" y="210">nová poptávka</text>
+ <path class="al" d="M470 170 V100" marker-start="url(#aa)" marker-end="url(#aa)"/><path class="al" d="M590 170 V100" marker-start="url(#aa)" marker-end="url(#aa)"/><path class="al" d="M710 170 V100" marker-start="url(#aa)"/>
+ <path class="al" d="M760 220 H920" marker-start="url(#aa)" marker-end="url(#aa)"/><text class="at" x="840" y="210">úkol a výsledek</text>
+ <path class="al" d="M590 270 V340" marker-start="url(#aa)" marker-end="url(#aa)"/><text class="at" x="700" y="312">brány B1, B3, B4</text>
+ <path class="al" d="M420 380 H190" marker-end="url(#aa)"/><text class="at" x="305" y="370">odešle člověk</text>
+ <g class="bx"><rect x="20" y="180" width="170" height="80"/><text x="105" y="213">Web, e-mail,</text><text x="105" y="235">doporučení, servery</text></g>
+ <g class="bx"><rect x="390" y="30" width="150" height="70"/><text class="b" x="465" y="60">Raynet</text><text x="465" y="82">stav, úkoly, verze</text></g>
+ <g class="bx"><rect x="548" y="30" width="140" height="70"/><text class="b" x="618" y="60">Google Drive</text><text x="618" y="82">soubory, PDF</text></g>
+ <g class="bx"><rect x="696" y="30" width="150" height="70"/><text class="b" x="771" y="60">Ceník a sestavy</text><text x="771" y="82">tabulka Protechu</text></g>
+ <g class="bx hub"><rect x="420" y="170" width="340" height="100"/><text class="b" x="590" y="208">Workflow</text><text x="590" y="232">pravidla, brány, termíny</text><text x="590" y="252">(Make, n8n nebo vlastní služba: neověřeno)</text></g>
+ <g class="bx ok"><rect x="920" y="170" width="240" height="100"/><text class="b" x="1040" y="204">AI služba</text><text x="1040" y="228">Claude přes API + skripty</text><text x="1040" y="250">plánek, nabídka, kontrola</text></g>
+ <g class="bx"><rect x="420" y="340" width="340" height="80"/><text class="b" x="590" y="372">Stránka pro schválení</text><text x="590" y="396">potvrdit plánek, projít nabídku</text></g>
+ <g class="bx"><rect x="20" y="340" width="170" height="80"/><text x="105" y="376">Zákazník</text><text x="105" y="398">PDF a e-mail</text></g>
+</svg></div>
+<p><b>Postup:</b> nejdřív ustálit proces a data na tom, co dnes funguje (A). Obchodní obrazovku jde mezitím vyzkoušet jako prototyp (B). Automatizovat po fázích rovnou do C, aby se nic nestavělo dvakrát: pravidla, šablony a skripty se přenesou.</p>
+<p class="facts">Raynet: veřejné <a href="https://app.swaggerhub.com/apis/raynet/raynet-crm_api/2.0.0">REST API</a> s obchodními případy a nabídkami; <a href="https://support.raynetcrm.com/hc/en-us/articles/115004813266-Where-can-I-find-the-API-documentation">přístup k API</a> a <a href="https://raynetcrm.com/blog/mcp-server-raynet/">MCP server</a> uvádí pro tarify Professional, Ultimate a Enterprise (z vyhledávání a blogu, tarif Protechu neznáme). Webhooky popisuje jen <a href="https://github.com/wpify/raynet-sdk/blob/main/docs/Api/WebhookApi.md">komunitní SDK</a>, události je potřeba ověřit. Nic z toho jsme nevyzkoušeli.</p>
+
+<h2>Smyčka ladění</h2>
+<div class="tune">
+ <svg viewBox="0 0 520 380" role="img" aria-label="Zkusit na zakázce, zapsat kde to drhlo, zařadit příčinu, opravit na jednom místě, přehrát stejnou zakázku">
+  <defs><marker id="ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F89D0E"/></marker></defs>
+  <path class="a" d="M350 44 Q440 60 440 128" marker-end="url(#ta)"/><path class="a" d="M440 196 Q440 270 392 300" marker-end="url(#ta)"/>
+  <path class="a" d="M290 330 L232 330" marker-end="url(#ta)"/><path class="a" d="M128 300 Q80 270 80 196" marker-end="url(#ta)"/><path class="a" d="M80 128 Q80 60 170 44" marker-end="url(#ta)"/>
+  <rect x="172" y="16" width="176" height="58"/><text x="260" y="41">1 · Zkus fázi</text><text x="260" y="61">na jedné zakázce</text>
+  <rect x="352" y="132" width="164" height="58"/><text x="434" y="157">2 · Zapiš,</text><text x="434" y="177">kde to drhlo</text>
+  <rect x="294" y="302" width="172" height="58"/><text x="380" y="327">3 · Zařaď</text><text x="380" y="347">příčinu</text>
+  <rect x="54" y="302" width="172" height="58"/><text x="140" y="327">4 · Oprav na</text><text x="140" y="347">jednom místě</text>
+  <rect x="4" y="132" width="164" height="58"/><text x="86" y="157">5 · Přehraj stejnou</text><text x="86" y="177">zakázku</text>
+  <text x="260" y="168" style="font-weight:700">Hotovo: 3 zakázky po sobě</text><text x="260" y="190" style="font-weight:700">bez věcné chyby (návrh)</text>
+ </svg>
+ <div class="tbl"><table>
+  <tr><th>Příčina</th><th>Opraví se kde</th><th>Kdo (návrh)</th></tr>
+  <tr><td>Chyběl vstup</td><td>seznam podkladů, zpráva zákazníkovi</td><td>kolega</td></tr>
+  <tr><td>Špatná cena nebo sestava</td><td>ceník, katalog sestav</td><td>obchod, technik</td></tr>
+  <tr><td>Chybí pravidlo o střeše nebo elektru</td><td>pravidla nástroje</td><td>technik řekne, správce zapíše</td></tr>
+  <tr><td>Špatný text nebo slide</td><td>šablona, ne jedna nabídka</td><td>správce</td></tr>
+  <tr><td>Chyba nástroje</td><td>skill, potom nová verze na účtech</td><td>správce</td></tr>
+  <tr><td>Nikdo nevěděl, kdo rozhoduje</td><td>pravidlo schvalování</td><td>vedení</td></tr>
+ </table></div>
+</div>
+<footer>Zdroje: návrh procesu obchodníka (26. 11.), infografika L1 až L3, skill strecha-fve. Kdo co schvaluje a lhůty jsou návrh. Zkušební zakázka je bez jména a adresy.</footer>
+</div>
+
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg', X0=46, RH=84, Y0=62, NW=170, NH=56, BH=40;
+var LWS=[190,190,190,190,176,196], LX=[X0]; LWS.forEach(function(w,i){LX[i+1]=LX[i]+w});
+var W=LX[6]+10;
+var lanes=['Zákazník','Obchod','AI a automatika','Technik, vedení','Raynet','Drive a nástroje'];
+var STAGES=[[0,'1 · Poptávka a kvalifikace'],[5,'2 · První specifikace',1],[12,'3 · Obchodní nabídka',1],[18,'4 · Jednání a follow-up'],[20,'5 · Zaměření, podpis, předání'],[24,'6 · Realizace a řízení']];
+var ROWS=26;
+function bandsBefore(r){return STAGES.filter(function(s){return s[0]<=r}).length}
+function unit(r){return r<=4?r:r<5?5:r+1}
+function top_(r){return Y0+RH*unit(r)+BH*bandsBefore(r)}
+var H=top_(ROWS-1)+RH;
+function cx(l){return LX[l]+LWS[l]/2} function cy(r){return top_(r)+NH/2+8}
+/* id:[lane,row,class,[lines],[pieces],{who,i,o,g,no,now,ask}] ; classes: w works, pt partly, '' human, gap to build, dec, gate */
+var N={
+popt:[0,0,'',['Poptávka: web,','mail, doporučení'],[1],{who:'zákazník',now:'Zdroje podle infografiky: e-mail a poptávkové servery, webový formulář, doporučení.'}],
+zal:[2,0,'gap',['Založí případ','a složku'],[1],{who:'automatika, obchod zkontroluje',i:'nová zpráva nebo formulář',o:'obchodní případ, složka ze šablony, přiřazený obchodník',now:'Dnes ručně.'}],
+vyt:[2,1,'w',['✓ Vytěží údaje,','vypíše, co chybí'],[1],{who:'AI nástroj',i:'text poptávky a přílohy; znovu po každém nahrání v dotazníku',o:'co víme, co chybí, rozpory',now:'Funguje, když text a přílohy vloží člověk. Samo ze schránky ne.'}],
+d1:[1,2,'dec',['Náš zákazník?','Segment, priorita'],[0,1],{who:'obchod',g:'V pilotu FVE na rodinný dům.',no:'SVJ, firma a nabíjení jdou zatím dnešním postupem, nebo slušné odmítnutí.',ask:'Podle čeho se dává priorita?'}],
+mimo:[2,2,'',['Jiná cesta, nebo','slušné odmítnutí'],[0],{who:'obchod'}],
+kont:[1,3,'pt',['◐ První kontakt,','tahák k hovoru'],[1],{who:'obchod',o:'zapsaný hovor a další krok',now:'AI umí připravit tahák a koncept zprávy. Pevný postup a zápis zpět chybí.',ask:'Do kdy od poptávky se ozveme?'}],
+d2:[2,4,'dec',['Je minimum pro','specifikaci?'],[1],{who:'AI navrhne, obchod potvrdí',g:'L1: požadavek, satelit s měřítkem, Street View. L2: navíc fotky střechy, krytina, spotřeba, jistič.',no:'Cyklus A. Jen se Street View neříkat počet panelů.'}],
+zad:[1,4,'gap',['Vyplní sám, nebo','pošle odkaz'],[1],{who:'obchod',i:'hovor se zákazníkem',o:'dotazník vyplněný při hovoru, nebo odkaz poslaný zákazníkovi',now:'Koncept žádosti o podklady umí AI. Dotazník zatím není.'}],
+dotaz:[2,4,'gap',['Náš interaktivní','dotazník'],[1],{who:'obchod, zákazník, AI',i:'tři cesty, jdou kombinovat: vyplní obchodník, vyplní zákazník, nebo se jen nahrají libovolné podklady',o:'údaje a soubory na jednom místě; AI z nahraných souborů předvyplní odpovědi a vypíše, co chybí',now:'Postavit. Předlohou je checklist podkladů pro rodinný dům a zaměřovací listy.',ask:'Které otázky jsou povinné a co má zákazník vidět jinak než obchodník?'}],
+podk:[0,4,'',['Vyplní, nebo','nahraje podklady'],[1],{who:'zákazník',i:'odkaz na dotazník, bez účtu',o:'odpovědi, fotky, faktury, výkresy, cokoli',no:'Nevyplní: nic to neblokuje, specifikace vznikne ze snímků z map.'}],
+d2:[2,4.5,'dec',['Máme fotky nebo','snímky z map?'],[1],{who:'AI navrhne, obchod potvrdí',g:'Minimum jsou fotky nebo screeny z map. Z nich první specifikace vznikne vždy. Další podklady ji jen zpřesní.',no:'Jen když neznáme adresu a nic nepřišlo: cyklus A.',now:'Z jediné fotky z ulice nástroj dá jen princip a rozpětí, počet panelů ne. Snímek shora jde z adresy udělat vždy, když je dům na mapě vidět.'}],
+rozm:[2,5,'w',['✓ Rozměry dvěma','nezávislými cestami'],[2],{who:'AI nástroj',i:'katastr, snímky, fotky, výkresy',now:'Funguje. Snímky z map dodá člověk.'}],
+d3:[2,6,'dec',['Shodují se','do 4 %?'],[2],{who:'AI nástroj',no:'Cyklus B.'}],
+mira:[1,6,'',['Sežene další','míru nebo fotku'],[2],{who:'obchod'}],
+plan:[2,7,'w',['✓ Plánek střechy','a varianty'],[2],{who:'AI nástroj',o:'plánek k potvrzení, seznam K ověření, výkresy',now:'Funguje. Neumí statiku ani návrh hromosvodu; stín vikýře a dva sklony chtějí ruční zásah.'}],
+d4:[1,8,'dec',['Sporná','střecha?'],[2],{who:'obchod',g:'Hromosvod v ploše, stín, statika, nová krytina, zákazník čeká jiný počet panelů.',ask:'Stačí tyhle spouštěče?'}],
+tech:[3,8,'',['Technik','posoudí'],[2],{who:'technik',ask:'Do kdy odpovídá?'}],
+g1:[1,9,'gate',['B1 · Potvrdí','plánek'],[2],{who:'obchod, později vždy technik',g:'Porovnal s fotkou, vybral variantu, prošel K ověření.',no:'Cyklus C.',now:'Potvrzení v plánku funguje.'}],
+sest:[1,10,'gap',['Vybere sestavu'],[2],{who:'obchod',i:'katalog 2 až 3 sestav: panel, střídač, baterie',now:'Katalog neexistuje. Nástroj střídač ani baterii sám nenavrhne.',ask:'Které sestavy?'}],
+nacen:[3,10,'',['Řeší','nestandard'],[2],{who:'technik'}],
+spec:[2,11,'pt',['◐ První','specifikace'],[2],{who:'AI nástroj, obchod zkontroluje',o:'panely a rozmístění, sestava, co je v ceně, co ověříme',now:'Střešní část funguje. Sestava a rozsah dodávky chybí.',ask:'Co přesně musí první specifikace obsahovat?'}],
+d6:[1,12,'dec',['Máme cenu?'],[3],{who:'obchod',g:'Řádek z ceníku, nebo cena dodaná pro tuhle zakázku.',ask:'Kde dnes cena vzniká a kdo dodá ceník?'}],
+dodat:[3,12,'',['Dodá cenu, nebo','rozhodne: bez ceny'],[3],{who:'obchod, technik',now:'Oficiální ceník zatím není.'}],
+cena:[2,13,'gap',['Spočítá cenu','a zkontroluje součty'],[3],{who:'automatika',i:'ceník, sestava, koeficient střechy',now:'Nepostaveno. Nástroj umí jen přečíst a zkontrolovat cenovou nabídku v PDF. Orientační odhad zatím není spolehlivý.'}],
+sleva:[3,13,'',['Schválí slevu','a marži'],[3],{who:'vedení',ask:'Kdo a od jaké hranice?'}],
+deck:[2,14,'w',['✓ Prezentace','nabídky'],[3],{who:'AI nástroj',now:'Funguje jako pracovní verze: 12 slidů, se spotřebou 19, s přílohami rozšířená. Bez ceny a sestavy obsahuje XY.'}],
+kontr:[2,15,'w',['✓ B2 · Kontrola','čerstvými agenty'],[3],{who:'AI nástroj',g:'Čísla mají zdroj, nic nevyplněného.',no:'Cyklus D, nejvýš dvě kola.'}],
+g3:[1,16,'gate',['B3 · Projde','nabídku'],[3],{who:'obchod'}],
+jon:[3,16,'gate',['B3 · Schválí','vedení (pilot)'],[3],{who:'vedení',no:'Cyklus E.',ask:'Kdy přestane schvalovat všechno?'}],
+g4:[1,17,'gate',['B4 · Čistá verze,','odeslání'],[3],{who:'obchod',g:'Bez XY, poznámek a cizích dat. Sedí verze a platnost.',now:'Čistou kopii a odeslání dělá člověk.'}],
+dost:[0,17,'',['Dostane','nabídku'],[3],{who:'zákazník'}],
+fu:[2,18,'gap',['Hlídá termíny,','píše koncepty'],[4],{who:'automatika, obchod volá a odesílá',g:'Návrh lhůt: za 2 až 3 dny, zhruba za týden.',now:'Nepostaveno.'}],
+d7:[0,19,'dec',['Co udělá','zákazník?'],[4],{who:'zákazník',no:'Chce změnu: cyklus F. Nemlčet: každý případ má další krok, nebo důvod uzavření.'}],
+konec:[2,19,'gap',['Uzavřít s důvodem,','nebo uspat'],[4],{who:'obchod',o:'důvod ztráty, datum, kdy se vrátit',no:'Uspaný případ se vrací cyklem H.'}],
+zam:[3,20,'gap',['Zaměření','na místě'],[5],{who:'technik, obchod',now:'Zaměřovací listy existují na papíře nebo jako dokument, do nástroje se nenačítají.',ask:'Kdo jezdí?'}],
+d8:[2,21,'dec',['Liší se od','specifikace?'],[5],{who:'AI ukáže rozdíly, technik potvrdí',no:'Cyklus G: nový plánek, cena a znovu brány.'}],
+l3:[2,22,'gap',['Nabídka k podpisu,','znovu přes brány'],[5],{who:'automatika a technik',now:'Šablona k podpisu a smlouvy chybí.'}],
+sml:[0,23,'',['Smlouva','a záloha'],[5],{who:'zákazník, vedení',now:'V návrhu až po zaměření. Starší proces ji má před technickým ověřením.',ask:'Platí nové pořadí? Jak se podepisuje?'}],
+pred:[1,23,'gap',['Předávací list','do realizace'],[6],{who:'obchod',now:'Jen návrh.'}],
+real:[3,24,'',['Realizace, revize,','dokumentace, servis'],[6],{who:'instalace, produkce'}],
+mk:[2,24,'w extra',['✓ Montážní karta','(teď navíc)'],[6],{who:'AI nástroj, technik',now:'Funguje podle návodů K2. Teď není priorita.'}],
+rep:[2,25,'gap',['Přehled: rychlost,','konverze, ztráty'],[4],{who:'automatika pro vedení',o:'dny do první nabídky, rozpracované případy, co hoří, proč prohráváme',now:'Nepostaveno. Výchozí čísla nikdo nezměřil.'}]
+};
+/* system touchpoints: row:[raynet, drive+tools, pieces] */
+var SYS={0:['Obchodní případ','Schránka, formulář|Složka ze šablony',[0,1]],1:[null,'Přílohy do složky',[1]],2:['Segment, vlastník,|priorita',null,[0,1]],3:['Aktivita,|další krok','Kalendář',[1]],4:['Fáze: sbíráme|podklady','Odpovědi a|nahrané soubory',[1]],5:[null,'Mapy, katastr, PVGIS',[2]],7:['Odkaz na plánek','Plánek, výkresy',[2]],8:['Úkol technikovi',null,[2]],10:[null,'Katalog sestav',[2]],11:['Fáze: specifikace','Specifikace',[2]],13:[null,'Ceník, koeficienty',[3]],14:[null,'Prezentace',[3]],16:['Schválení,|kdo a kdy',null,[3]],17:['Nabídka, verze,|fáze: odesláno','PDF, e-mail',[3]],18:['Úkoly s termínem','Kalendář',[4]],19:['Prohráno + důvod,|nebo uspáno',null,[4]],20:['Termín zaměření','Zaměřovací list,|fotky',[5]],22:['Nová verze nabídky','PDF k podpisu',[5]],23:['Vyhráno','Smlouva, podpis,|záloha: účetnictví',[5,6]],24:['Projekt, realizace','K2 Base, revize',[6]],25:['Data z fází',null,[4]]};
+Object.keys(SYS).forEach(function(r){[[4,'ry',0,'Raynet'],[5,'dr',1,'Drive a nástroje']].forEach(function(c){var t=SYS[r][c[2]];if(!t)return;
+ N[c[1]+r]=[c[0],+r,'sys',t.split('|'),SYS[r][2],{who:c[3],now:'Nenapojeno. V pilotu zapisuje a ukládá člověk.'}]})});
+function pos(id){var n=N[id];return{x:cx(n[0]),y:cy(n[1])}}
+function wOf(id){return N[id][0]>3?LWS[N[id][0]]-14:NW}
+function side(id,s,d){var p=pos(id);d=d||0;
+ if(s==='L')return[p.x-wOf(id)/2,p.y+d]; if(s==='R')return[p.x+wOf(id)/2,p.y+d];
+ if(s==='T')return[p.x+d,p.y-NH/2]; return[p.x+d,p.y+NH/2]}
+function same(a,b){return pos(a).x<pos(b).x?[side(a,'R'),side(b,'L')]:[side(a,'L'),side(b,'R')]}
+function under(a){return pos(a).y+NH/2+13}
+function elbow(a,b,d){var s=side(a,'B'),t=side(b,'T',d);if(s[0]===t[0])return[s,t];var my=under(a);return[s,[s[0],my],[t[0],my],t]}
+function sideIn(a,b){var s=side(a,'B'),t=side(b,pos(b).x<pos(a).x?'R':'L');return[s,[s[0],t[1]],t]}
+var E=[
+['popt','zal',same('popt','zal')],['zal','vyt',elbow('zal','vyt')],['vyt','d1',elbow('vyt','d1')],['d1','mimo',same('d1','mimo'),'ne'],['d1','kont',elbow('d1','kont'),'ano'],
+['kont','zad',elbow('kont','zad')],['zad','dotaz',same('zad','dotaz')],['zad','podk',same('zad','podk')],['podk','dotaz',[side('podk','B'),[cx(0),under('podk')],[cx(2)-45,under('podk')],side('dotaz','B',-45)]],['dotaz','d2',elbow('dotaz','d2')],['d2','rozm',elbow('d2','rozm'),'ano'],['rozm','d3',elbow('rozm','d3')],
+['d3','mira',same('d3','mira'),'ne'],['d3','plan',elbow('d3','plan'),'ano'],['plan','d4',elbow('plan','d4')],['d4','tech',same('d4','tech'),'ano'],['d4','g1',elbow('d4','g1'),'ne'],['tech','g1',sideIn('tech','g1')],
+['g1','sest',elbow('g1','sest')],['sest','nacen',same('sest','nacen'),'nestandard'],['sest','spec',elbow('sest','spec')],['nacen','spec',sideIn('nacen','spec')],['spec','d6',elbow('spec','d6')],
+['d6','dodat',same('d6','dodat'),'ne'],['d6','cena',sideIn('d6','cena'),'ano'],['dodat','cena',elbow('dodat','cena',30)],['cena','sleva',same('cena','sleva')],['cena','deck',elbow('cena','deck')],
+['deck','kontr',elbow('deck','kontr')],['kontr','g3',elbow('kontr','g3')],['g3','jon',same('g3','jon'),'pilot'],['g3','g4',elbow('g3','g4'),'v pořádku'],['jon','g4',elbow('jon','g4',40),'schváleno'],
+['g4','dost',same('g4','dost')],['g4','fu',elbow('g4','fu')],['fu','d7',elbow('fu','d7')],['d7','konec',same('d7','konec'),'ne, ticho'],['d7','zam',elbow('d7','zam'),'vážný zájem'],
+['zam','d8',sideIn('zam','d8')],['d8','l3',elbow('d8','l3'),'ne'],['l3','sml',elbow('l3','sml')],['sml','pred',same('sml','pred')],['pred','real',elbow('pred','real')],['real','mk',same('real','mk')]
+];
+var G1=LX[1]+5, G2=LX[2]+4, G3=LX[3]-4, G4=LX[4]-4;
+var LOOPS=[
+['A','d2','zad',[side('d2','L'),[cx(1),cy(4.5)],side('zad','B')],[LX[2]-30,cy(4.5)],'Nemáme ani snímky','Vrátit se k dotazníku nebo k adrese. Jinak se na podklady nečeká: další jen zpřesní specifikaci.'],
+['B','mira','rozm',[side('mira','T'),[cx(1),cy(5)],side('rozm','L')],[cx(1)+42,cy(5)],'Rozměry nesedí','Další míra nebo fotka. Když nepomůže, technik nebo místo.'],
+['C','g1','plan',[side('g1','L'),[G1,cy(9)],[G1,cy(7)-12],side('plan','L',-12)],[G1,cy(8)],'Oprava plánku','Obchod popíše chybu, vznikne nová verze. Ukončí potvrzení.'],
+['D','kontr','deck',[side('kontr','R'),[G3,cy(15)],[G3,cy(14)+12],side('deck','R',12)],[G3,cy(14)+48],'Opravy z kontroly','Nejvýš dvě kola, zbytek rozhodne člověk.'],
+['E','jon','deck',[side('jon','T'),[cx(3),cy(14)-12],side('deck','R',-12)],[cx(3),cy(15)],'Vráceno vedením','Jedna konkrétní výtka. Když se opakuje, patří do ladění.'],
+['F','d7','sest',[side('d7','L'),[18,cy(19)],[18,cy(10)],side('sest','L')],[18,cy(14)],'Zákazník chce změnu','Nová verze s rozdíly, znovu přes brány.'],
+['G','d8','plan',[side('d8','L'),[G2,cy(21)],[G2,cy(7)+12],side('plan','L',12)],[G2,cy(19)+30],'Zaměření něco změnilo','Nový plánek a přepočet. Staré počty a ceny nesmí nikde zůstat.'],
+['H','konec','fu',[side('konec','R'),[G3,cy(19)],[G3,cy(18)],side('fu','R')],[G3,cy(18)+40],'Probuzení uspaných','V den, který si obchod zapsal. Ukončí odmítnutí.']
+];
+var VIEWS=[
+{n:'Co dnes funguje',f:function(n){return /(^| )(w|pt)( |$)/.test(n[2])},t:'Dnes funguje základ',h:'Plné žluté kroky fungují, světlé zčásti. Jsou hlavně v první specifikaci a v tvorbě prezentace.',a:'Vyzkoušené na zakázkách na jednom účtu. U kolegy ještě ne.'},
+{n:'Jádro',f:function(n){return n[1]>=5&&n[1]<=17},t:'Jádro: specifikace a obchodní nabídka',h:'Tady začínáme. Nejdřív musí být jasné, co obsahuje první specifikace, kde vzniká cena a kdo schvaluje.',a:'Největší díry: sestavy a ceník.'},
+{n:'Napojení',f:function(n){return n[2]==='sys'||/(^| )gap( |$)/.test(n[2])},t:'Napojení a automatika',h:'Pravé dva sloupce říkají, co se má kam zapsat a uložit. Raynet drží stav a úkoly, Drive soubory.',a:'Zatím není napojené nic. Co do Raynetu zapisuje automatika sama, je potřeba rozhodnout.'}
+];
+var PH=[
+{goal:'Z poptávky vznikne případ v Raynetu, složka na Drive a vyplněné nebo nahrané podklady na jednom místě.',in:'10 starších poptávek, potom živé',done:'Obchod nic nehledá v mailech a koncept odpovědi upraví jen drobně.',need:'jak Protech používá Raynet, šablona složky, otázky do dotazníku',tune:'Které fáze a povinná pole stačí? Jak rychle se ozvat? Kdy odmítnout?'},
+{goal:'Obchod sám dostane první specifikaci, které technik věří. Staví na tom, co dnes funguje.',in:'3 starší zakázky',done:'3 po sobě bez věcné chyby (návrh).',need:'obsah specifikace, katalog sestav, technik na kontrolu',tune:'Kdy volat technika? Kolik oprav plánek potřebuje?'},
+{goal:'Z potvrzené specifikace vznikne nabídka s cenou a projde schválením.',in:'zakázky z fáze 2 a 5 živých',done:'Cena a technika bez opravy u 3 po sobě (návrh).',need:'živý Excel nebo ceník, koeficienty, sleva, záruky, platby, texty',tune:'Kde se cena přepisuje ručně? Co smíme slíbit?'},
+{goal:'Žádný případ bez dalšího kroku.',in:'všechny otevřené nabídky',done:'Měsíc bez zapomenutého případu.',need:'lhůty, důvody ztráty',tune:'Které připomínky pomáhají a které ruší?'},
+{goal:'Jedna skutečná zakázka od zaměření po smlouvu a předání.',in:'1 zakázka s technikem',done:'Podepsaná smlouva a předávací list, se kterým montáž nemusí volat zpět.',need:'zaměřovací list, šablona k podpisu, smlouva, způsob podpisu',tune:'Co se po zaměření mění a dalo se zjistit dřív?'},
+{goal:'Realizace se připojí na stejná data a vedení vidí přehled.',in:'1 realizace',done:'Přehled ukazuje, co hoří a proč prohráváme.',need:'pravidla plánování, kdo dostává přehled. Montážní karta je teď navíc.',tune:'Co montáži nejčastěji chybí?'}
+];
+var ORDER=['popt','zal','vyt','d1','mimo','kont','zad','podk','dotaz','d2','rozm','d3','mira','plan','d4','tech','g1','sest','nacen','spec','d6','dodat','cena','sleva','deck','kontr','g3','jon','g4','dost','fu','d7','konec','zam','d8','l3','sml','pred','real','mk','rep'];
+function num(id){return ORDER.indexOf(id)+1}
+function phaseOf(id){return bandsBefore(N[id][1])}
+var SC=[
+{n:'Od poptávky po první nabídku',s:[['popt','Přijde poptávka z webu.'],['zal','Automatika založí případ a složku.'],['vyt','AI vytěží údaje a vypíše, co chybí.'],['d1','Obchod potvrdí segment a prioritu.'],['kont','Zavolá, má po ruce tahák.'],['zad','Obchod pošle odkaz na dotazník.'],['podk','Zákazník vyplní, co ví, a nahraje fotky.'],['dotaz','Dotazník to srovná a vypíše, co chybí.'],['d2','Snímky z map máme, nečeká se.'],['rozm','Rozměry dvěma cestami.'],['plan','Plánek a varianty.'],['d4','Nic sporného.'],['g1','Obchod potvrdí plánek.'],['sest','Vybere sestavu.'],['spec','První specifikace.'],['d6','Zjistí, jestli má cenu.'],['cena','Cena a kontrola součtů.'],['deck','Prezentace.'],['kontr','Kontrola agenty.'],['g3','Obchod projde.'],['jon','V pilotu schvaluje vedení.'],['g4','Čistá verze a odeslání.'],['fu','Systém hlídá další krok.']]},
+{n:'Zkušební zakázka (skutečný stav)',s:[['popt','Poptávka s očíslovanými požadavky a výkresy.'],['vyt','Funguje: údaje vytěžené a nalezené rozpory.'],['rozm','Druhý odhad z fotky vyšel jen hrubě, brána 4 % formálně neproběhla.'],['plan','Funguje: o počtu panelů rozhoduje poloha svodů hromosvodu.'],['d4','Sporná střecha, zákazník čeká víc panelů.'],['tech','Technické ověření je otevřené.'],['g1','Plánek je potvrzený.'],['sest','Tady to drhne: střídač, ohřev a baterie chybí.'],['d6','Cena od Protechu není.'],['dodat','Vznikl jen interní orientační odhad, neověřený.'],['deck','Funguje: rozšířená prezentace jako interní verze s XY.'],['kontr','Kontrola našla další body. Slidy přidané potom nikdo nezávisle nečetl.']]},
+{n:'Zákazník chce změnu',s:[['dost','Zákazník má nabídku.'],['fu','Přijde termín follow-upu.'],['d7','Chce baterii a jiný počet panelů.'],['sest','Cyklus F: nová sestava.'],['spec','Nová specifikace.'],['cena','Nová cena.'],['sleva','Sleva jde přes vedení.'],['deck','Nová verze s rozdíly.'],['kontr','Znovu kontrola.'],['g3','Projít.'],['g4','Odeslat.']]},
+{n:'Ticho a návrat',s:[['g4','Nabídka odešla.'],['fu','Připomínka po 2 až 3 dnech.'],['d7','Zákazník mlčí.'],['konec','Obchod případ uspí s datem návratu.'],['fu','Cyklus H: systém ho vrátí.'],['rep','Vedení vidí, kolik případů spí a proč.']]}
+];
+
+var svg=document.getElementById('map'), panel=document.getElementById('panel');
+svg.setAttribute('viewBox','0 0 '+W+' '+H);
+function el(t,a,p,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;(p||svg).appendChild(e);return e}
+var defs=el('defs',{});[['ah','var(--muted)'],['al','var(--sun)']].forEach(function(m){var k=el('marker',{id:m[0],viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:m[0]==='al'?5:7,markerHeight:m[0]==='al'?5:7,orient:'auto'},defs);el('path',{d:'M0 0L10 5L0 10z',style:'fill:'+m[1]},k)});
+el('rect',{x:LX[4],y:46,width:LX[6]-LX[4],height:H-54,'class':'syszone'});
+STAGES.forEach(function(s){var y=top_(s[0])-BH+4;el('rect',{x:6,y:y,width:W-12,height:30,'class':'band'});if(s[2])el('rect',{x:6,y:y,width:8,height:30,'class':'core'});
+ el('text',{x:24,y:y+20,'class':'bandt'},svg,s[1]+(s[2]?' · jádro':''))});
+lanes.forEach(function(n,i){el('text',{x:cx(i),y:30,'class':'lane','text-anchor':'middle'},svg,n);if(i)el('line',{x1:LX[i],y1:46,x2:LX[i],y2:H-8,'class':'laneline','stroke-dasharray':'2 5'})});
+el('line',{x1:10,y1:46,x2:W-10,y2:46,'class':'laneline'});
+function d(pts){return 'M'+pts.map(function(p){return p[0]+' '+p[1]}).join(' L')}
+var edgeEls=[];
+E.forEach(function(e){var g=el('g',{'class':'e'});el('path',{d:d(e[2]),'marker-end':'url(#ah)'},g);
+ if(e[3]){var a=e[2][0],b=e[2][1],x,y,anc='start';
+  if(a[1]===b[1]){var dir=b[0]>a[0]?1:-1;if(Math.abs(b[0]-a[0])<40){x=(a[0]+b[0])/2;y=a[1]-13;anc='middle'}else{x=a[0]+dir*6;y=a[1]-6;anc=dir>0?'start':'end'}}else{x=a[0]+7;y=a[1]+14}
+  if(e[0]==='jon'){x=cx(3)-8;y=under('jon')-4;anc='end'}
+  if(e[0]==='d7'&&e[1]==='zam'){x=cx(1);y=under('d7')-4;anc='middle'}
+  el('text',{x:x,y:y,'text-anchor':anc},g,e[3])}
+ edgeEls.push({g:g,a:e[0],b:e[1]})});
+LOOPS.forEach(function(l){var g=el('g',{'class':'e loop'});el('path',{d:d(l[3]),'marker-end':'url(#al)'},g);
+ el('circle',{cx:l[4][0],cy:l[4][1],r:12},g);el('text',{x:l[4][0],y:l[4][1]+5,'class':'l'},g,l[0]);edgeEls.push({g:g,a:l[1],b:l[2],loop:l[0]})});
+var nodeEls={};
+Object.keys(N).forEach(function(id){var n=N[id],p=pos(id),g=el('g',{'class':'n '+n[2],tabindex:0,role:'button','aria-label':n[3].join(' ')});
+ var w=wOf(id),x=p.x-w/2,y=p.y-NH/2;
+ if(n[2]==='dec')el('polygon',{'class':'s',points:[[x+18,y],[x+w-18,y],[x+w,p.y],[x+w-18,y+NH],[x+18,y+NH],[x,p.y]].join(' ')},g);
+ else el('rect',{'class':'s',x:x,y:y,width:w,height:NH},g);
+ n[3].forEach(function(t,i){el('text',{x:p.x,y:p.y+5+(i-(n[3].length-1)/2)*17},g,t)});
+ if(num(id)){g.setAttribute('aria-label','Krok '+num(id)+': '+n[3].join(' '));
+  var nx_=x+(n[2]==='dec'?4:0);el('rect',{x:nx_-6,y:y-8,width:24,height:18,'class':'nb'},g);el('text',{x:nx_+6,y:y+5,'class':'nt'},g,num(id));
+  var cb=el('g',{'class':'cb',display:'none'},g);el('circle',{cx:x+w-2,cy:y,r:10},cb);el('text',{x:x+w-2,y:y+4.5},cb,'')}
+ g.addEventListener('click',function(){reset();select(id);showNode(id)});
+ g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();reset();select(id);showNode(id)}});
+ nodeEls[id]=g});
+
+function h(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function open_(html){panel.innerHTML='<button class="close" id="cl">Zavřít</button>'+html;panel.classList.remove('off');var c=document.getElementById('cl');c.onclick=function(){panel.classList.add('off')};panel.scrollTop=0}
+function rows(a){return '<dl>'+a.filter(function(r){return r[1]}).map(function(r){return '<dt>'+r[0]+'</dt><dd>'+h(r[1])+'</dd>'}).join('')+'</dl>'}
+function select(id){Object.keys(nodeEls).forEach(function(k){nodeEls[k].classList.toggle('sel',k===id)})}
+function showNode(id){var n=N[id],i=n[5],no=num(id);
+ var lp=LOOPS.filter(function(l){return l[1]===id||l[2]===id}).map(function(l){return l[0]+' '+l[5]}).join(', ');
+ open_('<div class="tag">'+(no?'Krok '+no+' z '+ORDER.length:'Zápis do systému')+' · fáze '+phaseOf(id)+'</div><h3>'+h(n[3].join(' '))+'</h3>'+rows([['Kdo',i.who],['Vstup',i.i],['Výstup',i.o],['Pustí dál, když',i.g],['Když ne',i.no],['Jak je to dnes',i.now],['Cyklus',lp]])+(i.ask?'<div class="ask"><b>K doladění:</b> '+h(i.ask)+'</div>':'')+(no?'<div class="nav"><button id="pv">Předchozí</button><button id="nx">Další krok</button></div>':'')+'<div id="cbox"></div>');
+ if(no){var pv=document.getElementById('pv'),nx=document.getElementById('nx');pv.disabled=no===1;nx.disabled=no===ORDER.length;
+  var go=function(d,b){var t=ORDER[no-1+d];reset();select(t);showNode(t);follow(t);var e=document.getElementById(b);if(e&&!e.disabled)e.focus({preventScroll:true})};
+  pv.onclick=function(){go(-1,'pv')};nx.onclick=function(){go(1,'nx')}}
+ commentBox(id)}
+function follow(id){var r=nodeEls[id].getBoundingClientRect(),wide=window.innerWidth>1180,lim=window.innerHeight*(wide?.85:.45);
+ if(r.top<60||r.bottom>lim)window.scrollBy({top:r.top-(wide?window.innerHeight*.35:90),behavior:'smooth'});
+ var sc=document.getElementById('scroll'),sr=sc.getBoundingClientRect();if(r.left<sr.left||r.right>sr.right)sc.scrollLeft+=r.left-sr.left-40}
+/* comments: public page + Apps Script (no account needed) > artifact database (signed-in) > this browser only */
+var C=[],STORE=null,curKey=null,drafts={},lastName='',LS='protech-mapa-komentare';
+function label(k){if(k==='mapa')return 'Celá mapa';if(k.indexOf('faze')===0)return 'Fáze '+k.slice(4);return N[k]?'Krok '+num(k)+' '+N[k][3].join(' '):k}
+function item(c,withKey){var d=document.createElement('div');d.className='cm';var m=document.createElement('div');m.className='cmh';
+ var when=new Date(c.t);m.textContent=(withKey?label(c.k)+' · ':'')+c.jmeno+' · '+(isNaN(when)?'':when.toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}));
+ var t=document.createElement('div');t.textContent=c.text;d.appendChild(m);d.appendChild(t);return d}
+function fill(box,arr,withKey,empty){box.textContent='';if(!arr.length){var e=document.createElement('p');e.className='cmh';e.textContent=empty;box.appendChild(e)}arr.forEach(function(c){box.appendChild(item(c,withKey))})}
+function listAll(){var b=document.getElementById('clist');if(b)fill(b,C,true,'Zatím žádné.')}
+function refresh(){C.sort(function(a,b){return String(a.t).localeCompare(String(b.t))});
+ Object.keys(nodeEls).forEach(function(k){var cb=nodeEls[k].querySelector('.cb');if(!cb)return;var n=C.filter(function(c){return c.k===k}).length;cb.setAttribute('display',n?'inline':'none');cb.querySelector('text').textContent=n||''});
+ var l=document.getElementById('cmlist');if(l)fill(l,C.filter(function(c){return c.k===curKey}),false,'Zatím bez komentáře.');listAll();modeNote()}
+function modeNote(){var m=document.getElementById('cmode');if(m)m.textContent=!STORE?'Načítám komentáře…':STORE.note}
+function commentBox(key){curKey=key;var host=document.getElementById('cbox');if(!host)return;
+ host.innerHTML='<div class="cmt"><b>Komentáře</b><div id="cmlist"></div><label for="cname">Jméno</label><input id="cname" maxlength="40" autocomplete="name"><label for="ctext">Komentář</label><textarea id="ctext" rows="3" maxlength="1500"></textarea><button id="csend">Přidat komentář</button><div class="cmh" id="cstat" role="status"></div><div class="cmh" id="cmode"></div></div>';
+ var nm=document.getElementById('cname'),tx=document.getElementById('ctext'),bt=document.getElementById('csend'),st=document.getElementById('cstat');
+ try{lastName=lastName||localStorage.getItem(LS+'-jmeno')||''}catch(e){} nm.value=lastName;nm.oninput=function(){lastName=nm.value}; tx.value=drafts[key]||'';tx.oninput=function(){drafts[key]=tx.value};
+ bt.onclick=function(){var text=tx.value.trim();if(!text){st.textContent='Napište nejdřív text komentáře.';return}if(!STORE){st.textContent='Ukládání se ještě načítá, zkuste to za chvíli.';return}
+  var c={k:key,jmeno:nm.value.trim()||'bez jména',text:text,t:new Date().toISOString()};try{localStorage.setItem(LS+'-jmeno',nm.value.trim())}catch(e){}
+  bt.disabled=true;st.textContent='Ukládám…';
+  STORE.add(c).then(function(){drafts[key]='';if(curKey===key){tx.value='';st.textContent='Uloženo.'}bt.disabled=false},function(){bt.disabled=false;st.textContent='Neuložilo se. Text zůstal v poli, zkuste to znovu.'})};
+ refresh()}
+function localStore(){var mem=[];try{mem=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){}C=mem;
+ return {note:'Pozor: komentáře se ukládají jen v tomto prohlížeči. Pošlete je přes „Všechny komentáře“ a Zkopírovat.',add:function(c){C.push(c);try{localStorage.setItem(LS,JSON.stringify(C))}catch(e){return Promise.reject(e)}refresh();return Promise.resolve()}}}
+function webStore(url){
+ var key='';var m=location.hash.match(/k=([A-Za-z0-9]{12,64})/);if(m)key=m[1];
+ try{if(key)localStorage.setItem(LS+'-klic',key);else key=localStorage.getItem(LS+'-klic')||''}catch(e){}
+ if(!key){STORE={note:'Komentáře se zobrazí jen přes celý odkaz s klíčem (končí #k=…).',add:function(){return Promise.reject()}};modeNote();return}
+ var load=function(){return fetch(url+'?key='+encodeURIComponent(key),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;C=j.rows||[];
+   STORE.note='Komentáře vidí každý, kdo má tento odkaz.';refresh()})};
+ var wait=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};
+ STORE={note:'Načítám komentáře…',add:function(c){c.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+   var body=JSON.stringify({key:key,id:c.id,k:c.k,jmeno:c.jmeno,text:c.text});
+   var check=function(n){return wait(900).then(load).then(function(){if(C.some(function(x){return x.id===c.id}))return;if(n>0)return check(n-1);throw 0})};
+   return fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).then(function(){return check(4)})}};
+ var fail=function(){STORE.note='Komentáře se nedaří načíst. Zkontrolujte, že odkaz je celý.';modeNote()};
+ load().catch(fail);setInterval(function(){load().catch(function(){})},60000);modeNote()}
+function initStore(){
+ if(window.SAVE_URL){webStore(window.SAVE_URL);return}
+ var claude_=window.claude&&window.claude.use;
+ if(!claude_){STORE=localStore();refresh();return}
+ window.claude.use('db').then(function(db){if(!db){STORE=localStore();refresh();return}
+  var col=db.collection('komentare');
+  STORE={note:'Komentáře vidí všichni, kdo mají tuto stránku otevřenou. Psát můžou lidé přihlášení do Claude s právem přispívat.',add:function(c){return col.add(c).then(function(){})}};
+  col.onSnapshot(function(snap){C=snap.docs.map(function(d){var x=d.data();return{k:String(x.k),jmeno:String(x.jmeno),text:String(x.text),t:String(x.t)}});refresh()},function(){STORE={note:'Komentáře se teď nedaří načíst.',add:function(){return Promise.reject()}};modeNote()});
+  modeNote()},function(){STORE=localStore();refresh()})}
+function pressed(btn){document.querySelectorAll('.bar button').forEach(function(b){b.setAttribute('aria-pressed',b===btn)})}
+function reset(){pressed(null);Object.keys(nodeEls).forEach(function(k){nodeEls[k].classList.remove('dim','sel')});edgeEls.forEach(function(e){e.g.classList.remove('dim')})}
+function focusSet(set){Object.keys(nodeEls).forEach(function(k){nodeEls[k].classList.toggle('dim',!set[k])});edgeEls.forEach(function(e){e.g.classList.toggle('dim',!(set[e.a]&&set[e.b]))})}
+function home(){reset();open_('<h3>Jak mapu číst</h3><p>Shora dolů jde čas. Levé čtyři sloupce říkají, kdo krok dělá, pravé dva, co se kam zapíše a uloží.</p><p>Klikni na krok: uvidíš vstup, bránu, co se stane při neúspěchu a jak je to dnes.</p><p>Žluté čárkované šipky jsou cykly, kdy se práce vrací zpět.</p><div class="ask">Komentář napíšete u každého kroku. Obecné poznámky sem dolů.</div><div id="cbox"></div>');commentBox('mapa')}
+var vbar=document.getElementById('vwbar');
+VIEWS.forEach(function(v){var b=document.createElement('button');b.textContent=v.n;b.setAttribute('aria-pressed','false');b.onclick=function(){reset();pressed(b);
+ var set={};Object.keys(N).forEach(function(k){if(v.f(N[k]))set[k]=1});focusSet(set);open_('<h3>'+v.t+'</h3><p>'+v.h+'</p><div class="ask">'+v.a+'</div>')};vbar.appendChild(b)});
+var bar=document.getElementById('phbar');
+STAGES.forEach(function(st,ix){var m=PH[ix],name=st[1];var b=document.createElement('button');b.textContent=name.replace(' · ','. ');b.setAttribute('aria-pressed','false');b.onclick=function(){reset();pressed(b);
+ var set={};Object.keys(N).forEach(function(k){if(phaseOf(k)===ix+1)set[k]=1});focusSet(set);
+ var first=ORDER.filter(function(k){return phaseOf(k)===ix+1});
+ open_('<div class="tag">Fáze '+(ix+1)+' · kroky '+num(first[0])+' až '+num(first[first.length-1])+'</div><h3>'+name.slice(4)+'</h3>'+rows([['Cíl',m.goal],['Zkoušíme na',m.in],['Hotovo, když',m.done],['Potřebujeme',m.need],['Měříme','minuty práce, dobu do výstupu, počet oprav, na koho se čekalo']])+'<div class="ask"><b>Co ladíme:</b> '+m.tune+'</div><div id="cbox"></div>');commentBox('faze'+(ix+1));follow(first[0])};bar.appendChild(b)});
+var sbar=document.getElementById('scbar');
+SC.forEach(function(s){var b=document.createElement('button');b.textContent=s.n;b.setAttribute('aria-pressed','false');var at=0;
+ function step(){reset();pressed(b);var set={};for(var j=0;j<=at;j++)set[s.s[j][0]]=1;focusSet(set);var id=s.s[at][0];select(id);
+  open_('<div class="tag">'+s.n+' · krok '+(at+1)+' z '+s.s.length+'</div><h3>'+h(N[id][3].join(' '))+'</h3><p>'+h(s.s[at][1])+'</p><div class="nav"><button id="pv">Zpět</button><button id="nx">Další krok</button></div>');
+  var pv=document.getElementById('pv'),nx=document.getElementById('nx');pv.disabled=!at;nx.disabled=at===s.s.length-1;
+  pv.onclick=function(){at--;step();document.getElementById('pv').focus()};nx.onclick=function(){at++;step();document.getElementById('nx').focus()};
+  follow(id)}
+ b.onclick=function(){at=0;step()};sbar.appendChild(b)});
+var cu=document.getElementById('cycles');
+LOOPS.forEach(function(l){var li=document.createElement('li');li.innerHTML='<span class="id">'+l[0]+'</span><b>'+l[5]+'</b><p style="margin-top:6px">'+l[6]+'</p>';cu.appendChild(li)});
+var all_=document.createElement('button');all_.textContent='Všechny komentáře';all_.onclick=function(){reset();pressed(all_);open_('<h3>Všechny komentáře</h3><div class="nav"><button id="cp">Zkopírovat</button><span id="cpm"></span></div><div id="clist"></div>');
+ listAll();document.getElementById('cp').onclick=function(){var txt=C.map(function(c){return label(c.k)+' | '+c.jmeno+': '+c.text}).join('\n');var m=document.getElementById('cpm');
+  navigator.clipboard.writeText(txt).then(function(){m.textContent='Zkopírováno'},function(){m.textContent='Nejde zkopírovat, označ text ručně'})}};
+vbar.appendChild(all_);
+home();if(window.innerWidth<=1180)panel.classList.add('off');
+initStore();
+})();
+</script>
+
+</body></html>
