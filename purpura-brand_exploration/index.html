@@ -110,7 +110,9 @@ details.note textarea { margin-top: 8px; }
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
   /* --- content: claim round 1 (2. 12. 2026), car wrap round 5, brand decisions 0001 to 0007, open questions --- */
-  var ROLE = [['adam', 'Adam'], ['tym', 'Tým studia'], ['jiny', 'Někdo jiný']];
+  var ROLE = [['adam', 'Adam'], ['tym', 'Tým studia'], ['klient', 'Klient'], ['externi', 'Externí spolupracovník'], ['jiny', 'Někdo jiný']];
+  /* Steps limited to some roles (Kuba 2. 12.: pricing and practical asks only for Adam). No role chosen = everything. */
+  var ROLES_IN = ['adam', 'tym'];
   var CLAIMS = [
     ['spara', 'Čára nemusí být rovná. Spára ano.', 'Odvážný nápad a přesná stavba v jedné větě.'],
     ['triada', 'Kreativita. Smysl. Realizace.', 'Tři slova s tečkami, jako rudá, purpura a modrá.'],
@@ -170,13 +172,13 @@ details.note textarea { margin-top: 8px; }
     { id: 'dump', t: 'Nejdřív vlastními slovy', d: 'Než uvidíš naše návrhy. Ať tě nic neovlivní.' },
     { id: 'claim', t: 'Hlavní věta značky', d: 'Určuje, co bude v úvodu webu, na autě a v postech.' },
     { id: 'rank', t: 'Tvoje top 3', d: 'Určuje pořadí, se kterým jdeme do dalšího kola.' },
-    { id: 'hero', t: 'Kam s hlavní větou na webu', d: 'Určuje úvod nového webu.' },
+    { id: 'hero', roles: ROLES_IN, t: 'Kam s hlavní větou na webu', d: 'Určuje úvod nového webu.' },
     { id: 'ton', t: 'Jak má Purpura mluvit', d: 'Určuje tón webu, postů a nabídek.' },
     { id: 'auto', t: 'Polep auta', d: 'Určuje směr, který dotáhneme na skutečné auto.' },
     { id: 'barva', t: 'Odstín fialové', d: 'Určuje barvu značky (web, auto, tisk).' },
-    { id: 'urovne', t: 'Tři úrovně', d: 'Určuje názvy a jestli je ukážeme na webu.' },
-    { id: 'karton', t: 'Karton a papír', d: 'Určuje, kde se karton s popisky fixou objeví nejdřív.' },
-    { id: 'prakticke', t: 'Praktické věci', d: 'Pomůžou spustit nový web včas. Co nevíš, přeskoč.' },
+    { id: 'urovne', roles: ROLES_IN.concat(['klient']), t: 'Tři úrovně', d: 'Určuje názvy a jestli je ukážeme na webu.' },
+    { id: 'karton', roles: ROLES_IN.concat(['externi']), t: 'Karton a papír', d: 'Určuje, kde se karton s popisky fixou objeví nejdřív.' },
+    { id: 'prakticke', roles: ['adam'], t: 'Praktické věci', d: 'Pomůžou spustit nový web včas. Co nevíš, přeskoč.' },
     { id: 'volne', t: 'Cokoli dalšího', d: '' },
     { id: 'zrcadlo', t: 'Tvoje odpovědi', d: 'Zkontroluj a odešli. Do té doby se dá vracet.' },
     { id: 'konec' }
@@ -184,11 +186,11 @@ details.note textarea { margin-top: 8px; }
   var N = STEPS.length - 1;
 
   function blank() { return { dump: { kamarad: '', slovo: '' }, r: {}, rank: [], one: {}, sl: {}, multi: { karton: [] }, txt: { why: '', vlastni: '', hex: '', urovne: '', auto: '', projekt: '', ads: '', volne: '' } }; }
-  var S = { id: null, name: '', role: '', step: 0, a: blank(), notes: {}, status: 'draft', view: 'flow', saving: '', remote: null, open: {} };
+  var S = { id: null, name: '', role: '', roleText: '', step: 0, a: blank(), notes: {}, status: 'draft', view: 'flow', saving: '', remote: null, open: {} };
   function newId() { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '', i; for (i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function docOf() { return { v: 1, name: S.name, role: S.role, id: S.id, step: S.step, a: S.a, notes: S.notes, status: S.status, updatedAt: new Date().toISOString() }; }
+  function docOf() { return { v: 1, name: S.name, role: S.role, roleText: S.roleText, id: S.id, step: S.step, a: S.a, notes: S.notes, status: S.status, updatedAt: new Date().toISOString() }; }
   var timer = null;
   function push(d) { return SUBMIT_URL ? fetch(SUBMIT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), keepalive: true }) : Promise.reject(); }
   function save(now) {
@@ -210,7 +212,7 @@ details.note textarea { margin-top: 8px; }
     if (!d) return false;
     var b = blank(), a = Object.assign(blank(), d.a || {});
     a.dump = Object.assign(b.dump, a.dump || {}); a.txt = Object.assign(b.txt, a.txt || {}); a.multi = Object.assign(b.multi, a.multi || {});
-    S.id = d.id; S.name = d.name; S.role = d.role || ''; S.step = Math.max(1, Math.min(N - 1, d.step || 1)); S.a = a; S.notes = d.notes || {}; S.status = d.status || 'draft';
+    S.id = d.id; S.name = d.name; S.role = d.role || ''; S.roleText = d.roleText || ''; S.step = Math.max(1, Math.min(N - 1, d.step || 1)); S.a = a; S.notes = d.notes || {}; S.status = d.status || 'draft';
     if (S.status === 'sent') S.step = N;
     lsSet(LS + 'last', S.id); render(); return true;
   }
@@ -294,17 +296,17 @@ details.note textarea { margin-top: 8px; }
       ['Hlavní věta', rated(a.r.claim, CLAIMS)],
       ['Pořadí', (a.rank || []).map(function (k, i) { return (i + 1) + '. ' + lab(CLAIMS, k); }).join(' · ')],
       ['Proč a vlastní věta', [a.txt.why, a.txt.vlastni].filter(Boolean).join(' · ')],
-      ['Web, první obrazovka', a.one.hero ? lab(HERO, a.one.hero) : ''],
+      ['Web, první obrazovka', a.one.hero ? lab(HERO, a.one.hero) : '', 'hero'],
       ['Tón (1 = levá strana, 5 = pravá)', slTxt(a)],
       ['Auto', [rated(a.r.auto, AUTO), a.one.folie && lab(FOLIE, a.one.folie), a.txt.auto].filter(Boolean).join(' · ')],
       ['Fialová', [a.one.barva && (a.one.barva === 'idk' ? 'nevím' : '#' + a.one.barva), a.txt.hex && 'vlastní ' + a.txt.hex].filter(Boolean).join(' · ')],
-      ['Tři úrovně', [a.one.urovne && lab(UROVNE, a.one.urovne), a.txt.urovne, a.one.urovneweb && 'web: ' + lab(UROVNE_WEB, a.one.urovneweb)].filter(Boolean).join(' · ')],
-      ['Karton', (a.multi.karton || []).map(function (k) { return lab(KARTON, k); }).join(' · ')],
-      ['Praktické', [a.one.ga && 'GA: ' + lab(GA, a.one.ga), a.txt.projekt && 'Projekt: ' + a.txt.projekt, a.one.webkdo && 'Web upravuje: ' + lab(WEBKDO, a.one.webkdo), a.one.webjak && lab(WEBJAK, a.one.webjak), a.txt.ads && 'Ads: ' + a.txt.ads, a.one.news && 'Newsletter: ' + lab(NEWS, a.one.news)].filter(Boolean).join(' · ')],
+      ['Tři úrovně', [a.one.urovne && lab(UROVNE, a.one.urovne), a.txt.urovne, a.one.urovneweb && 'web: ' + lab(UROVNE_WEB, a.one.urovneweb)].filter(Boolean).join(' · '), 'urovne'],
+      ['Karton', (a.multi.karton || []).map(function (k) { return lab(KARTON, k); }).join(' · '), 'karton'],
+      ['Praktické', [a.one.ga && 'GA: ' + lab(GA, a.one.ga), a.txt.projekt && 'Projekt: ' + a.txt.projekt, a.one.webkdo && 'Web upravuje: ' + lab(WEBKDO, a.one.webkdo), a.one.webjak && lab(WEBJAK, a.one.webjak), a.txt.ads && 'Ads: ' + a.txt.ads, a.one.news && 'Newsletter: ' + lab(NEWS, a.one.news)].filter(Boolean).join(' · '), 'prakticke'],
       ['Cokoli dalšího', a.txt.volne]
     ];
   }
-  function mirror(a) { return '<div class="mirror">' + rows(a).map(function (r) { return '<div><b>' + esc(r[0]) + '</b>' + (r[1] ? esc(r[1]) : '<span class="sub">nevyplněno</span>') + '</div>'; }).join('') + '</div>'; }
+  function mirror(a) { return '<div class="mirror">' + rows(a).filter(function (r) { return !r[2] || okId(r[2]); }).map(function (r) { return '<div><b>' + esc(r[0]) + '</b>' + (r[1] ? esc(r[1]) : '<span class="sub">nevyplněno</span>') + '</div>'; }).join('') + '</div>'; }
   function plain() { return 'Purpura, ladění značky: ' + S.name + ' (' + S.id + ')\n' + rows(S.a).map(function (r) { return r[0] + ': ' + (r[1] || '-'); }).join('\n') + '\nPoznámky: ' + JSON.stringify(S.notes); }
 
   function render() {
@@ -313,35 +315,40 @@ details.note textarea { margin-top: 8px; }
     if (st.id === 'uvod') {
       var last = lsGet(LS + 'last');
       h = '<span class="dotl">Purpura × Kuba · ladění značky</span><h1>Pár rozhodnutí, ať se pohneme.</h1>' +
-        '<p class="sub">Asi 15 minut. Hlavní věta, tón, auto, fialová, tři úrovně a pár praktických věcí k webu. Všechno je nepovinné, u každé otázky jde říct Nevím. Každý vyplňuje sám, ať se navzájem neovlivníte; rozdíly probereme na schůzce. Ukládá se průběžně; vrátit se dá ve stejném prohlížeči přes kód.</p>' +
-        '<div class="card"><label class="f">Jméno<input type="text" id="nm" maxlength="60" value="' + esc(S.name) + '"></label><div class="chips">' + ROLE.map(function (r) { return '<button type="button" class="chip" data-role="' + r[0] + '" aria-pressed="' + (S.role === r[0]) + '">' + r[1] + '</button>'; }).join('') + '</div>' +
+        '<p class="sub">Asi 10 až 15 minut. Hlavní věta, tón, auto, fialová a pár dalších věcí; podle toho, kdo jsi, uvidíš jen to, co se tě týká. Všechno je nepovinné, u každé otázky jde říct Nevím. Každý vyplňuje sám, ať se navzájem neovlivníte; rozdíly probereme na schůzce. Ukládá se průběžně; vrátit se dá ve stejném prohlížeči přes kód.</p>' +
+        '<div class="card"><h3>Kdo jsi?</h3><div class="chips">' + ROLE.map(function (r) { return '<button type="button" class="chip" data-role="' + r[0] + '" aria-pressed="' + (S.role === r[0]) + '">' + r[1] + '</button>'; }).join('') + '</div>' +
+        (S.role === 'jiny' ? '<label class="f">Kdo přesně?<input type="text" id="rt" maxlength="80" placeholder="Třeba kamarád studia, novinář" value="' + esc(S.roleText) + '"></label>' : '') +
+        '<label class="f">Jméno<input type="text" id="nm" maxlength="60" value="' + esc(S.name) + '"></label>' +
         '<div class="nav"><span></span><button class="btn pur" id="go" type="button">Začít</button></div></div>' +
         '<details class="note"' + (last ? ' open' : '') + '><summary>Pokračovat v rozpracovaném</summary><div class="card" style="margin-top:10px"><label class="f">Kód z minula<input type="text" id="cd" maxlength="5" value="' + esc(last || '') + '"></label><div class="nav"><span class="err" id="err"></span><button class="btn ghost" id="resume" type="button">Pokračovat</button></div></div></details>';
     } else if (st.id === 'konec') {
       h = '<span class="dotl">Hotovo</span><h1>Díky, ' + esc(S.name || 'odesláno') + '.</h1><p class="sub">' + (S.remote === false ? 'Odpovědi se nepodařilo poslat, zůstaly jen v tomto prohlížeči. Zkopíruj je prosím a pošli Kubovi mailem.' : 'Odpovědi má Kuba. Do dalšího kola z nich udělá dvě nebo tři finální věty a dotáhne auto.') + '</p>' +
         '<p>Tvůj kód: <span class="code">' + esc(S.id) + '</span></p><div class="nav"><button class="btn ghost" id="copy" type="button">Zkopírovat odpovědi</button><button class="btn ghost" id="restart" type="button">Vyplnit znovu (jiný člověk)</button></div>';
     } else {
+      var act = STEPS.slice(1, N).filter(ok), pos = act.indexOf(st);
       h = '<div class="top"><span>' + esc(S.name || '') + ' · kód <b>' + esc(S.id) + '</b></span><span class="saved" id="saved">' + esc(S.saving) + '</span></div>' +
-        '<div class="prog">' + STEPS.slice(1, N).map(function (x, i) { return '<i class="' + (i + 1 < S.step ? 'on' : i + 1 === S.step ? 'cur' : '') + '"></i>'; }).join('') + '</div>' +
-        '<span class="dotl">' + S.step + ' z ' + (N - 1) + '</span><h2>' + esc(st.t) + '</h2>' + (st.d ? '<p class="dec">' + esc(st.d) + '</p>' : '') +
+        '<div class="prog">' + act.map(function (x, i) { return '<i class="' + (i < pos ? 'on' : i === pos ? 'cur' : '') + '"></i>'; }).join('') + '</div>' +
+        '<span class="dotl">' + (pos + 1) + ' z ' + act.length + '</span><h2>' + esc(st.t) + '</h2>' + (st.d ? '<p class="dec">' + esc(st.d) + '</p>' : '') +
         '<div class="card" id="step">' + stepHtml(st) + '</div>' +
         '<div class="nav"><button class="btn ghost" id="back" type="button">Zpět</button>' + (st.id === 'zrcadlo' ? '' : '<button class="btn" id="next" type="button">Dál</button>') + '</div>';
     }
     $app.innerHTML = h; bind(st);
   }
-  function goto(n) { S.step = Math.max(0, Math.min(N - 1, n)); save(); render(); window.scrollTo(0, 0); }
+  function ok(st) { return !st.roles || !S.role || st.roles.indexOf(S.role) >= 0; }
+  function okId(id) { return ok(STEPS.filter(function (x) { return x.id === id; })[0] || {}); }
+  function goto(n) { var d = n >= S.step ? 1 : -1; while (n > 0 && n < N - 1 && !ok(STEPS[n])) n += d; S.step = Math.max(0, Math.min(N - 1, n)); save(); render(); window.scrollTo(0, 0); }
   function each(sel, fn) { Array.prototype.forEach.call($app.querySelectorAll(sel), fn); }
   function bind(st) {
     var a = S.a, ch = function () { var y = window.scrollY; save(); render(); window.scrollTo(0, y); };
     if (st.id === 'uvod') {
-      each('[data-role]', function (e) { e.addEventListener('click', function () { var n = document.getElementById('nm').value; S.role = S.role === e.dataset.role ? '' : e.dataset.role; S.name = n; render(); }); });
-      document.getElementById('go').addEventListener('click', function () { S.name = document.getElementById('nm').value.trim(); if (!S.id) S.id = newId(); lsSet(LS + 'last', S.id); goto(1); });
+      each('[data-role]', function (e) { e.addEventListener('click', function () { var n = document.getElementById('nm').value, t = document.getElementById('rt'); if (t) S.roleText = t.value; S.role = S.role === e.dataset.role ? '' : e.dataset.role; S.name = n; render(); }); });
+      document.getElementById('go').addEventListener('click', function () { S.name = document.getElementById('nm').value.trim(); var t = document.getElementById('rt'); if (t) S.roleText = t.value.trim(); if (!S.id) S.id = newId(); lsSet(LS + 'last', S.id); goto(1); });
       document.getElementById('resume').addEventListener('click', function () { if (!load(document.getElementById('cd').value)) document.getElementById('err').textContent = 'Takový kód v tomto prohlížeči nemám.'; });
       return;
     }
     if (st.id === 'konec') {
       document.getElementById('copy').addEventListener('click', function () { var t = plain(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { alert('Zkopírováno. Pošli to prosím na ' + MAILTO + '.'); }, function () { prompt('Zkopíruj a pošli na ' + MAILTO, t); }); });
-      document.getElementById('restart').addEventListener('click', function () { S.id = null; S.status = 'draft'; S.remote = null; S.step = 0; S.name = ''; S.role = ''; S.a = blank(); S.notes = {}; lsSet(LS + 'last', ''); render(); });
+      document.getElementById('restart').addEventListener('click', function () { S.id = null; S.status = 'draft'; S.remote = null; S.step = 0; S.name = ''; S.role = ''; S.roleText = ''; S.a = blank(); S.notes = {}; lsSet(LS + 'last', ''); render(); });
       return;
     }
     document.getElementById('back').addEventListener('click', function () { goto(S.step - 1); });
@@ -378,7 +385,7 @@ details.note textarea { margin-top: 8px; }
       document.getElementById('rs').textContent = rs.length ? rs.length + ' odpovědí (rozpracované i odeslané).' : 'Zatím nic, nebo špatný klíč.';
       if (!rs.length) return;
       var head = rows(blank()).map(function (r) { return r[0]; });
-      document.getElementById('rt').innerHTML = '<table><tr><th></th>' + rs.map(function (x) { return '<th>' + esc(x.name || '?') + '<br>' + esc(lab(ROLE, x.role)) + ' · ' + esc(x.id) + '<br>' + (x.status === 'sent' ? 'odesláno' : 'rozpracováno, krok ' + x.step) + '</th>'; }).join('') + '</tr>' +
+      document.getElementById('rt').innerHTML = '<table><tr><th></th>' + rs.map(function (x) { return '<th>' + esc(x.name || '?') + '<br>' + esc(lab(ROLE, x.role)) + (x.roleText ? ': ' + esc(x.roleText) : '') + ' · ' + esc(x.id) + '<br>' + (x.status === 'sent' ? 'odesláno' : 'rozpracováno, krok ' + x.step) + '</th>'; }).join('') + '</tr>' +
         head.map(function (hd, i) { return '<tr><th>' + esc(hd) + '</th>' + rs.map(function (x) { var b = blank(), aa = Object.assign(b, x.a || {}); aa.txt = Object.assign(blank().txt, aa.txt || {}); aa.dump = Object.assign(blank().dump, aa.dump || {}); aa.multi = Object.assign(blank().multi, aa.multi || {}); return '<td>' + esc(rows(aa)[i][1]) + '</td>'; }).join('') + '</tr>'; }).join('') +
         '<tr><th>Poznámky</th>' + rs.map(function (x) { return '<td>' + esc(Object.keys(x.notes || {}).map(function (k) { return k + ': ' + x.notes[k]; }).join(' · ')) + '</td>'; }).join('') + '</tr></table>';
     }, function () { document.getElementById('rs').textContent = 'Tabulku se nepodařilo načíst.'; });
