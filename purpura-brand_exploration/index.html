@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Purpura: ladění značky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* One decision per screen. Light frame in the studio's own ink and purple; Android tablet first (800 px), works on phone and desktop. */
+:root { --ink: #161616; --ink2: #5B5953; --line: #D6D0C7; --paper: #FFFFFF; --paper2: #F3F0EB; --pur: #5B1C9B; --red: #E2304A; --blue: #2C3BD6;
+  --sans: Archivo, 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper2); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.45; padding: 20px max(14px, env(safe-area-inset-left)) 90px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+h1 { font-size: clamp(38px, 7vw, 76px); line-height: .98; letter-spacing: -.035em; font-weight: 800; margin: 0; }
+h2 { font-size: clamp(26px, 4.2vw, 42px); line-height: 1.06; letter-spacing: -.025em; font-weight: 800; margin: 0; text-wrap: balance; }
+h3 { font-size: 18px; margin: 0; }
+p { margin: 0; }
+.dotl { display: inline-flex; align-items: center; gap: 10px; font: 500 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
+.dotl::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--pur); }
+.sub { color: var(--ink2); max-width: 66ch; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; font: 13px var(--mono); color: var(--ink2); }
+.prog { display: flex; gap: 4px; } .prog i { flex: 1; height: 6px; background: var(--line); } .prog i.on { background: #B9A6D2; } .prog i.cur { background: var(--pur); }
+.card { background: var(--paper); border: 1px solid var(--line); padding: clamp(16px, 3vw, 28px); display: flex; flex-direction: column; gap: 18px; }
+.dec { font: 13px var(--mono); color: var(--ink2); border-left: 3px solid var(--pur); padding-left: 10px; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.btn { font-weight: 700; padding: 14px 22px; background: var(--ink); color: #fff; border: 0; cursor: pointer; min-height: 48px; }
+.btn.pur { background: var(--pur); } .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn:disabled { opacity: .35; cursor: default; }
+.nav { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+input[type=text], textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); background: #fff; }
+textarea { min-height: 96px; resize: vertical; }
+label.f { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+label.f span.h { font-weight: 400; color: var(--ink2); font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip, .opt { cursor: pointer; border: 1px solid var(--line); background: #fff; padding: 12px 16px; text-align: left; min-height: 48px; }
+.chip[aria-pressed=true], .opt[aria-pressed=true] { background: var(--pur); color: #fff; border-color: var(--pur); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 230px), 100%), 1fr)); gap: 10px; }
+.opt b { display: block; } .opt .s { display: block; font-size: 15px; opacity: .8; margin-top: 2px; }
+.opt.full:not([aria-pressed=true]) { opacity: .45; }
+.idk { cursor: pointer; border: 1px dashed var(--line); background: transparent; padding: 8px 12px; font-size: 14px; color: var(--ink2); }
+.idk[aria-pressed=true] { background: var(--ink); color: #fff; border-style: solid; }
+.qrow { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; background: var(--paper2); padding: 10px 14px; }
+.legend b { font-family: var(--mono); }
+/* rating tiles: three visible buttons, tile click = yes */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--min, 300px), 100%), 1fr)); gap: 14px; }
+.tile { background: #fff; border: 2px solid var(--line); display: flex; flex-direction: column; cursor: pointer; }
+.tile img { width: 100%; display: block; background: var(--paper2); }
+.tile .tb { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.tile .nm { font-weight: 700; font-size: 18px; line-height: 1.2; }
+.tile .ds { font-size: 15px; color: var(--ink2); }
+.tile[data-s=best] { border-color: var(--pur); box-shadow: 0 0 0 3px var(--pur); }
+.tile[data-s=like] { border-color: var(--pur); }
+.tile[data-s=no] { opacity: .5; }
+.acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: auto; }
+.acts button { cursor: pointer; border: 1px solid var(--line); background: #fff; padding: 10px 4px; font-size: 15px; font-weight: 600; min-height: 44px; }
+.acts .a-best[aria-pressed=true] { background: var(--pur); color: #fff; border-color: var(--pur); }
+.acts .a-like[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.acts .a-no[aria-pressed=true] { background: var(--paper2); border-color: var(--ink); }
+.ctx { display: none; flex-direction: column; gap: 8px; } .tile.open .ctx { display: flex; }
+.ctx img { border: 1px solid var(--line); }
+.more { align-self: flex-start; background: none; border: 0; padding: 0; color: var(--pur); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.cap { font: 12px var(--mono); color: var(--ink2); text-transform: uppercase; letter-spacing: .06em; }
+/* rank */
+.rank { display: flex; flex-direction: column; gap: 8px; }
+.rk { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); background: #fff; padding: 10px 14px; cursor: pointer; text-align: left; min-height: 52px; }
+.rk .n { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; flex: none; }
+.rk[data-n] .n { background: var(--pur); border-color: var(--pur); color: #fff; }
+/* sliders: five dots, no default position */
+.sl { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.sl .l { text-align: right; } .sl .p { font-weight: 600; } .sl .p .e { display: block; font-weight: 400; font-size: 14px; color: var(--ink2); }
+.dots { display: flex; gap: 8px; }
+.dots button { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink2); background: #fff; cursor: pointer; padding: 0; }
+.dots button[aria-pressed=true] { background: var(--pur); border-color: var(--pur); }
+.sl.idkon .dots { opacity: .3; }
+.sl .x { grid-column: 1 / -1; justify-self: center; }
+@media (max-width: 620px) { .sl { grid-template-columns: 1fr 1fr; } .sl .dots { grid-column: 1 / -1; grid-row: 2; justify-content: center; } .sl .l { text-align: left; } .sl .r { text-align: right; } }
+/* colour swatches */
+.sw { border: 2px solid var(--line); background: #fff; cursor: pointer; padding: 0; text-align: left; display: flex; flex-direction: column; }
+.sw .fld { aspect-ratio: 4 / 3; position: relative; display: flex; align-items: flex-end; padding: 14px; color: #fff; font: 800 26px var(--sans); letter-spacing: .14em; }
+.sw .fld i { position: absolute; left: 14px; top: 14px; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+.sw .lb { padding: 10px 12px; } .sw .lb b { display: block; } .sw .lb span { font: 13px var(--mono); color: var(--ink2); }
+.sw[aria-pressed=true] { border-color: var(--ink); box-shadow: 0 0 0 3px var(--ink); }
+.mirror { display: flex; flex-direction: column; gap: 6px; } .mirror div { padding: 8px 0; border-bottom: 1px solid var(--line); } .mirror b { font-family: var(--mono); font-size: 13px; color: var(--ink2); display: block; text-transform: uppercase; letter-spacing: .05em; }
+.saved { font: 13px var(--mono); color: var(--ink2); }
+details.note summary { cursor: pointer; color: var(--ink2); }
+details.note textarea { margin-top: 8px; }
+.err { color: var(--red); font-weight: 600; }
+.code { font: 700 22px var(--mono); letter-spacing: .12em; }
+/* results */
+.res { overflow-x: auto; } .res table { border-collapse: collapse; background: #fff; font-size: 15px; min-width: 700px; }
+.res th, .res td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+.res th { background: var(--paper2); font: 600 13px var(--mono); }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function () {
+  /* Answers go to Kuba's Google Sheet through an Apps Script web app (no account needed).
+     Without SUBMIT_URL the answers stay in this browser and a copy button shows (local test). */
+  var SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbzm-h8IMydEBVDukMFJvSHh7khWhDFin6Y9MJvBY0kF1cnkO4ONdI39LLQxtFPisUHq/exec';
+  if (SUBMIT_URL.indexOf('__') === 0) SUBMIT_URL = '';
+  var LS = 'pp1-', MAILTO = 'me@kubanovak.cz';
+  var $app = document.getElementById('app');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  /* --- content: claim round 1 (2. 12. 2026), car wrap round 5, brand decisions 0001 to 0007, open questions --- */
+  var ROLE = [['adam', 'Adam'], ['tym', 'Tým studia'], ['jiny', 'Někdo jiný']];
+  var CLAIMS = [
+    ['spara', 'Čára nemusí být rovná. Spára ano.', 'Odvážný nápad a přesná stavba v jedné větě.'],
+    ['triada', 'Kreativita. Smysl. Realizace.', 'Tři slova s tečkami, jako rudá, purpura a modrá.'],
+    ['postavime', 'Navrhneme váš byt. A postavíme ho.', 'Holá pravda o tom, co děláte.'],
+    ['barvy', 'Rudá je nápad. Modrá je výkres. Purpura je váš byt.', 'Příběh jména a loga v jedné větě.'],
+    ['den', 'Byt, který vám zvedne den.', 'Pocit pro klienta, s mrknutím na zvednuté postele.'],
+    ['tecka', 'Tečka za rekonstrukcí.', 'Tečka z loga jako slovo: konec starostí s řemeslníky.'],
+    ['lampa', 'Lampa nemusí vypadat jako lampa.', 'Nejodvážnější, nejvíc o autorském designu.'],
+    ['fanatics', 'Logic extremists & beauty fanatics.', 'Anglický podpis vedle české věty: pod logo, do profilu, na záď auta.']
+  ];
+  var HERO = [
+    ['claim', 'Hlavní věta velká nahoře', 'Pod ní menší popis, co děláme. Web má od první vteřiny povahu.'],
+    ['sluzba', 'Nahoře co děláme, hlavní věta menší', 'Například „Navrhneme váš byt. A postavíme ho.“ a pod tím hlavní věta jako podpis.'],
+    ['mimo', 'Web věcně, hlavní věta jen na auto a do postů', 'Na webu jen popis služby.']
+  ];
+  var SLIDERS = [
+    ['hra', 'Věcně', 'Hravě', 'fakta, postup, čísla', 'nadsázka, vtip, překvapení'],
+    ['hlas', 'Skromně', 'Sebevědomě', 'nechat mluvit fotky', 'říct jasně, co si myslíme'],
+    ['jazyk', 'Lidsky', 'Odborně', 'jako u kafe s kamarádem', 'spára, výkres, dispozice bez vysvětlování'],
+    ['en', 'Jen česky', 'S anglickými vsuvkami', 'všechno česky', 'anglický podpis nebo slovo tu a tam'],
+    ['kdo', 'Pro všechny', 'Pro náročné', 'od prvního bytu po investici', 'hlavně větší zakázky a autorský design']
+  ];
+  var AUTO = [
+    ['02a', 'Překryv v gridu', 'Rudé a modré tečky se směrem k logu slévají do purpurové.'],
+    ['02b', 'Rozházené tečky', 'Fialové tečky různé velikosti, náhodně jako gepard.'],
+    ['03a', 'Celá purpura', 'Celé auto ve fialové, logo a věta na dveřích.'],
+    ['04', 'Tečky s popisky', 'Vtipné a technické popisky na dílech auta. Kontrola spár.'],
+    ['05', 'Velká tečka', 'Jeden velký kruh přes zadní roh a střechu. Nejlevnější.']
+  ];
+  var FOLIE = [['celo', 'Celopolep jde', 'Auto je naše, nebo leasing polep dovolí.'], ['rez', 'Jen řezaná fólie', 'Celopolep nejde nebo ho nechceme.'], ['nemame', 'Auto ještě nemáme', '']];
+  var BARVY = [
+    ['5B1C9B', 'Dnešní tmavá', 'z webu, platí teď'],
+    ['661A92', 'O kousek teplejší', ''],
+    ['701A88', 'Teplejší', ''],
+    ['7A1E6E', 'Nejteplejší, do vínova', '']
+  ];
+  var UROVNE = [
+    ['dnes', 'Ekonomická · Zlatý střed · Purpura', 'Jak to máte teď.'],
+    ['rozumna', 'Rozumná · Zlatý střed · Purpura', 'Jiné slovo místo „ekonomická“.'],
+    ['styl', 'Chytře · Hezky · Autorsky', 'Úrovně podle přístupu, ne podle peněz.']
+  ];
+  var UROVNE_WEB = [['bez', 'Ano, bez cen', 'Tři úrovně s popisem a příklady projektů.'], ['od', 'Ano, s cenou „od“', 'Orientační cena pomůže lidem se zařadit.'], ['ne', 'Ne, zatím neukazovat', '']];
+  var KARTON = [
+    ['posty', 'Posty', 'titulky kategorií: kuchyň, koupelna, úložné prostory'],
+    ['web', 'Web', 'místo ikon u kategorií a služeb'],
+    ['nabidky', 'Nabídky a prezentace', 'obálka, rozdělovníky, legenda materiálů'],
+    ['podklady', 'Věci do ruky', 'desky pro klienta, obálka, vzorník'],
+    ['nikde', 'Zatím nikde', 'nejdřív ať funguje základ']
+  ];
+  var GA = [['pristup', 'Nasdílím Kubovi přístup', 'stačí přístup jen ke čtení, na Kubův mail'], ['export', 'Pošlu export', 'hlavní čísla za poslední rok'], ['nemame', 'Analytics nemáme', '']];
+  var WEBKDO = [['ja', 'Já', ''], ['tym', 'Někdo z týmu', ''], ['kuba', 'Nikdo, ať to dělá Kuba', '']];
+  var WEBJAK = [['tyden', 'Každý týden', ''], ['mesic', 'Jednou za měsíc', ''], ['rok', 'Párkrát za rok', '']];
+  var NEWS = [['ano', 'Posíláme', ''], ['ne', 'Neposíláme', ''], ['chceme', 'Chceme začít', '']];
+
+  var STEPS = [
+    { id: 'uvod' },
+    { id: 'dump', t: 'Nejdřív vlastními slovy', d: 'Než uvidíš naše návrhy. Ať tě nic neovlivní.' },
+    { id: 'claim', t: 'Hlavní věta značky', d: 'Určuje, co bude v úvodu webu, na autě a v postech.' },
+    { id: 'rank', t: 'Tvoje top 3', d: 'Určuje pořadí, se kterým jdeme do dalšího kola.' },
+    { id: 'hero', t: 'Kam s hlavní větou na webu', d: 'Určuje úvod nového webu.' },
+    { id: 'ton', t: 'Jak má Purpura mluvit', d: 'Určuje tón webu, postů a nabídek.' },
+    { id: 'auto', t: 'Polep auta', d: 'Určuje směr, který dotáhneme na skutečné auto.' },
+    { id: 'barva', t: 'Odstín fialové', d: 'Určuje barvu značky (web, auto, tisk).' },
+    { id: 'urovne', t: 'Tři úrovně', d: 'Určuje názvy a jestli je ukážeme na webu.' },
+    { id: 'karton', t: 'Karton a papír', d: 'Určuje, kde se karton s popisky fixou objeví nejdřív.' },
+    { id: 'prakticke', t: 'Praktické věci', d: 'Pomůžou spustit nový web včas. Co nevíš, přeskoč.' },
+    { id: 'volne', t: 'Cokoli dalšího', d: '' },
+    { id: 'zrcadlo', t: 'Tvoje odpovědi', d: 'Zkontroluj a odešli. Do té doby se dá vracet.' },
+    { id: 'konec' }
+  ];
+  var N = STEPS.length - 1;
+
+  function blank() { return { dump: { kamarad: '', slovo: '' }, r: {}, rank: [], one: {}, sl: {}, multi: { karton: [] }, txt: { why: '', vlastni: '', hex: '', urovne: '', auto: '', projekt: '', ads: '', volne: '' } }; }
+  var S = { id: null, name: '', role: '', step: 0, a: blank(), notes: {}, status: 'draft', view: 'flow', saving: '', remote: null, open: {} };
+  function newId() { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '', i; for (i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function docOf() { return { v: 1, name: S.name, role: S.role, id: S.id, step: S.step, a: S.a, notes: S.notes, status: S.status, updatedAt: new Date().toISOString() }; }
+  var timer = null;
+  function push(d) { return SUBMIT_URL ? fetch(SUBMIT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), keepalive: true }) : Promise.reject(); }
+  function save(now) {
+    if (!S.id) return;
+    lsSet(LS + S.id, JSON.stringify(docOf()));
+    S.saving = SUBMIT_URL ? 'Ukládám…' : 'Uloženo v tomto prohlížeči';
+    paintSaved(); clearTimeout(timer);
+    var go = function () {
+      if (!SUBMIT_URL) { S.remote = false; return; }
+      push(docOf()).then(function () { S.saving = 'Uloženo ✓'; S.remote = true; paintSaved(); }, function () { S.saving = 'Uloženo v tomto prohlížeči'; S.remote = false; paintSaved(); });
+    };
+    if (now) go(); else timer = setTimeout(go, 1200);
+  }
+  function paintSaved() { var e = document.getElementById('saved'); if (e) e.textContent = S.saving; }
+  function load(id) {
+    id = (id || '').trim().toUpperCase();
+    var raw = lsGet(LS + id), d = null;
+    try { d = raw ? JSON.parse(raw) : null; } catch (e) {}
+    if (!d) return false;
+    var b = blank(), a = Object.assign(blank(), d.a || {});
+    a.dump = Object.assign(b.dump, a.dump || {}); a.txt = Object.assign(b.txt, a.txt || {}); a.multi = Object.assign(b.multi, a.multi || {});
+    S.id = d.id; S.name = d.name; S.role = d.role || ''; S.step = Math.max(1, Math.min(N - 1, d.step || 1)); S.a = a; S.notes = d.notes || {}; S.status = d.status || 'draft';
+    if (S.status === 'sent') S.step = N;
+    lsSet(LS + 'last', S.id); render(); return true;
+  }
+
+  /* --- rating: ★ top (one), ✓ yes (capped), ✕ no (unlimited); tile click = ✓ --- */
+  function R(q) { var r = S.a.r[q] || (S.a.r[q] = { best: '', like: [], no: [], idk: false }); return r; }
+  function rateState(q, k) { var r = R(q); return r.best === k ? 'best' : r.like.indexOf(k) >= 0 ? 'like' : r.no.indexOf(k) >= 0 ? 'no' : ''; }
+  function setRate(q, k, val, cap) {
+    var r = R(q), cur = rateState(q, k), i; r.idk = false;
+    if ((i = r.like.indexOf(k)) >= 0) r.like.splice(i, 1);
+    if ((i = r.no.indexOf(k)) >= 0) r.no.splice(i, 1);
+    if (r.best === k) r.best = '';
+    if (cur === val) return;
+    if (val === 'best') { if (r.best) r.like.push(r.best); r.best = k; }
+    else if (val === 'like') r.like.push(k);
+    else r.no.push(k);
+    while (cap && r.like.length > cap) r.like.shift();
+  }
+  function idk(q, kind) { var on = kind === 'one' ? S.a.one[q] === 'idk' : kind === 'sl' ? S.a.sl[q] === 0 : (S.a.r[q] || {}).idk; return '<button type="button" class="idk" data-idk="' + q + '" data-kind="' + (kind || 'r') + '" aria-pressed="' + !!on + '">Nevím / nemám názor</button>'; }
+  function legend(cap) { return '<div class="legend"><span><b>★ Top</b> jen jedna</span><span><b>✓ Ano</b> ' + (cap ? 'nejvýš ' + cap + ' (★ se nepočítá)' : 'kolik chceš') + '</span><span><b>✕ Ne</b> kolik chceš</span><span>Klik na dlaždici = ✓</span></div>'; }
+  function grid(q, list, img, ctx, min) {
+    return '<div class="grid" style="--min:' + (min || '300px') + '">' + list.map(function (o) {
+      var s = rateState(q, o[0]), open = S.open[q + o[0]];
+      return '<div class="tile' + (open ? ' open' : '') + '" data-q="' + q + '" data-k="' + o[0] + '" data-s="' + s + '"><img src="' + img(o[0]) + '" alt="' + esc(o[1]) + '" loading="lazy"><div class="tb"><span class="nm">' + esc(o[1]) + '</span><span class="ds">' + esc(o[2]) + '</span>' +
+        (ctx ? '<button type="button" class="more" data-more="' + q + o[0] + '">' + (open ? 'Skrýt ukázky' : 'Ukázat na webu a na autě') + '</button><div class="ctx">' + ctx(o[0]) + '</div>' : '') +
+        '<div class="acts">' + [['best', '★ Top'], ['like', '✓ Ano'], ['no', '✕ Ne']].map(function (v) { return '<button type="button" class="a-' + v[0] + '" data-val="' + v[0] + '" aria-pressed="' + (s === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div></div></div>';
+    }).join('') + '</div>';
+  }
+  function opts(q, list, min, multiCap) {
+    var cur = multiCap ? S.a.multi[q] || [] : S.a.one[q];
+    return '<div class="opts" style="--min:' + (min || '230px') + '">' + list.map(function (o) {
+      var on = multiCap ? cur.indexOf(o[0]) >= 0 : cur === o[0], full = multiCap && !on && cur.length >= multiCap;
+      return '<button type="button" class="opt' + (full ? ' full' : '') + '" data-' + (multiCap ? 'multi' : 'one') + '="' + q + '" data-k="' + o[0] + '"' + (multiCap ? ' data-cap="' + multiCap + '"' : '') + ' aria-pressed="' + on + '"><b>' + esc(o[1]) + '</b>' + (o[2] ? '<span class="s">' + esc(o[2]) + '</span>' : '') + '</button>';
+    }).join('') + (multiCap ? '' : '<button type="button" class="opt" data-one="' + q + '" data-k="idk" aria-pressed="' + (cur === 'idk') + '"><b>Nevím / nemám názor</b></button>') + '</div>';
+  }
+  function tx(k, ph, rows) { return rows ? '<textarea data-txt="' + k + '" maxlength="600" placeholder="' + esc(ph) + '">' + esc(S.a.txt[k]) + '</textarea>' : '<input type="text" data-txt="' + k + '" maxlength="200" placeholder="' + esc(ph) + '" value="' + esc(S.a.txt[k]) + '">'; }
+  function note(id) { var v = S.notes[id] || ''; return '<details class="note"' + (v ? ' open' : '') + '><summary>Přidat poznámku (nepovinné)</summary><textarea id="note" maxlength="500" placeholder="Co tě napadlo, co se ti líbí nebo vadí">' + esc(v) + '</textarea></details>'; }
+  function lab(list, k) { var r = list.filter(function (x) { return x[0] === k; })[0]; return r ? r[1] : k === 'idk' ? 'nevím' : k; }
+  function rankPool() { var r = S.a.r.claim || { best: '', like: [], no: [] }; return CLAIMS.filter(function (c) { return (r.no || []).indexOf(c[0]) < 0; }).sort(function (x, y) { var w = function (k) { return r.best === k ? 0 : (r.like || []).indexOf(k) >= 0 ? 1 : 2; }; return w(x[0]) - w(y[0]); }); }
+  function rankSeed() { var r = S.a.r.claim; if (!S.a.rank.length && r && r.best) S.a.rank = [r.best]; }
+
+  function stepHtml(st) {
+    var a = S.a;
+    if (st.id === 'dump') return '<label class="f">Kamarád se tě zeptá, co Purpura dělá. Co mu řekneš jednou dvěma větami?<textarea data-dump="kamarad" maxlength="600">' + esc(a.dump.kamarad) + '</textarea></label>' +
+      '<label class="f">Jaké jedno slovo má lidi napadnout, když se řekne Purpura?' + '<input type="text" data-dump="slovo" maxlength="60" value="' + esc(a.dump.slovo) + '"></label>';
+    if (st.id === 'claim') return '<p class="sub">Osm kandidátů, všechno pracovní verze. Každá je ukázaná jako post, pod tlačítkem i v úvodu webu a na autě. Poslední je anglický podpis, který by šel vedle české věty.</p><div class="qrow">' + legend(3) + idk('claim') + '</div>' +
+      grid('claim', CLAIMS, function (k) { return 'img/claim-' + k + '-ig.jpg'; }, function (k) { return '<span class="cap">Úvod webu</span><img src="img/claim-' + k + '-web.jpg" alt="" loading="lazy"><span class="cap">Auto, dveře</span><img src="img/claim-' + k + '-auto.jpg" alt="" loading="lazy">'; }, '280px') + note(st.id);
+    if (st.id === 'rank') { rankSeed(); var pool = rankPool();
+      return '<p class="sub">Klikni postupně na první, druhou a třetí. Dalším kliknutím položku z pořadí vyndáš. Věty, které jsi dal ✕, tu nejsou.</p><div class="rank">' + pool.map(function (c) { var i = a.rank.indexOf(c[0]); return '<button type="button" class="rk" data-rank="' + c[0] + '"' + (i >= 0 ? ' data-n="' + (i + 1) + '"' : '') + '><span class="n">' + (i >= 0 ? i + 1 : '') + '</span><span>' + esc(c[1]) + '</span></button>'; }).join('') + '</div>' +
+        '<label class="f">Proč zrovna jednička?' + tx('why', 'Co na ní sedí, co se ti na ostatních nelíbí', 1) + '</label>' +
+        '<label class="f">Chceš některou přepsat, nebo máš vlastní větu?<span class="h">Klidně jen kus nebo slovo, které tam chybí.</span>' + tx('vlastni', 'Třeba: Čára nemusí být rovná, ale…', 1) + '</label>'; }
+    if (st.id === 'hero') return '<div class="qrow"><h3>Jak má vypadat první obrazovka webu?</h3></div>' + opts('hero', HERO, '260px') + note(st.id);
+    if (st.id === 'ton') return '<p class="sub">Obě strany jsou v pořádku. Klikni na tečku tam, kde má Purpura být. Nic není předvyplněné.</p>' + SLIDERS.map(function (s) { var v = a.sl[s[0]];
+      return '<div class="sl' + (v === 0 ? ' idkon' : '') + '"><span class="p l">' + esc(s[1]) + (s[3] ? '<span class="e">' + esc(s[3]) + '</span>' : '') + '</span><div class="dots">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-sl="' + s[0] + '" data-v="' + n + '" aria-pressed="' + (v === n) + '" aria-label="' + esc(s[1] + ' ' + (6 - n) + ', ' + s[2] + ' ' + n) + '"></button>'; }).join('') + '</div><span class="p r">' + esc(s[2]) + (s[4] ? '<span class="e">' + esc(s[4]) + '</span>' : '') + '</span><span class="x">' + idk(s[0], 'sl') + '</span></div>'; }).join('') + note(st.id);
+    if (st.id === 'auto') return '<p class="sub">Páté kolo z plátna, bok a záď. Věty na autě jsou zatím pracovní, vybírá se směr, ne text.</p><div class="qrow">' + legend(2) + idk('auto') + '</div>' + grid('auto', AUTO, function (k) { return 'img/auto-' + k + '.jpg'; }, null, '420px') +
+      '<div class="qrow"><h3>Jde na auto celopolep?</h3></div>' + opts('folie', FOLIE, '220px') +
+      '<label class="f">Jaké auto to nakonec je (model, barva)?<span class="h">Ideálně pošli Kubovi fotku z boku a zezadu.</span>' + tx('auto', 'Třeba Škoda Octavia Combi, bílá') + '</label>' + note(st.id);
+    if (st.id === 'barva') return '<p class="sub">Čtyři odstíny tmavé fialové vedle sebe, od dnešní po teplejší. Na tabletu se barvy můžou lišit od tisku, jde o směr.</p>' +
+      '<div class="opts" style="--min:200px">' + BARVY.map(function (b) { return '<button type="button" class="sw" data-one="barva" data-k="' + b[0] + '" aria-pressed="' + (a.one.barva === b[0]) + '"><span class="fld" style="background:#' + b[0] + '"><i></i>PURPURA</span><span class="lb"><b>' + esc(b[1]) + '</b><span>#' + b[0] + (b[2] ? ' · ' + esc(b[2]) : '') + '</span></span></button>'; }).join('') + '</div>' +
+      '<div class="chips"><button type="button" class="idk" data-one="barva" data-k="idk" aria-pressed="' + (a.one.barva === 'idk') + '">Nevím / nemám názor</button></div>' +
+      '<label class="f">Máš vlastní HEX? Napiš ho sem.' + tx('hex', '#') + '</label>' + note(st.id);
+    if (st.id === 'urovne') return '<div class="qrow"><h3>Jak se mají úrovně jmenovat?</h3></div>' + opts('urovne', UROVNE, '260px') +
+      '<label class="f">Vlastní názvy' + tx('urovne', 'Když nic nesedí') + '</label>' +
+      '<div class="qrow"><h3>Ukázat tři úrovně na webu?</h3></div>' + opts('urovneweb', UROVNE_WEB, '220px') + note(st.id);
+    if (st.id === 'karton') return '<p class="sub">Domluvili jsme se, že karton nebo papír s popisky fixou je doplněk tam, kde ukazujeme kategorii, a nesmí působit levně. Vyber nejvýš dvě místa, kde začít.</p>' + opts('karton', KARTON, '220px', 2) + note(st.id);
+    if (st.id === 'prakticke') return '<div class="qrow"><h3>Google Analytics</h3></div>' + opts('ga', GA, '220px') +
+      '<label class="f">Podklady k projektu: které jeden až dva projekty pošleš a kdy?<span class="h">Ideálně celá složka (klidně očištěná kopie) a hlavní mailová konverzace.</span>' + tx('projekt', 'Třeba Karlín, do pátku') + '</label>' +
+      '<div class="qrow"><h3>Kdo bude na novém webu upravovat obsah?</h3></div>' + opts('webkdo', WEBKDO, '180px') +
+      '<div class="qrow"><h3>Jak často přibude projekt nebo novinka?</h3></div>' + opts('webjak', WEBJAK, '180px') +
+      '<label class="f">Kdy zapínáš Google Ads?<span class="h">Nový web uprostřed měření rozbije srovnání před a po.</span>' + tx('ads', 'Třeba v lednu, už běží, nebo nepoužíváme') + '</label>' +
+      '<div class="qrow"><h3>Newsletter</h3></div>' + opts('news', NEWS, '180px');
+    if (st.id === 'volne') return '<label class="f">Cokoli dalšího, co by Kuba měl vědět?' + tx('volne', 'Nápad, obava, reference, cokoli', 1) + '</label>';
+    if (st.id === 'zrcadlo') return mirror(a) + '<div class="nav"><span class="sub">Odesláním se odpovědi zamknou.</span><button class="btn pur" id="send" type="button">Odeslat Kubovi</button></div>';
+    return '';
+  }
+  function rated(r, list) { if (!r) return ''; if (r.idk) return 'nevím'; var o = []; if (r.best) o.push('★ ' + lab(list, r.best)); (r.like || []).forEach(function (k) { o.push('✓ ' + lab(list, k)); }); (r.no || []).forEach(function (k) { o.push('✕ ' + lab(list, k)); }); return o.join(' · '); }
+  function slTxt(a) { return SLIDERS.map(function (s) { var v = a.sl[s[0]]; return v === undefined ? '' : v === 0 ? s[1] + ' / ' + s[2] + ': nevím' : s[1] + ' / ' + s[2] + ': ' + v + ' z 5'; }).filter(Boolean).join(' · '); }
+  function rows(a) {
+    return [
+      ['Vlastními slovy', [a.dump.kamarad, a.dump.slovo && 'Slovo: ' + a.dump.slovo].filter(Boolean).join(' · ')],
+      ['Hlavní věta', rated(a.r.claim, CLAIMS)],
+      ['Pořadí', (a.rank || []).map(function (k, i) { return (i + 1) + '. ' + lab(CLAIMS, k); }).join(' · ')],
+      ['Proč a vlastní věta', [a.txt.why, a.txt.vlastni].filter(Boolean).join(' · ')],
+      ['Web, první obrazovka', a.one.hero ? lab(HERO, a.one.hero) : ''],
+      ['Tón (1 = levá strana, 5 = pravá)', slTxt(a)],
+      ['Auto', [rated(a.r.auto, AUTO), a.one.folie && lab(FOLIE, a.one.folie), a.txt.auto].filter(Boolean).join(' · ')],
+      ['Fialová', [a.one.barva && (a.one.barva === 'idk' ? 'nevím' : '#' + a.one.barva), a.txt.hex && 'vlastní ' + a.txt.hex].filter(Boolean).join(' · ')],
+      ['Tři úrovně', [a.one.urovne && lab(UROVNE, a.one.urovne), a.txt.urovne, a.one.urovneweb && 'web: ' + lab(UROVNE_WEB, a.one.urovneweb)].filter(Boolean).join(' · ')],
+      ['Karton', (a.multi.karton || []).map(function (k) { return lab(KARTON, k); }).join(' · ')],
+      ['Praktické', [a.one.ga && 'GA: ' + lab(GA, a.one.ga), a.txt.projekt && 'Projekt: ' + a.txt.projekt, a.one.webkdo && 'Web upravuje: ' + lab(WEBKDO, a.one.webkdo), a.one.webjak && lab(WEBJAK, a.one.webjak), a.txt.ads && 'Ads: ' + a.txt.ads, a.one.news && 'Newsletter: ' + lab(NEWS, a.one.news)].filter(Boolean).join(' · ')],
+      ['Cokoli dalšího', a.txt.volne]
+    ];
+  }
+  function mirror(a) { return '<div class="mirror">' + rows(a).map(function (r) { return '<div><b>' + esc(r[0]) + '</b>' + (r[1] ? esc(r[1]) : '<span class="sub">nevyplněno</span>') + '</div>'; }).join('') + '</div>'; }
+  function plain() { return 'Purpura, ladění značky: ' + S.name + ' (' + S.id + ')\n' + rows(S.a).map(function (r) { return r[0] + ': ' + (r[1] || '-'); }).join('\n') + '\nPoznámky: ' + JSON.stringify(S.notes); }
+
+  function render() {
+    if (S.view === 'res') return renderRes();
+    var st = STEPS[S.step], h = '';
+    if (st.id === 'uvod') {
+      var last = lsGet(LS + 'last');
+      h = '<span class="dotl">Purpura × Kuba · ladění značky</span><h1>Pár rozhodnutí, ať se pohneme.</h1>' +
+        '<p class="sub">Asi 15 minut. Hlavní věta, tón, auto, fialová, tři úrovně a pár praktických věcí k webu. Všechno je nepovinné, u každé otázky jde říct Nevím. Každý vyplňuje sám, ať se navzájem neovlivníte; rozdíly probereme na schůzce. Ukládá se průběžně; vrátit se dá ve stejném prohlížeči přes kód.</p>' +
+        '<div class="card"><label class="f">Jméno<input type="text" id="nm" maxlength="60" value="' + esc(S.name) + '"></label><div class="chips">' + ROLE.map(function (r) { return '<button type="button" class="chip" data-role="' + r[0] + '" aria-pressed="' + (S.role === r[0]) + '">' + r[1] + '</button>'; }).join('') + '</div>' +
+        '<div class="nav"><span></span><button class="btn pur" id="go" type="button">Začít</button></div></div>' +
+        '<details class="note"' + (last ? ' open' : '') + '><summary>Pokračovat v rozpracovaném</summary><div class="card" style="margin-top:10px"><label class="f">Kód z minula<input type="text" id="cd" maxlength="5" value="' + esc(last || '') + '"></label><div class="nav"><span class="err" id="err"></span><button class="btn ghost" id="resume" type="button">Pokračovat</button></div></div></details>';
+    } else if (st.id === 'konec') {
+      h = '<span class="dotl">Hotovo</span><h1>Díky, ' + esc(S.name || 'odesláno') + '.</h1><p class="sub">' + (S.remote === false ? 'Odpovědi se nepodařilo poslat, zůstaly jen v tomto prohlížeči. Zkopíruj je prosím a pošli Kubovi mailem.' : 'Odpovědi má Kuba. Do dalšího kola z nich udělá dvě nebo tři finální věty a dotáhne auto.') + '</p>' +
+        '<p>Tvůj kód: <span class="code">' + esc(S.id) + '</span></p><div class="nav"><button class="btn ghost" id="copy" type="button">Zkopírovat odpovědi</button><button class="btn ghost" id="restart" type="button">Vyplnit znovu (jiný člověk)</button></div>';
+    } else {
+      h = '<div class="top"><span>' + esc(S.name || '') + ' · kód <b>' + esc(S.id) + '</b></span><span class="saved" id="saved">' + esc(S.saving) + '</span></div>' +
+        '<div class="prog">' + STEPS.slice(1, N).map(function (x, i) { return '<i class="' + (i + 1 < S.step ? 'on' : i + 1 === S.step ? 'cur' : '') + '"></i>'; }).join('') + '</div>' +
+        '<span class="dotl">' + S.step + ' z ' + (N - 1) + '</span><h2>' + esc(st.t) + '</h2>' + (st.d ? '<p class="dec">' + esc(st.d) + '</p>' : '') +
+        '<div class="card" id="step">' + stepHtml(st) + '</div>' +
+        '<div class="nav"><button class="btn ghost" id="back" type="button">Zpět</button>' + (st.id === 'zrcadlo' ? '' : '<button class="btn" id="next" type="button">Dál</button>') + '</div>';
+    }
+    $app.innerHTML = h; bind(st);
+  }
+  function goto(n) { S.step = Math.max(0, Math.min(N - 1, n)); save(); render(); window.scrollTo(0, 0); }
+  function each(sel, fn) { Array.prototype.forEach.call($app.querySelectorAll(sel), fn); }
+  function bind(st) {
+    var a = S.a, ch = function () { var y = window.scrollY; save(); render(); window.scrollTo(0, y); };
+    if (st.id === 'uvod') {
+      each('[data-role]', function (e) { e.addEventListener('click', function () { var n = document.getElementById('nm').value; S.role = S.role === e.dataset.role ? '' : e.dataset.role; S.name = n; render(); }); });
+      document.getElementById('go').addEventListener('click', function () { S.name = document.getElementById('nm').value.trim(); if (!S.id) S.id = newId(); lsSet(LS + 'last', S.id); goto(1); });
+      document.getElementById('resume').addEventListener('click', function () { if (!load(document.getElementById('cd').value)) document.getElementById('err').textContent = 'Takový kód v tomto prohlížeči nemám.'; });
+      return;
+    }
+    if (st.id === 'konec') {
+      document.getElementById('copy').addEventListener('click', function () { var t = plain(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { alert('Zkopírováno. Pošli to prosím na ' + MAILTO + '.'); }, function () { prompt('Zkopíruj a pošli na ' + MAILTO, t); }); });
+      document.getElementById('restart').addEventListener('click', function () { S.id = null; S.status = 'draft'; S.remote = null; S.step = 0; S.name = ''; S.role = ''; S.a = blank(); S.notes = {}; lsSet(LS + 'last', ''); render(); });
+      return;
+    }
+    document.getElementById('back').addEventListener('click', function () { goto(S.step - 1); });
+    var nx = document.getElementById('next'); if (nx) nx.addEventListener('click', function () { goto(S.step + 1); });
+    var nt = document.getElementById('note'); if (nt) nt.addEventListener('input', function () { S.notes[st.id] = nt.value; save(); });
+    each('.tile', function (t) {
+      t.addEventListener('click', function (ev) {
+        var q = t.dataset.q, k = t.dataset.k, cap = q === 'claim' ? 3 : 2;
+        var m = ev.target.closest('[data-more]'); if (m) { S.open[m.dataset.more] = !S.open[m.dataset.more]; ch(); return; }
+        if (ev.target.closest('.ctx')) return;
+        var b = ev.target.closest('[data-val]'); setRate(q, k, b ? b.dataset.val : (rateState(q, k) ? rateState(q, k) : 'like'), cap);
+        if (q === 'claim') a.rank = a.rank.filter(function (x) { return R('claim').no.indexOf(x) < 0; });
+        ch();
+      });
+    });
+    each('[data-idk]', function (e) { e.addEventListener('click', function () { var q = e.dataset.idk, k = e.dataset.kind; if (k === 'sl') { if (a.sl[q] === 0) delete a.sl[q]; else a.sl[q] = 0; } else { var on = !R(q).idk; a.r[q] = { best: '', like: [], no: [], idk: on }; } ch(); }); });
+    each('[data-one]', function (e) { e.addEventListener('click', function () { var q = e.dataset.one; a.one[q] = a.one[q] === e.dataset.k ? '' : e.dataset.k; ch(); }); });
+    each('[data-multi]', function (e) { e.addEventListener('click', function () { var q = e.dataset.multi, k = e.dataset.k, cap = +e.dataset.cap, l = a.multi[q] || (a.multi[q] = []), i = l.indexOf(k); if (i >= 0) l.splice(i, 1); else { if (k === 'nikde') l.length = 0; else if ((i = l.indexOf('nikde')) >= 0) l.splice(i, 1); if (l.length < cap) l.push(k); } ch(); }); });
+    each('[data-sl]', function (e) { e.addEventListener('click', function () { var k = e.dataset.sl, v = +e.dataset.v; if (a.sl[k] === v) delete a.sl[k]; else a.sl[k] = v; ch(); }); });
+    each('[data-rank]', function (e) { e.addEventListener('click', function () { var k = e.dataset.rank, i = a.rank.indexOf(k); if (i >= 0) a.rank.splice(i, 1); else if (a.rank.length < 3) a.rank.push(k); ch(); }); });
+    each('[data-txt]', function (e) { e.addEventListener('input', function () { a.txt[e.dataset.txt] = e.value; save(); }); });
+    each('[data-dump]', function (e) { e.addEventListener('input', function () { a.dump[e.dataset.dump] = e.value; save(); }); });
+    var sd = document.getElementById('send'); if (sd) sd.addEventListener('click', function () { S.status = 'sent'; S.remote = null; S.step = N; lsSet(LS + S.id, JSON.stringify(docOf())); if (!SUBMIT_URL) { S.remote = false; render(); return; } S.saving = 'Odesílám…'; push(docOf()).then(function () { S.remote = true; render(); }, function () { S.remote = false; render(); }); render(); window.scrollTo(0, 0); });
+  }
+
+  /* --- results for Kuba: #vysledky=KEY reads the Sheet, respondents side by side --- */
+  function renderRes() {
+    var key = (location.hash.match(/vysledky=([^&]+)/) || [])[1];
+    $app.innerHTML = '<span class="dotl">Výsledky</span><h2>Purpura: ladění značky</h2><p class="sub" id="rs">Načítám…</p><div class="res" id="rt"></div><div><button class="btn ghost" id="toflow" type="button">Zpět na dotazník</button></div>';
+    document.getElementById('toflow').addEventListener('click', function () { location.hash = ''; });
+    if (!SUBMIT_URL) { document.getElementById('rs').textContent = 'Lokální verze bez napojení na tabulku.'; return; }
+    fetch(SUBMIT_URL + '?key=' + encodeURIComponent(key || '')).then(function (r) { return r.json(); }).then(function (d) {
+      var rs = (d.rows || []).filter(function (x) { return x && x.v === 1; });
+      document.getElementById('rs').textContent = rs.length ? rs.length + ' odpovědí (rozpracované i odeslané).' : 'Zatím nic, nebo špatný klíč.';
+      if (!rs.length) return;
+      var head = rows(blank()).map(function (r) { return r[0]; });
+      document.getElementById('rt').innerHTML = '<table><tr><th></th>' + rs.map(function (x) { return '<th>' + esc(x.name || '?') + '<br>' + esc(lab(ROLE, x.role)) + ' · ' + esc(x.id) + '<br>' + (x.status === 'sent' ? 'odesláno' : 'rozpracováno, krok ' + x.step) + '</th>'; }).join('') + '</tr>' +
+        head.map(function (hd, i) { return '<tr><th>' + esc(hd) + '</th>' + rs.map(function (x) { var b = blank(), aa = Object.assign(b, x.a || {}); aa.txt = Object.assign(blank().txt, aa.txt || {}); aa.dump = Object.assign(blank().dump, aa.dump || {}); aa.multi = Object.assign(blank().multi, aa.multi || {}); return '<td>' + esc(rows(aa)[i][1]) + '</td>'; }).join('') + '</tr>'; }).join('') +
+        '<tr><th>Poznámky</th>' + rs.map(function (x) { return '<td>' + esc(Object.keys(x.notes || {}).map(function (k) { return k + ': ' + x.notes[k]; }).join(' · ')) + '</td>'; }).join('') + '</tr></table>';
+    }, function () { document.getElementById('rs').textContent = 'Tabulku se nepodařilo načíst.'; });
+  }
+
+  window.addEventListener('hashchange', function () { S.view = /vysledky=/.test(location.hash) ? 'res' : 'flow'; render(); });
+  S.view = /vysledky=/.test(location.hash) ? 'res' : 'flow';
+  render();
+})();
+</script>
+</body>
+</html>
