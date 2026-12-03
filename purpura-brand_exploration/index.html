@@ -8,10 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* v3 (3. 12. 2026): brand exploration. Three axes from conservative to wildest, then quick rounds of 8 random tiles,
-   purple shade, small claim step, practical asks. UI after the Krunchly questionnaire: neutral white frame, one decision
+/* v4 (3. 12. 2026, after Kuba's feedback): finalise the identity and the system, not the web. Basic to complex: five principle
+   axes (dot, overlap, type, purple, other colours) with the purple shade, quick rounds (elements first, then applications),
+   one simple layout axis at the end, small claim step, practical asks. UI after the Krunchly questionnaire: neutral white frame, one decision
    per screen, sticky progress, bottom nav, joined five-square rating. Android tablet first (800 px), works on phone and desktop. */
-:root { --bg: #fff; --ink: #161616; --ink2: #55534E; --ink3: #75726B; --line: #E3E1DC; --line2: #C9C6BF; --tint: #F4F2EE; --pur: #5B1C9B; --red: #E2304A; --blue: #2C3BD6;
+:root { --bg: #fff; --ink: #161616; --ink2: #3D3B37; --ink3: #5E5B55; --line: #E3E1DC; --line2: #C9C6BF; --tint: #F4F2EE; --pur: #5B1C9B; --red: #E2304A; --blue: #2C3BD6;
   --sans: Archivo, 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', Menlo, monospace; color-scheme: light; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -78,30 +79,18 @@ details.note textarea { margin-top: 8px; }
 .cap .nm span { color: var(--ink2); }
 .im { display: block; width: 100%; padding: 0; border: 0; background: var(--tint); cursor: zoom-in; position: relative; }
 .im img { display: block; width: 100%; height: 100%; object-fit: contain; }
-/* axis: five versions side by side, conservative to wildest */
-.ends { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; font: 500 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink2); margin: 4px 0 14px; }
-.ends i { height: 2px; background: linear-gradient(90deg, var(--line2), var(--ink)); position: relative; }
+/* axis: the same element in 4 or 5 versions, calm to wild; grid that wraps, never scrolls sideways */
+.ends { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; font: 600 14px var(--sans); color: var(--ink); margin: 4px 0 18px; }
+.ends i { height: 2px; background: var(--ink); position: relative; }
 .ends i::after { content: ''; position: absolute; right: -2px; top: -4px; border-left: 8px solid var(--ink); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
-.axis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; }
+.axis { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 32px 16px; }
+@media (max-width: 1279px) { .axis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .axis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .axis { grid-template-columns: minmax(0, 1fr); } }
 .ax { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.ax[data-pick=true] .im { outline: 3px solid var(--pur); outline-offset: 3px; }
-.ax[data-moc=true] .im img { opacity: .4; }
-.ax .flag { position: absolute; left: 8px; top: 8px; font: 500 11px var(--mono); padding: 4px 6px; background: var(--pur); color: #fff; letter-spacing: .02em; }
-.ax .flag.m { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
-.ax .cap { min-height: 3.6em; }
-.hint { display: none; font: 12px var(--mono); color: var(--ink3); margin-top: 8px; }
-@media (max-width: 1099px) {
-  .axis { grid-auto-columns: min(320px, 76vw); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-right: 16px; }
-  .ax { scroll-snap-align: start; }
-  .hint { display: block; }
-}
-.pick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 760px; }
-.pick button { border: 1px solid var(--line2); background: #fff; cursor: pointer; padding: 10px 4px; min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
-.pick button + button { margin-left: -1px; }
-.pick b { font: 600 18px/1 var(--mono); } .pick span { font-size: 11px; line-height: 1.15; color: var(--ink3); text-align: center; }
-.pick button[aria-pressed=true] { background: var(--pur); border-color: var(--pur); color: #fff; position: relative; z-index: 1; } .pick button[aria-pressed=true] span { color: #fff; }
-.pick.moc button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); }
-.pick button:disabled { opacity: .3; cursor: default; }
+.ax .im { border: 1px solid var(--line2); background: #fff; }
+.ax .cap .nm span { color: var(--ink); }
+.ax .cap { min-height: 3.9em; }
 .qrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 26px 0 10px; }
 .qrow h3 { font-size: 18px; }
 .idk { cursor: pointer; border: 1px dashed var(--line2); background: transparent; padding: 7px 12px; font-size: 14px; color: var(--ink2); }
@@ -151,6 +140,73 @@ details.note textarea { margin-top: 8px; }
 .res th, .res td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; text-align: left; white-space: pre-line; }
 .res th { background: var(--tint); font: 500 12px var(--mono); }
 .res td.n { text-align: right; font-family: var(--mono); white-space: nowrap; }
+/* live motion axis (Tečka v pohybu): square tiles, CSS keyframes only */
+.ax .im.mo { aspect-ratio: 1 / 1; cursor: default; overflow: hidden; display: block; background: #fff; container-type: inline-size; }
+.mo i { display: block; font-style: normal; }
+.mo .lg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: .55em; font: 500 7cqw/1 var(--mono, 'IBM Plex Mono', monospace); letter-spacing: .16em; color: var(--ink); }
+.mo .lg i { width: .78em; height: .78em; border-radius: 50%; background: var(--pur); }
+.ax .im.mo.m2 { display: flex; flex-direction: column; justify-content: center; padding-left: 12%; background: #F3F0EB; }
+.mo.m2 .w { display: flex; align-items: center; margin: 2cqw 0; gap: 3.4cqw; font: 800 10cqw/1 Archivo, sans-serif; letter-spacing: -.04em; color: var(--ink); }
+.mo.m2 .w i { width: 5cqw; height: 5cqw; border-radius: 50%; background: var(--pur); animation: moBreath 2.6s cubic-bezier(.45, 0, .55, 1) infinite; }
+.mo.m2 .w.q { color: #8C877F; } .mo.m2 .w.q i { background: transparent; animation: none; }
+@keyframes moBreath { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.32); } 60% { transform: scale(1.26); } }
+.mo.m3 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mo.m3 .cur { position: absolute; left: 0; top: 0; animation: moCur 5s cubic-bezier(.45, 0, .3, 1) infinite; }
+.mo.m3 .cur i { position: absolute; left: -11cqw; top: -11cqw; width: 22cqw; height: 22cqw; border-radius: 50%; background: var(--pur); color: #fff; font: 700 4.2cqw/22cqw Archivo, sans-serif; text-align: center; animation: moPop 5s infinite; }
+.mo.m3 .cur svg { position: absolute; left: 0; top: 0; width: 4.6cqw; }
+@keyframes moCur { 0% { transform: translate(18cqw, 78cqw); } 30% { transform: translate(48cqw, 48cqw); } 55% { transform: translate(62cqw, 36cqw); } 80% { transform: translate(38cqw, 60cqw); } 100% { transform: translate(18cqw, 78cqw); } }
+@keyframes moPop { 0%, 8% { transform: scale(0); } 18% { transform: scale(1.12); } 24%, 86% { transform: scale(1); } 94%, 100% { transform: scale(0); } }
+.mo.m4 { background: #F3F0EB; }
+.mo.m4 .w { position: absolute; left: 22cqw; font: 800 10cqw/1 Archivo, sans-serif; letter-spacing: -.04em; color: var(--ink); }
+.mo.m4 .w:nth-child(1) { top: 24cqw; } .mo.m4 .w:nth-child(2) { top: 45cqw; } .mo.m4 .w:nth-child(3) { top: 66cqw; }
+.mo.m4 .hop { position: absolute; left: 11cqw; top: 26cqw; width: 6cqw; height: 6cqw; border-radius: 50%; background: var(--pur); animation: moHop 3.6s infinite; transform-origin: 50% 100%; }
+@keyframes moHop { 0%, 18% { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(.3, 0, .7, 1); }
+  22% { transform: translateY(0) scale(1.3, .7); animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 30% { transform: translateY(-9cqw) scale(.9, 1.12); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  38% { transform: translateY(21cqw) scale(1.35, .65); animation-timing-function: ease-out; } 42%, 52% { transform: translateY(21cqw) scale(1); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  60% { transform: translateY(12cqw) scale(.9, 1.12); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 68% { transform: translateY(42cqw) scale(1.35, .65); animation-timing-function: ease-out; }
+  72%, 84% { transform: translateY(42cqw) scale(1); } 92% { transform: translateY(16cqw) scale(1); opacity: 1; } 96% { opacity: 0; transform: translateY(0) scale(.5); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+.mo.m5 i { position: absolute; top: 40cqw; width: 20cqw; height: 20cqw; border-radius: 50%; }
+.mo.m5 .r { left: 40cqw; background: #E2304A; animation: moR 4s cubic-bezier(.65, 0, .25, 1) infinite; }
+.mo.m5 .b { left: 40cqw; background: #2C3BD6; animation: moB 4s cubic-bezier(.65, 0, .25, 1) infinite; }
+.mo.m5 .p { left: 40cqw; background: var(--pur); animation: moP 4s infinite; }
+.mo.m5 .lg2 { position: absolute; left: 0; right: 0; top: 70cqw; text-align: center; font: 500 5cqw/1 'IBM Plex Mono', monospace; letter-spacing: .16em; color: var(--ink); }
+@keyframes moR { 0% { transform: translateX(-34cqw); } 40%, 70% { transform: translateX(-11cqw); } 85% { transform: translateX(0); } 100% { transform: translateX(-34cqw); } }
+@keyframes moB { 0% { transform: translateX(34cqw); } 40%, 70% { transform: translateX(11cqw); } 85% { transform: translateX(0); } 100% { transform: translateX(34cqw); } }
+@keyframes moP { 0%, 40% { transform: scale(0); } 52% { transform: scale(1.14); } 58%, 92% { transform: scale(1); } 100% { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .mo *, .mo *::after { animation: none !important; } .mo.m3 .cur { transform: translate(48cqw, 48cqw); } .mo.m5 .p { transform: scale(1); } }
+/* live button axis (Tlačítka): tile top white with the primary button, bottom purple with the secondary; CSS generated by client-purpura/tlacitka/build.py */
+.ax .im.live { cursor: default; aspect-ratio: 1 / 1; display: grid; grid-template-rows: 1fr 1fr; overflow: hidden; }
+.im.live .h { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.im.live .h.dk { background: var(--pur); }
+/*PB:CSS*/
+.k2{--f:#5B1C9B;--st:#5B1C9B;--t:#fff;--d:#E2304A;--g:#5B1C9B;--fr:#161616;--in:#2C3BD6;
+ position:relative;display:inline-block;flex:none;vertical-align:middle;height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;
+ color:var(--t);font:700 16px/16px Archivo,'Helvetica Neue',Arial,sans-serif;letter-spacing:-.005em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.k2.se.lt{--f:#fff;--st:#161616;--t:#161616;--d:#5B1C9B;--g:#5B1C9B;--fr:#161616;--in:#5B1C9B}
+.k2.pr.dk{--f:#fff;--st:#fff;--t:#161616;--d:#E2304A;--g:#fff;--fr:#fff;--in:#161616}
+.k2.se.dk{--f:#5B1C9B;--st:#fff;--t:#fff;--d:#fff;--g:#fff;--fr:#fff;--in:#E2304A}
+.k2:focus-visible{outline:2px solid #2C3BD6;outline-offset:5px}
+.k2.dk:focus-visible{outline-color:#fff}
+.k2 .k2s{position:absolute;left:-60px;top:-80px;overflow:visible;pointer-events:none}
+.k2 .k2b{fill:var(--f)}
+.k2.se .k2b{stroke:var(--st);stroke-width:1.5px}
+.k2 .k2o{fill:none;stroke:var(--st);stroke-width:1.5px}
+.k2 .k2d{fill:var(--d)}
+.k2 .k2c{fill:var(--g)}
+.k2 .k2l{position:absolute;left:40px;top:18px;color:var(--t);pointer-events:none}
+.k2 .k2in,.k2 .k2fr,.k2 .k2fl,.k2 .k2lf{position:absolute;bottom:0;box-sizing:border-box;display:block}
+.k2 .k2in{background:var(--in);overflow:hidden}
+.k2 .k2ball{position:absolute;left:50%;top:0;width:2px;height:24%;margin-left:-1px;background:#fff;opacity:.8}
+.k2 .k2ball::after{content:'';position:absolute;left:50%;bottom:-9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff}
+.k2 .k2fr{border:3px solid var(--fr);border-bottom:0}
+.k2 .k2fl{bottom:-2.5px;height:2.5px;background:var(--fr)}
+.k2 .k2lf{background:var(--f);transform-origin:0 50%;backface-visibility:hidden}
+.k2.se .k2lf{border:1.5px solid var(--st)}
+.k2 .k2pn{position:absolute;left:11px;right:24px;box-sizing:border-box;border:1.5px solid var(--t);opacity:0}
+.k2 .k2el{position:absolute;transform:translateY(-50%);color:var(--t)}
+.k2 .k2kn{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--d);transform:translate(-50%,-50%) scale(var(--ks,1))}
+.im.live .k2-b,.im.live .k2-c{margin-top:24px}.im.live .k2-d{margin-right:40px}.im.live .k2-e{margin-top:46px}
+/*PB:CSS-END*/
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -164,76 +220,339 @@ details.note textarea { margin-top: 8px; }
      Without SUBMIT_URL the answers stay in this browser and a copy button shows (local test). */
   var SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbzm-h8IMydEBVDukMFJvSHh7khWhDFin6Y9MJvBY0kF1cnkO4ONdI39LLQxtFPisUHq/exec';
   if (SUBMIT_URL.indexOf('__') === 0) SUBMIT_URL = '';
-  var V = 3, LS = 'pp3-', MAILTO = 'me@kubanovak.cz';
+  var V = 4, LS = 'pp4-', MAILTO = 'me@kubanovak.cz';
   var $app = document.getElementById('app');
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
-  /* --- content v3 (Kuba 3. 12.): exploration of the identity and its use. Renders in img/, sources src/vizualy/ --- */
-  var ROLE = [['adam', 'Adam'], ['tym', 'Tým studia'], ['klient', 'Klient'], ['externi', 'Externí spolupracovník'], ['jiny', 'Někdo jiný']];
+  /* --- content v4 (Kuba 3. 12.): finalise the identity and the system, basic to complex. Renders in img/, sources src/vizualy/v4.cjs --- */
+  var ROLE = [['adam', 'Adam'], ['tym', 'Tým studia'], ['klient', 'Klient'], ['externi', 'Externí spolupracovník'], ['jiny', 'Někdo jiný'], ['anon', 'Nechci sdílet']];
   var S5 = [['mm', '−−', 'hodně nelíbí'], ['m', '−', 'nelíbí'], ['p', '+', 'líbí'], ['pp', '++', 'hodně líbí'], ['idk', '?', 'nevím']];
   var SCORE = { mm: -2, m: -1, p: 1, pp: 2 };
-  /* Axes: one use case in five versions, 1 = most conservative, 5 = wildest. [name, one line] per version; image o-<id>-<n> */
+  /* Axes (v4.1, Kuba 3. 12. odpoledne): simple elements, each between two poles (a = step 1, b = step 5), five steps,
+     rated like/dislike (Krunchly "Hranice" mechanics). Image img/a-<id>-<n>.jpg (src/vizualy/v5.cjs, prekryv v4.cjs);
+     live axes render HTML: pohyb = CSS motion tiles (MOTION), tlacitka = round 2 buttons (PBTPL, client-purpura/tlacitka/build2.py). */
   var AXES = [
-    { id: 'layout', t: 'Layout', uc: 'Stránka projektu na webu, horní část', q: 'Jak odvážně skládat stránku?', items: [
-      ['Klidná mřížka', 'Titulek, text, fakta, dvě fotky vedle sebe.'],
-      ['Dělená plocha', 'Půlka text, půlka fotka přes celou výšku.'],
-      ['Velké písmo', 'Název bytu nese stránku, fotka pod ním.'],
-      ['Editorial', 'Asymetrie, fotka přetéká, čísla jako v časopise.'],
-      ['Rozbitá mřížka', 'Tečka jako okno do fotky, slova přes celou plochu.']] },
-    { id: 'barvy', t: 'Barvy', uc: 'Post na Instagram, pořád stejný obsah', q: 'Kolik barvy?', items: [
-      ['Bílá a inkoust', 'Fialová jen v tečce.'],
-      ['Fialové akcenty', 'Tečka, slovo a pruh ve fialové.'],
-      ['Fialová plocha', 'Celý post na fialové.'],
-      ['Rudá a modrá se potkají', 'Překryv dvou barev dává fialovou plochu.'],
-      ['Fólie a světlo naplno', 'Barevné světlo přes celou fotku.']] },
-    { id: 'tecka', t: 'Tečka', uc: 'Nabídka, první strana A4', q: 'Kolik práce dát tečce?', items: [
-      ['Jen v logu', 'Jinde žádná tečka, čísla místo ní.'],
-      ['Před nadpisy', 'Tečka otevírá štítky a nadpisy.'],
-      ['Odrážky a značky', 'Úrovně jako 1, 2, 3 tečky, kroky v barevných tečkách.'],
-      ['Velký tvar', 'Tečka jako okno do fotky, přes okraj stránky.'],
-      ['Celý systém', 'Tečky v pohybu, rastr, číslování stran, všechno.']] }
+    { id: 'pomer', t: 'Barvy v poměru', uc: 'Papír, inkoust, purpura, rudá a modrá', q: 'Kolik barvy?', a: 'Hlavně papír a inkoust', b: 'Hodně barvy', items: [
+      ['Papír a inkoust', 'Purpura jen v tečce.'],
+      ['Purpura na akci', 'Tečka, hlavní tlačítko, odkaz.'],
+      ['Purpura jako plocha', 'Třetina fialové, rudá a modrá drobně.'],
+      ['Hlavně purpura', 'Fialová vede, papír je pauza.'],
+      ['Všechny tři barvy', 'Purpura, rudá a modrá rovnocenně.']] },
+    { id: 'logo', t: 'Logo na podkladu', uc: 'Kde logo stojí', q: 'Jak výrazně má logo stát?', a: 'Malé na bílé', b: 'Velké přes barvu a fotku', items: [
+      ['Malé na bílé', 'Hodně vzduchu.'],
+      ['Na papíře', 'Teplý podklad, o kus větší.'],
+      ['Bílé na fialové', 'Logo na barvě studia.'],
+      ['Na fotce', 'Bílé logo přes vizualizaci.'],
+      ['Přes celou plochu', 'Logo ořízne okraj, v tečce fotka.']] },
+    { id: 'slova', t: 'Tečka před slovy', uc: 'Tečka otevírá slovo: místnost, rubrika', q: 'Kolik práce má tečka dělat?', a: 'Tečka jen v logu', b: 'Tečka jako tvar', items: [
+      ['Bez teček', 'Tečka zůstává v logu.'],
+      ['Tečka u vybraného', 'Jen aktivní slovo, třeba v menu.'],
+      ['Tečka před každým', 'Každé slovo otevírá tečka.'],
+      ['Barevné tečky', 'Od rudé po modrou.'],
+      ['Tečka jako tvar', 'K tečkám velký překryv rudé a modré.']] },
+    { id: 'okno', t: 'Tečka jako okno', uc: 'Tečka jako výřez fotky', q: 'Jak velký tvar má tečka být?', a: 'Obyčejná fotka', b: 'Tečka je celé okno', items: [
+      ['Obdélník', 'Fotka bez tečky.'],
+      ['Malé kulaté okno', 'Kruhový výřez na bílé.'],
+      ['Okno na fialové', 'Velký kruh na barvě studia.'],
+      ['Okno přes okraj', 'Kruh přeteče plochu, k němu titulek.'],
+      ['Okno v překryvu', 'Fotka jen v průniku rudé a modré.']] },
+    { id: 'prekryv', t: 'Překryv rudé a modré', uc: 'Kde se rudá a modrá potkají, vzniká purpura', q: 'Jak má překryv vypadat?', a: 'Přesně a ploše', b: 'Volně a všude', items: [
+      ['Čisté kruhy', 'Dva ploché kruhy, průnik v purpuře.'],
+      ['Průsvitné fólie', 'Dvě barevné fólie položené přes sebe.'],
+      ['Světelné kužely', 'Dva reflektory svítí na zeď.'],
+      ['Měkké světlo', 'Rozostřené barevné světlo, které se slévá.'],
+      ['Vzor přes celou plochu', 'Překryv se opakuje do kraje.']] },
+    { id: 'hlas', t: 'Písmo', uc: 'Stejná věta v pěti hlasech', q: 'Jak nahlas má značka mluvit?', a: 'Tiše', b: 'Nahlas', items: [
+      ['Tichý grotesk', 'Instrument Sans, hodně vzduchu.'],
+      ['Tučný grotesk', 'Archivo, jak je dnes na webu.'],
+      ['Grotesk a mono', 'Popisky a kóty jako na výkresu.'],
+      ['Písmo jako obraz', 'Přes celou plochu, ořízne ho okraj.'],
+      ['Rozbité', 'Různé šířky, tečka místo písmene.']] },
+    { id: 'pohyb', t: 'Tečka v pohybu', uc: 'Jak se tečka hýbe na webu a v příspěvcích', q: 'Jak živá má tečka být?', a: 'Stojí', b: 'Hraje si', live: 'm', items: [
+      ['Stojí', 'Tečka v logu se nehýbe.'],
+      ['Dýchá', 'Jemně se nadechne u slova.'],
+      ['Jde za kurzorem', 'Nad fotkou nabídne Otevřít.'],
+      ['Skáče po slovech', 'Přeskakuje z rubriky na rubriku.'],
+      ['Rudá a modrá se slijí', 'Dvě tečky vletí a slijí se do purpury.']] },
+    { id: 'tlacitka', t: 'Tlačítka', uc: 'Tlačítka webu s fyzikou: pružina, gravitace, hmota', q: 'Jak živá mají být?', a: 'Klid', b: 'Crazy', live: 'b', items: [
+      ['Vlna jako úchytka', 'Horní hrana se zvlní jako úchytky z bytu s disko koulí.'],
+      ['Tečka skočí do vody', 'Vyskočí, spadne zpátky a hrana se rozvlní.'],
+      ['Tečka přejede po hraně', 'Dopadne na hranu a přejede do rohu.'],
+      ['Lávová lampa', 'Z boku se odtrhne kapka, tlačítko Další.'],
+      ['Dveře', 'Tlačítko Vstoupit se změní na dveře, klikem se otevřou.']] }
   ];
-  /* Quick-round pool: [id = image, name, one line]. Shuffled once per respondent, 8 per round. */
+  /* live motion tiles (axis pohyb): pure CSS, off with reduced motion */
+  var MOTION = [
+    '<div class="im live mo m1"><span class="lg"><i></i>PURPURA</span></div>',
+    '<div class="im live mo m2"><span class="w"><i></i>Projekty</span><span class="w q"><i></i>Služby</span><span class="w q"><i></i>Postup</span></div>',
+    '<div class="im live mo m3"><img src="img/m-foto.jpg" alt=""><span class="cur"><i>Otevřít</i><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v15l4-4 3 6 2-1-3-6h5z" fill="#fff" stroke="#161616" stroke-width="1.2"/></svg></span></div>',
+    '<div class="im live mo m4"><span class="w">Kuchyně</span><span class="w">Koupelny</span><span class="w">Pracovna</span><i class="hop"></i></div>',
+    '<div class="im live mo m5"><i class="r"></i><i class="b"></i><i class="p"></i><span class="lg2">PURPURA</span></div>'
+  ];
+  /*PB:JS*/
+  var PBTPL = {"k2a": {"pr": "<button type=\"button\" class=\"k2 k2-a pr lt\" style=\"width:167px\" data-k2v=\"a\" data-k2b='{\"W\":167,\"ins\":0,\"off\":0.0}' tabindex=\"-1\" aria-hidden=\"true\"><svg class=\"k2s\" viewBox=\"-60 -80 287 172\" width=\"287\" height=\"172\" aria-hidden=\"true\"><path class=\"k2b\" data-k2=\"d=body\"></path><ellipse class=\"k2d\" data-k2=\"cx=dx;cy=dy;rx=drx;ry=dry\"></ellipse></svg><span class=\"k2l\" data-k2=\"style.transform=lab\">Napište nám</span></button>", "se": "<button type=\"button\" class=\"k2 k2-a se dk\" style=\"width:150px\" data-k2v=\"a\" data-k2b='{\"W\":150,\"ins\":0.75,\"off\":0.15}' tabindex=\"-1\" aria-hidden=\"true\"><svg class=\"k2s\" viewBox=\"-60 -80 270 172\" width=\"270\" height=\"172\" aria-hidden=\"true\"><path class=\"k2b\" data-k2=\"d=body\"></path><ellipse class=\"k2d\" data-k2=\"cx=dx;cy=dy;rx=drx;ry=dry\"></ellipse></svg><span class=\"k2l\" data-k2=\"style.transform=lab\">Projekty</span></button>"}, "k2b": {"pr": "<button type=\"button\" class=\"k2 k2-b pr lt\" style=\"width:196px\" data-k2v=\"b\" data-k2b='{\"W\":196,\"ins\":0,\"off\":0.3}' tabindex=\"-1\" aria-hidden=\"true\"><svg class=\"k2s\" viewBox=\"-60 -80 316 172\" width=\"316\" height=\"172\" aria-hidden=\"true\"><path class=\"k2b\" data-k2=\"d=body\"></path><ellipse class=\"k2d\" data-k2=\"cx=dx;cy=dy;rx=drx;ry=dry\"></ellipse></svg><span class=\"k2l\" data-k2=\"style.transform=lab\">Vyplnit dotazník</span></button>", "se": "<button type=\"button\" class=\"k2 k2-b se dk\" style=\"width:187px\" data-k2v=\"b\" data-k2b='{\"W\":187,\"ins\":0.75,\"off\":0.44999999999999996}' tabindex=\"-1\" aria-hidden=\"true\"><svg class=\"k2s\" viewBox=\"-60 -80 307 172\" width=\"307\" height=\"172\" aria-hidden=\"true\"><path class=\"k2b\" data-k2=\"d=body\"></path><ellipse class=\"k2d\" data-k2=\"cx=dx;cy=dy;rx=drx;ry=dry\"></ellipse></svg><span class=\"k2l\" data-k2=\"style.transform=lab\">Jak pracujeme</span></button>"}, "k2c": {"pr": "<button type=\"button\" class=\"k2 k2-c pr lt\" style=\"width:210px\" data-k2v=\"c\" data-k2b='{\"W\":210,\"ins\":0,\"off\":0.6}' tabindex=\"-1\" aria-hidden=\"true\"><svg class=\"k2s\" viewBox=\"-60 -80 330 172\" width=\"330\" height=\"172\" aria-hidden=\"true\"><path class=\"k2b\" data-k2=\"d=body\"></path><ellipse class=\"k2d\" data-k2=\"cx=dx;cy=dy;rx=drx;ry=dry\"></ellipse></svg><span class=\"k2l\" data-k2=\"style.transform=lab\">Domluvit schůzku</span></button>", "se": "<button type=\"button\" class=\"k2 k2-c se dk\" style=\"width:165px\" data-k2v=\"c\" data-k2b='{\"W\":165,\"ins\":0.75,\"off\":0.75}' tabindex=\"-1\" aria-hidden=\"true\"><svg class=\"k2s\" viewBox=\"-60 -80 285 172\" width=\"285\" height=\"172\" aria-hidden=\"true\"><path class=\"k2b\" data-k2=\"d=body\"></path><ellipse class=\"k2d\" data-k2=\"cx=dx;cy=dy;rx=drx;ry=dry\"></ellipse></svg><span class=\"k2l\" data-k2=\"style.transform=lab\">Celý projekt</span></button>"}, "k2d": {"pr": "<button type=\"button\" class=\"k2 k2-d pr lt\" style=\"width:140px\" data-k2v=\"d\" data-k2b='{\"W\":140,\"ins\":0,\"off\":0.8999999999999999}' tabindex=\"-1\" aria-hidden=\"true\"><svg class=\"k2s\" viewBox=\"-60 -80 260 172\" width=\"260\" height=\"172\" aria-hidden=\"true\"><defs><filter id=\"k2g0\" filterUnits=\"userSpaceOnUse\" x=\"50\" y=\"-40\" width=\"200\" height=\"132\" color-interpolation-filters=\"sRGB\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"5\" result=\"b\"></feGaussianBlur><feColorMatrix in=\"b\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10\"></feColorMatrix></filter></defs><g class=\"k2goo\" style=\"filter: url(#k2g{N})\"><circle class=\"k2c\" r=\"10\" cy=\"26\" data-k2=\"cx=nx\"></circle><ellipse class=\"k2c\" data-k2=\"cx=bx;cy=by;rx=brx;ry=bry\"></ellipse></g><rect class=\"k2b\" x=\"0\" y=\"0\" width=\"140\" height=\"52\"></rect></svg><span class=\"k2l\" style=\"left: 22px\">Další</span></button>", "se": "<button type=\"button\" class=\"k2 k2-d se dk\" style=\"width:140px\" data-k2v=\"d\" data-k2b='{\"W\":140,\"ins\":0.75,\"off\":1.0499999999999998}' tabindex=\"-1\" aria-hidden=\"true\"><svg class=\"k2s\" viewBox=\"-60 -80 260 172\" width=\"260\" height=\"172\" aria-hidden=\"true\"><defs><filter id=\"k2g1\" filterUnits=\"userSpaceOnUse\" x=\"50\" y=\"-40\" width=\"200\" height=\"132\" color-interpolation-filters=\"sRGB\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"5\" result=\"b\"></feGaussianBlur><feColorMatrix in=\"b\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10\"></feColorMatrix></filter></defs><g class=\"k2goo\" style=\"filter: url(#k2g{N})\"><circle class=\"k2c\" r=\"10\" cy=\"26\" data-k2=\"cx=nx\"></circle><ellipse class=\"k2c\" data-k2=\"cx=bx;cy=by;rx=brx;ry=bry\"></ellipse></g><rect class=\"k2o\" x=\"0.75\" y=\"0.75\" width=\"138.5\" height=\"50.5\"></rect><rect class=\"k2c\" x=\"88\" y=\"0\" width=\"52\" height=\"52\"></rect></svg><span class=\"k2l\" style=\"left: 22px\">Další</span></button>"}, "k2e": {"pr": "<button type=\"button\" class=\"k2 k2-e pr lt\" style=\"width:150px\" data-k2v=\"e\" data-k2b='{\"W\":150,\"ins\":0,\"off\":1.2,\"lw\":64,\"dw\":104,\"dh\":92}' tabindex=\"-1\" aria-hidden=\"true\"><span class=\"k2in\" data-k2=\"style.left=lfl;style.width=lfw;style.height=lfh;style.opacity=ino\"><i class=\"k2ball\"></i></span><span class=\"k2fr\" data-k2=\"style.left=frl;style.width=frw;style.height=frh;style.opacity=fro\"></span><span class=\"k2fl\" data-k2=\"style.left=fll;style.width=flw;style.opacity=fro\"></span><span class=\"k2lf\" data-k2=\"style.left=lfl;style.width=lfw;style.height=lfh;style.transform=lft\"><span class=\"k2pn\" data-k2=\"style.top=pnt;style.height=pnh;style.opacity=pno\"></span><span class=\"k2el\" data-k2=\"style.left=lbl;style.top=lbt\">Vstoupit</span><span class=\"k2kn\" data-k2=\"style.left=knl;style.top=knt;style.--ks=kns\"></span></span></button>", "se": "<button type=\"button\" class=\"k2 k2-e se dk\" style=\"width:150px\" data-k2v=\"e\" data-k2b='{\"W\":150,\"ins\":0.75,\"off\":1.3499999999999999,\"lw\":64,\"dw\":104,\"dh\":92}' tabindex=\"-1\" aria-hidden=\"true\"><span class=\"k2in\" data-k2=\"style.left=lfl;style.width=lfw;style.height=lfh;style.opacity=ino\"><i class=\"k2ball\"></i></span><span class=\"k2fr\" data-k2=\"style.left=frl;style.width=frw;style.height=frh;style.opacity=fro\"></span><span class=\"k2fl\" data-k2=\"style.left=fll;style.width=flw;style.opacity=fro\"></span><span class=\"k2lf\" data-k2=\"style.left=lfl;style.width=lfw;style.height=lfh;style.transform=lft\"><span class=\"k2pn\" data-k2=\"style.top=pnt;style.height=pnh;style.opacity=pno\"></span><span class=\"k2el\" data-k2=\"style.left=lbl;style.top=lbt\">Vstoupit</span><span class=\"k2kn\" data-k2=\"style.left=knl;style.top=knt;style.--ks=kns\"></span></span></button>"}};
+/* Purpura buttons, round 2 ("physics by Kuba"): one pure engine for the canvas boards (DC), preview.html and the questionnaire.
+   No DOM here. K2.frame(variant, inst, now) returns flat values (strings and numbers) the adapters write into the markup.
+   Motion is closed-form physics: damped springs (step response with overshoot), gravity parabolas, decaying travelling ripples,
+   squash and stretch that keeps the area. Times in seconds. Coordinates in px, origin = button top left, y down. */
+var K2 = (function () {
+  var PI = Math.PI, TAU = 2 * PI, H = 52;
+  function cl(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function lerp(a, b, u) { return a + (b - a) * u; }
+  function eio(u) { u = cl(u, 0, 1); return 0.5 - 0.5 * Math.cos(PI * u); }
+  function ein(u) { u = cl(u, 0, 1); return u * u * u; }
+  function sst(e0, e1, x) { var u = cl((x - e0) / (e1 - e0), 0, 1); return u * u * (3 - 2 * u); }
+  /* spring step response 0 -> 1 (f = natural frequency in Hz, z = damping ratio < 1) and its mirror 1 -> 0 */
+  function sp(t, f, z) {
+    if (t <= 0) return 0;
+    var w = TAU * f, wd = w * Math.sqrt(1 - z * z);
+    return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t));
+  }
+  function dc(t, f, z) { return 1 - sp(t, f, z); }
+  /* free damped spring: position relative to rest from offset x0 and velocity v0 */
+  function fs(t, x0, v0, f, z) {
+    var w = TAU * f, wd = w * Math.sqrt(1 - z * z);
+    return Math.exp(-z * w * t) * (x0 * Math.cos(wd * t) + (v0 + z * w * x0) / wd * Math.sin(wd * t));
+  }
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function px(n) { return r1(n) + 'px'; }
+
+  /* The cabinet handles in the flat with the disco ball: a hand-bent round rod, a zigzag with rounded turns,
+     about five to six bends per handle, every bend a different height. HW = heights of the bends (1 = tallest). */
+  var HW = [0.5, 1, 0.68, 0.94, 0.45, 0.86, 0.62, 0.98];
+  function hwAt(u) { // smooth (cosine) interpolation of the bend heights between bend centres
+    var c = u - 0.5, k = Math.floor(c), fr = c - k, a = HW[((k % 8) + 8) % 8], b = HW[(((k + 1) % 8) + 8) % 8];
+    return lerp(a, b, eio(fr));
+  }
+  function squig(x, half) { // > 0 = crest; a rounded zigzag (straight runs, round turns) with uneven spacing, like bent rod
+    var u = x / half, w = u + 0.07 * Math.sin(TAU * u / 3.7);
+    return hwAt(u) * Math.asin(0.93 * Math.sin(PI * w)) / Math.asin(0.93);
+  }
+  function env(x, W, e) { return sst(0, e, x) * sst(0, e, W - x); }
+
+  /* body outline with a moving top edge; ins = stroke inset for the outlined (secondary) button */
+  function bodyPath(W, top, ins) {
+    var p = 'M' + r1(ins) + ',' + r1(ins + top(ins)), x;
+    for (x = ins + 3; x < W - ins; x += 3) p += 'L' + r1(x) + ',' + r1(ins + top(x));
+    p += 'L' + r1(W - ins) + ',' + r1(ins + top(W - ins));
+    return p + 'L' + r1(W - ins) + ',' + r1(H - ins) + 'L' + r1(ins) + ',' + r1(H - ins) + 'Z';
+  }
+  function flat() { return 0; }
+  function dotVals(o, x, y, sx, sy, r) { o.dx = r1(x); o.dy = r1(y); o.drx = r1(r * sx); o.dry = r1(r * sy); return o; }
+  function areaKeep(s) { return [1 / Math.sqrt(s), Math.sqrt(s)]; } // stretch s along y, keep the area
+
+  var V = {};
+
+  /* (a) VLNA: the top edge ripples into the handle squiggle and settles in it */
+  V.a = {
+    rest: function () { return { amp: 0, ph: 0 }; },
+    pin: function (t) { return { amp: 7 * sp(t, 1.9, 0.3), ph: 120 * (1 - Math.exp(-t / 0.5)) }; },
+    pout: function (t, s) { return { amp: s.amp * dc(t, 2.2, 0.32), ph: s.ph + 50 * (1 - Math.exp(-t / 0.4)) }; },
+    draw: function (p, b) {
+      var W = b.W, half = W / 7;
+      var top = function (x) { return -p.amp * env(x, W, 10) * squig(x - p.ph, half); };
+      return dotVals({ body: bodyPath(W, top, b.ins), lab: 'translate(0px,0px)' }, 24, 26, 1, 1, 5);
+    }
+  };
+
+  /* (b) SKOK: the dot jumps out, falls back in like a drop into water, the impact sends a ripple along the top edge */
+  var B = { T0: 0.09, Tup: 0.3, h: 54 };
+  B.g = 2 * B.h / (B.Tup * B.Tup); B.v0 = B.g * B.Tup; B.ti = B.Tup + Math.sqrt(2 * (B.h - 26) / B.g); B.vi = B.g * (B.ti - B.Tup);
+  function ripple(x, ti, x0, W) {
+    if (ti < 0) return 0;
+    var r = Math.abs(x - x0), k = TAU / 44, w = TAU * 5.2, front = (w / k) * ti;
+    return 6 * Math.exp(-ti / 0.55) * Math.exp(-r / 120) * Math.cos(k * r - w * ti) * sst(front + 12, front - 12, r) * env(x, W, 9);
+  }
+  V.b = {
+    rest: function () { return { x: 24, y: 26, sx: 1, sy: 1, ti: -1 }; },
+    pin: function (t) {
+      if (t < B.T0) { var q = Math.sin(PI / 2 * t / B.T0); return { x: 24, y: 26 + 1.5 * q, sx: 1 + 0.3 * q, sy: 1 - 0.3 * q, ti: -1 }; }
+      var u = t - B.T0;
+      if (u < B.ti) {
+        var y = 26 - B.v0 * u + 0.5 * B.g * u * u, v = Math.abs(-B.v0 + B.g * u), k = areaKeep(1 + 0.34 * v / B.v0);
+        return { x: 24 + 3 * Math.sin(PI * u / B.ti), y: y, sx: k[0], sy: k[1], ti: -1 };
+      }
+      var w = u - B.ti, q2 = 0.42 * Math.exp(-w * 16) * Math.cos(w * 40);
+      return { x: 24, y: 26 + fs(w, -26, B.vi, 2.6, 0.42), sx: 1 + q2, sy: 1 - q2, ti: w };
+    },
+    pout: function (t, s) {
+      var d = dc(t, 2.6, 0.5);
+      return { x: 24 + (s.x - 24) * d, y: 26 + (s.y - 26) * d, sx: 1 + (s.sx - 1) * d, sy: 1 + (s.sy - 1) * d, ti: s.ti >= 0 ? s.ti + t : -1 };
+    },
+    draw: function (p, b) {
+      var W = b.W, top = function (x) { return ripple(x, p.ti, 24, W); };
+      return dotVals({ body: bodyPath(W, top, b.ins), lab: 'translate(0px,' + px(0.3 * ripple(60, p.ti, 24, W)) + ')' }, p.x, p.y, p.sx, p.sy, 5);
+    }
+  };
+
+  /* (c) JIZDA: the dot hops onto the top edge, lands (the edge gives under it) and slides along it to the far corner */
+  var C = { T0: 0.08, Tf: 0.4, L: 56 };
+  function dimple(x, cx, d, W) { var q = (x - cx) / 15; return d * Math.exp(-q * q) * env(x, W, 8); }
+  V.c = {
+    rest: function () { return { x: 24, y: 26, sx: 1, sy: 1, cx: 24, d: 0, on: 0 }; },
+    pin: function (t, b) {
+      var W = b.W, R = 5 + b.ins;
+      if (t < C.T0) { var q = Math.sin(PI / 2 * t / C.T0); return { x: 24, y: 26 + 1.5 * q, sx: 1 + 0.28 * q, sy: 1 - 0.28 * q, cx: 24, d: 0, on: 0 }; }
+      var u = (t - C.T0) / C.Tf;
+      if (u < 1) {
+        var k = areaKeep(1 + 0.3 * Math.abs(Math.cos(PI * u)));
+        return { x: lerp(24, C.L, u), y: lerp(26, -R, u) - 4 * 38 * u * (1 - u), sx: k[0], sy: k[1], cx: C.L, d: 0, on: 0 };
+      }
+      var tl = t - C.T0 - C.Tf, d = 1.6 + 4.5 * Math.exp(-tl * 5) * Math.cos(tl * TAU * 3.2);
+      var q2 = 0.38 * Math.exp(-tl * 14) * Math.cos(tl * 34), ts = tl - 0.14, X = W - 18;
+      var x = C.L + (X - C.L) * sp(ts, 0.9, 0.62), v = Math.abs((X - C.L) * (sp(ts + 0.01, 0.9, 0.62) - sp(ts, 0.9, 0.62)) / 0.01);
+      var st = 0.14 * cl(v / 260, 0, 1);
+      return { x: x, y: d - R, sx: 1 + q2 + st, sy: 1 - q2 - st * 0.7, cx: x, d: d, on: 1 };
+    },
+    pout: function (t, s, b) {
+      var T = 0.46, u = cl(t / T, 0, 1), w = t - T, q = w > 0 ? 0.3 * Math.exp(-w * 16) * Math.cos(w * 40) : 0;
+      return { x: lerp(s.x, 24, u), y: lerp(s.y, 26, u) - 4 * 30 * u * (1 - u), sx: 1 + q, sy: 1 - q, cx: s.cx, d: s.d * dc(t, 3, 0.3), on: 0 };
+    },
+    draw: function (p, b) {
+      var W = b.W, top = function (x) { return dimple(x, p.cx, p.d, W); };
+      return dotVals({ body: bodyPath(W, top, b.ins), lab: 'translate(0px,0px)' }, p.x, p.y, p.sx, p.sy, 5);
+    }
+  };
+
+  /* (d) LAVA: a blob of the button's own matter slips out of the side, necks, pinches off like wax in a lava lamp and floats beside it */
+  V.d = {
+    rest: function (b) { var W = b.W; return { nx: W - 14, bx: W - 14, by: 26, rx: 6, ry: 6 }; },
+    pin: function (t, b) {
+      var W = b.W, T1 = 1.05;
+      if (t < T1) {
+        var p = eio(t / T1), br = 6 + 5 * p;
+        return { nx: W - 14 + 13 * p, bx: W - 14 + 38 * p, by: 26 - 2 * p, rx: br * (1 + 0.1 * p), ry: br * (1 - 0.07 * p) };
+      }
+      var u = t - T1, br2 = 11 - 2 * eio(u / 0.6), wob = 0.2 * Math.exp(-u * 3.2) * Math.cos(u * TAU * 2.6);
+      return { nx: W - 1 - 15 * sp(u, 2.4, 0.28), bx: W + 24 + 14 * sp(u, 1.3, 0.6),
+        by: lerp(24, 26, eio(u / 1.4)) - 3 * Math.sin(PI * cl(u / 1.4, 0, 1)), rx: br2 * (1 + wob), ry: br2 * (1 - wob) };
+    },
+    pout: function (t, s, b) {
+      var W = b.W, T = 0.6, u = ein(t / T), r = lerp(s.rx, 6, u), nx;
+      nx = t < T ? lerp(s.nx, W - 1, eio((t - 0.2) / 0.4)) : W - 14 + 13 * dc(t - T, 2.4, 0.3);
+      var wob = t > T ? 0.15 * Math.exp(-(t - T) * 4) * Math.sin((t - T) * TAU * 3) : 0;
+      return { nx: nx, bx: lerp(s.bx, W - 14, u), by: lerp(s.by, 26, u), rx: r * (1 + wob), ry: lerp(s.ry, 6, u) * (1 - wob) };
+    },
+    draw: function (p) { return { nx: r1(p.nx), bx: r1(p.bx), by: r1(p.by), brx: r1(p.rx), bry: r1(p.ry) }; }
+  };
+
+  /* (e) DVERE: on hover the button grows into a door (frame, leaf, panel, the dot becomes the handle); a click opens it, it closes by itself */
+  V.e = {
+    rest: function () { return { m: 0 }; },
+    pin: function (t) { return { m: sp(t, 1.7, 0.48) }; },
+    pout: function (t, s, b, inst) { return { m: s.m * dc(t - (inst.wait || 0), 2.0, 0.5) }; },
+    draw: function (p, b, inst, now) {
+      var W = b.W, DW = b.dw || 104, DH = b.dh || 128, m = p.m, mm = cl(m, 0, 1), LW = b.lw || 64;
+      var w = lerp(W, DW, m), h = lerp(H, DH, m), left = (W - w) / 2, fo = cl(m * 1.5 - 0.35, 0, 1);
+      var o = 0;
+      if (inst.tc != null) {
+        var tc = now - inst.tc;
+        if (inst.reduced) o = tc < 1.6 ? 1 : 0;
+        else if (tc < 1.5) o = sp(tc, 1.0, 0.62);
+        else o = sp(1.5, 1.0, 0.62) * Math.abs(dc(tc - 1.5, 1.3, 0.5));
+      }
+      return {
+        lfl: px(left), lfw: px(w), lfh: px(h), lft: 'perspective(520px) rotateY(' + r1(-78 * Math.min(o, 1.12)) + 'deg)',
+        ino: r1(cl(m * 3 - 0.3, 0, 1)), frl: px(left - 7), frw: px(w + 14), frh: px(h + 7), fro: r1(fo),
+        fll: px(left - 26), flw: px(w + 52),
+        pnt: px(h * 0.46), pnh: px(Math.max(0, h * 0.54 - 11)), pno: r1(cl(m * 1.4 - 0.4, 0, 1)),
+        lbl: px(lerp(42, (w - LW) / 2, mm)), lbt: px(lerp(26, 33, mm)),
+        knl: px(lerp(24, w - 12, mm)), knt: px(lerp(26, h * 0.57, mm)), kns: r1(1 + 0.2 * mm),
+        open: o > 0.02 ? 1 : 0
+      };
+    }
+  };
+
+  /* ---- instances, hover, auto-replay ---- */
+  var CYCLE = { a: 4, b: 4, c: 4, d: 4, e: 5.2 };
+  var AUTO = { a: [0.3, 2.7], b: [0.3, 2.5], c: [0.3, 2.8], d: [0.3, 2.9], e: [0.2, 4.0] };
+  function inst(v, box) { // box = { W, ins, lw, dw, dh }
+    return { v: v, b: box, on: false, real: false, tOn: -99, tOff: -99, snap: null, tc: null, wait: 0, quietUntil: 0, off: box.off || 0, reduced: false };
+  }
+  function params(I, now) {
+    var M = V[I.v];
+    if (I.reduced) return I.on ? M.pin(99, I.b, I) : M.rest(I.b);
+    if (I.on) return M.pin(now - I.tOn, I.b, I);
+    if (I.snap) return M.pout(now - I.tOff, I.snap, I.b, I);
+    return M.rest(I.b);
+  }
+  function setOn(I, on, now) {
+    if (on === I.on) return;
+    if (on) { I.on = true; I.tOn = now; return; }
+    I.snap = params(I, now); I.on = false; I.tOff = now; I.wait = 0;
+    if (I.v === 'e' && I.tc != null) { var left = 3.3 - (now - I.tc); I.wait = left > 0 ? left : 0; }
+  }
+  function hover(I, on, now) { I.real = on; if (!on) I.quietUntil = now + 2.5; setOn(I, on, now); }
+  function click(I, now) {
+    if (I.v !== 'e') return;
+    if (I.tc != null && now - I.tc < 3.2) return;
+    setOn(I, true, now); I.tc = now;
+  }
+  function tick(I, now) { // auto-replay: every cycle a virtual hover (and a virtual click on the door)
+    if (I.reduced || I.real || now < I.quietUntil) return;
+    var c = CYCLE[I.v], a = AUTO[I.v], ph = ((now + I.off) % c + c) % c;
+    setOn(I, ph >= a[0] && ph < a[1], now);
+    if (I.v === 'e' && ph >= 0.9 && ph < 1.0 && (I.tc == null || now - I.tc > 3.5)) I.tc = now;
+  }
+  function frame(I, now) { return V[I.v].draw(params(I, now), I.b, I, now); }
+
+  return { inst: inst, hover: hover, click: click, tick: tick, frame: frame, squig: squig, HW: HW };
+})();
+(function () {
+  var RED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches), L = [];
+  function now() { return performance.now() / 1000; }
+  function paint(o) { var f = K2.frame(o.I, now()); o.els.forEach(function (e) { e[1].forEach(function (m) {
+    if (m[0].indexOf('style.') === 0) { var p = m[0].slice(6); if (p.indexOf('--') === 0) e[0].style.setProperty(p, f[m[1]]); else e[0].style[p] = f[m[1]]; }
+    else e[0].setAttribute(m[0], f[m[1]]); }); }); }
+  function mount() {
+    Array.prototype.forEach.call(document.querySelectorAll('.k2[data-k2v]'), function (btn, i) {
+      if (btn._k2) return;
+      var I = K2.inst(btn.getAttribute('data-k2v'), JSON.parse(btn.getAttribute('data-k2b'))); I.reduced = RED;
+      var gid = 'k2g' + Math.random().toString(36).slice(2, 8), fl = btn.querySelector('filter');
+      if (fl) { fl.id = gid; btn.querySelector('.k2goo').style.filter = 'url(#' + gid + ')'; }
+      var o = { btn: btn, I: I, els: Array.prototype.map.call(btn.querySelectorAll('[data-k2]'), function (e) {
+        return [e, e.getAttribute('data-k2').split(';').map(function (s) { return s.split('='); })]; }) };
+      btn._k2 = o; L.push(o);
+      btn.addEventListener('mouseenter', function () { K2.hover(I, true, now()); paint(o); });
+      btn.addEventListener('mouseleave', function () { K2.hover(I, false, now()); paint(o); });
+      btn.addEventListener('click', function () { K2.click(I, now()); paint(o); if (RED) setTimeout(function () { paint(o); }, 1700); });
+      paint(o);
+    });
+  }
+  window.K2mount = mount;
+  function loop() {
+    mount(); var t = now();
+    L = L.filter(function (o) { return o.btn.isConnected; });
+    L.forEach(function (o) { K2.tick(o.I, t); paint(o); });
+    if (!RED) requestAnimationFrame(loop);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loop); else loop();
+  if (RED) setInterval(mount, 500);
+})();
+/*PB:JS-END*/
+  /* Quick-round pool: [id = image, name, one line, group]. Group e = elements and principles, v = applications.
+     Each group shuffled once per respondent, elements first; 8 per round. */
   var POOL = [
-    ['v-web-hero-bila', 'Web: úvod na bílé', 'Barvu nese fotka.'],
-    ['v-web-hero-fialova', 'Web: úvod na fialové', 'První dojem ve fialové.'],
-    ['v-web-projekty', 'Web: sekce projektů', 'Velká a menší fotka, tečka před názvem.'],
-    ['v-web-postup', 'Web: fáze projektu', 'Rudá a modrá se fázi od fáze překrývají.'],
-    ['w-sluzby', 'Web: služby v řádcích', 'Čísla, názvy, šipky, jeden řádek ve fialové.'],
-    ['w-kurzor', 'Web: tečka u kurzoru', 'Nad fotkou se objeví fialová tečka.'],
-    ['w-predpo', 'Web: před a po', 'Posuvník mezi starým a novým stavem.'],
-    ['w-paticka', 'Web: kontakt a patička', 'Tmavá plocha, velká výzva s tečkou.'],
-    ['v-ig-foto', 'Post: fotka přes celou plochu', 'Tečka a název bytu vlevo nahoře.'],
-    ['v-ig-text', 'Post: velká věta, menší fotka', 'Pro rubriky jako Před a po.'],
-    ['v-ig-carousel', 'Carousel o jednom projektu', 'Titulka, příběh a fakta, detail.'],
-    ['x-stories', 'Stories', 'Fotka, otázka, výzva.'],
-    ['v-prezentace', 'Případová studie A4', 'Velká fotka, příběh, fakta v řádcích.'],
-    ['x-slide', 'Prezentace pro klienta', 'Titulní slide studie.'],
-    ['x-newsletter', 'Newsletter', 'Novinky ze studia v mailu.'],
-    ['v-vizitka', 'Vizitka a e-mailový podpis', 'Bílá přední strana, fialová zadní.'],
-    ['v-cedule', 'Cedule u vchodu', 'Fialová deska s logem.'],
-    ['x-plachta', 'Plachta na plot stavby', 'Kde se staví, tam visí fialová.'],
-    ['x-plakat', 'Plakát do výlohy', 'Tečka jako výřez fotky.'],
-    ['x-razitko', 'Razítko na výkresu', 'Logo v rohovém razítku dokumentace.'],
-    ['v-auto', 'Auto (z pátého kola)', 'Celé fialové, logo na dveřích.'],
-    ['e-tecka-slova', 'Tečka před slovy', 'Tečka otevírá slovo: místnost, rubrika.'],
-    ['e-odrazky', 'Tečky jako odrážky', 'Malá tečka před každou položkou.'],
-    ['e-okno', 'Tečka jako okno', 'Kruhový výřez fotky na fialové.'],
-    ['e-pohyb', 'Logo v pohybu', 'Rudá a modrá se slijí do tečky loga.'],
-    ['e-urovne', 'Úrovně jako tečky', 'Jedna, dvě, tři tečky.'],
-    ['e-cisla', 'Velká čísla fází', 'Mono čísla od rudé po fialovou.'],
-    ['e-ikony', 'Ikony z kruhu a čáry', 'Místo stockových ikon.'],
-    ['e-vykres', 'Popisky jako na výkresu', 'Mono popisky a kóty přes vizualizaci.'],
-    ['e-pudorys', 'Rozbourání půdorysu', 'Co se bourá, co vznikne.'],
-    ['e-plocha', 'Fialová přes celou plochu', 'Jedno velké slovo, nic víc.'],
-    ['e-duotone', 'Fotka ve fialovém duotónu', 'Pro pozadí a rubriky.'],
-    ['e-svetlo-foto', 'Barevné světlo přes fotku', 'Rudý a modrý kužel přes vizualizaci.'],
-    ['p-folie', 'Překryv jako barevné fólie', 'Dvě průsvitné fólie přes sebe.'],
-    ['p-svetlo', 'Překryv jako světelné kužely', 'Dva reflektory na zdi.'],
-    ['p-karton', 'Karton s popiskem fixou', 'Jen pro kategorie, jako doplněk.'],
-    ['p-pismo', 'Písmo: Archivo a IBM Plex Mono', 'Grotesk na titulky, mono na štítky.'],
-    ['e-paleta', 'Barvy v poměru', 'Hlavně papír a inkoust, purpura na akci.'],
-    ['e-logo', 'Logo na bílé, fialové a fotce', 'Tři základní podklady.']
+    ['e-pohyb', 'Logo v pohybu', 'Rudá a modrá se slijí do tečky loga.', 'e'],
+    ['e-urovne', 'Úrovně jako tečky', 'Jedna, dvě, tři tečky.', 'e'],
+    ['e-cisla', 'Velká čísla fází', 'Mono čísla od rudé po fialovou.', 'e'],
+    ['e-ikony', 'Ikony z kruhu a čáry', 'Místo stockových ikon.', 'e'],
+    ['e-vykres', 'Popisky jako na výkresu', 'Mono popisky a kóty přes vizualizaci.', 'e'],
+    ['e-pudorys', 'Rozbourání půdorysu', 'Co se bourá, co vznikne.', 'e'],
+    ['e-duotone', 'Fotka ve fialovém duotónu', 'Pro pozadí a rubriky.', 'e'],
+    ['e-svetlo-foto', 'Barevné světlo přes fotku', 'Rudý a modrý kužel přes vizualizaci.', 'e'],
+    ['p-karton', 'Karton s popiskem fixou', 'Jen pro kategorie, jako doplněk.', 'e'],
+    ['v-ig-foto', 'Post: fotka přes celou plochu', 'Tečka a název bytu vlevo nahoře.', 'v'],
+    ['v-ig-carousel', 'Carousel o jednom projektu', 'Titulka, příběh a fakta, detail.', 'v'],
+    ['v-vizitka', 'Vizitka a e-mailový podpis', 'Bílá přední strana, fialová zadní.', 'v'],
+    ['v-prezentace', 'Případová studie A4', 'Velká fotka, příběh, fakta v řádcích.', 'v'],
+    ['a-layout-4', 'Případová studie: editorial', 'Fotka přes okraj, velké číslo.', 'v'],
+    ['a-tecka-4', 'Karta projektu s oknem', 'Kulaté okno do vizualizace v rohu.', 'v'],
+    ['v-nabidka', 'Nabídka A4', 'Tři úrovně, postup, další krok.', 'v'],
+    ['x-plakat', 'Plakát do výlohy', 'Tečka jako výřez fotky.', 'v'],
+    ['v-auto', 'Auto', 'Celé fialové, logo na dveřích.', 'v'],
+    ['v-web-hero-bila', 'Web: úvod na bílé', 'Barvu nese fotka.', 'v'],
+    ['w-kurzor', 'Web: tečka u kurzoru', 'Nad fotkou se objeví fialová tečka.', 'v']
   ];
   var PER = 8, MIN_ROUNDS = 2, MAX_ROUNDS = Math.ceil(POOL.length / PER);
   var CLAIMS = [
@@ -252,22 +571,25 @@ details.note textarea { margin-top: 8px; }
   var WEBJAK = [['tyden', 'Každý týden', ''], ['mesic', 'Jednou za měsíc', ''], ['rok', 'Párkrát za rok', '']];
   var NEWS = [['ano', 'Posíláme', ''], ['ne', 'Neposíláme', ''], ['chceme', 'Chceme začít', '']];
 
-  /* Routing (v3): everyone sees the axes, quick rounds, claim and free text. Purple shade for people who work with the brand
+  /* Routing (v4): everyone sees the axes, quick rounds, claim and free text. Purple shade for people who work with the brand
      (not clients). Practical asks only Adam. No role chosen = everything. */
-  var ROLES_OF = { barva: ['adam', 'tym', 'externi', 'jiny'], prakticke: ['adam'] };
+  var ROLES_OF = { barva: ['adam', 'tym', 'externi', 'jiny', 'anon'], prakticke: ['adam'] };
   function blank() { return { osa: {}, order: [], rounds: MIN_ROUNDS, t: {}, claim: {}, one: {}, txt: { claim: '', hex: '', projekt: '', ads: '', volne: '' } }; }
   var S = { id: null, name: '', role: '', roleText: '', cur: 'uvod', a: blank(), notes: {}, status: 'draft', view: 'flow', saving: '', remote: null };
   function okRole(id, role) { var r = ROLES_OF[id]; return !r || !role || r.indexOf(role) >= 0; }
   function flow(a, role) {
     a = a || S.a; role = role === undefined ? S.role : role;
-    var f = ['uvod'];
-    AXES.forEach(function (x) { f.push('osa:' + x.id); });
+    var f = ['uvod'], ax = function (id) { f.push('osa:' + id); };
+    ax('pomer');
+    if (okRole('barva', role)) f.push('barva');
+    ['logo', 'slova', 'okno', 'prekryv', 'hlas', 'pohyb', 'tlacitka'].forEach(ax);
     for (var k = 1; k <= Math.max(MIN_ROUNDS, Math.min(MAX_ROUNDS, a.rounds || MIN_ROUNDS)); k++) f.push('kolo:' + k);
-    ['barva', 'claim', 'prakticke', 'volne', 'zrcadlo'].forEach(function (id) { if (okRole(id, role)) f.push(id); });
+    ['claim', 'prakticke', 'volne', 'zrcadlo'].forEach(function (id) { if (okRole(id, role)) f.push(id); });
     f.push('konec');
     return f;
   }
-  function shuffled() { var o = POOL.map(function (p) { return p[0]; }), i, j, t; for (i = o.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = o[i]; o[i] = o[j]; o[j] = t; } return o; }
+  function mix(o) { var i, j, t; for (i = o.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = o[i]; o[i] = o[j]; o[j] = t; } return o; }
+  function shuffled() { var g = function (k) { return mix(POOL.filter(function (p) { return p[3] === k; }).map(function (p) { return p[0]; })); }; return g('e').concat(g('v')); }
   function poolOf(id) { return POOL.filter(function (p) { return p[0] === id; })[0]; }
   function orderOk(a) { return a.order && a.order.length === POOL.length && POOL.every(function (p) { return a.order.indexOf(p[0]) >= 0; }); }
 
@@ -319,35 +641,32 @@ details.note textarea { margin-top: 8px; }
   function note(id, label) { var v = S.notes[id] || ''; return '<details class="note"' + (v ? ' open' : '') + '><summary>' + esc(label || 'Poznámka (nepovinné)') + '</summary><textarea data-note="' + id + '" maxlength="500" placeholder="Co přesně táhne nebo vadí">' + esc(v) + '</textarea></details>'; }
   function lab(list, k) { var r = list.filter(function (x) { return x[0] === k; })[0]; return r ? r[1] : k === 'idk' ? 'nevím' : k; }
   function axisOf(id) { return AXES.filter(function (x) { return x.id === id; })[0]; }
-  function OA(id) { return S.a.osa[id] || (S.a.osa[id] = { pick: 0, moc: 0, r: {} }); }
+  function OA(id) { return S.a.osa[id] || (S.a.osa[id] = { r: {} }); }
+  function liveTile(ax, i) {
+    if (ax.live === 'm') return MOTION[i];
+    var v = 'k2' + 'abcde'[i]; return '<div class="im live"><div class="h">' + PBTPL[v].pr + '</div><div class="h dk">' + PBTPL[v].se + '</div></div>';
+  }
   function roundIds(k) { return S.a.order.slice((k - 1) * PER, k * PER); }
 
   /* --- steps --- */
   function stepHtml(cur) {
     var a = S.a, p = cur.split(':');
     if (p[0] === 'osa') {
-      var ax = axisOf(p[1]), o = a.osa[ax.id] || { r: {} }, idx = AXES.indexOf(ax) + 1;
+      var ax = axisOf(p[1]), o = a.osa[ax.id] || { r: {} }, idx = AXES.indexOf(ax) + 1, N = ax.items.length;
       return '<p class="lab">Osa ' + idx + ' z ' + AXES.length + ' · ' + esc(ax.uc) + '</p><h2>' + esc(ax.t) + ': ' + esc(ax.q) + '</h2>' +
-        '<p class="lead">Pět verzí stejné věci, vlevo nejklidnější, vpravo nejodvážnější. Klik na obrázek ho zvětší. Pak řekni, kde má Purpura být.</p>' +
-        '<div class="ends"><span>1 Konzervativní</span><i></i><span>5 Nejbláznivější</span></div>' +
-        '<div class="axis">' + ax.items.map(function (it, i) {
-          var n = i + 1, pk = o.pick === n, mc = o.moc && n >= o.moc;
-          return '<div class="ax" data-pick="' + pk + '" data-moc="' + !!mc + '"><div class="cap"><span class="num">' + n + '</span><span class="nm"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></span></div>' +
-            '<button type="button" class="im" data-zoom="osa:' + ax.id + ':' + n + '" aria-label="Zvětšit: ' + esc(it[0]) + '"><img src="img/o-' + ax.id + '-' + n + '.jpg" alt="' + esc(ax.t + ' ' + n + ': ' + it[0]) + '" decoding="async">' +
-            (pk ? '<span class="flag">Tady chci být</span>' : mc ? '<span class="flag m">Už moc</span>' : '') + '</button>' +
+        '<p class="lead">' + (ax.live === 'b' ? 'Pět živých tlačítek, od klidu po crazy. Samy se každé čtyři vteřiny předvedou, myší nebo klepnutím si je vyzkoušíš (dveře se klikem otevřou). Nahoře hlavní tlačítko na bílé, dole vedlejší na fialové.' : ax.live ? 'Pět kroků mezi dvěma póly, všechny se samy hýbou. Obě strany jsou v pořádku, u každého kroku jedno klepnutí: líbí, nelíbí.' : 'Pět kroků mezi dvěma póly. Obě strany jsou v pořádku, u každého kroku jedno klepnutí: líbí, nelíbí. Klik na obrázek ho zvětší.') + '</p>' +
+        '<div class="ends"><span>1 ' + esc(ax.a) + '</span><i></i><span>' + N + ' ' + esc(ax.b) + '</span></div>' +
+        '<div class="axis" style="--n:' + N + '">' + ax.items.map(function (it, i) {
+          var n = i + 1;
+          return '<div class="ax"><div class="cap"><span class="num">' + n + '</span><span class="nm"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></span></div>' +
+            (ax.live ? liveTile(ax, i) : '<button type="button" class="im" data-zoom="osa:' + ax.id + ':' + n + '" aria-label="Zvětšit: ' + esc(it[0]) + '"><img src="img/a-' + ax.id + '-' + n + '.jpg" alt="' + esc(ax.t + ' ' + n + ': ' + it[0]) + '" decoding="async"></button>') +
             s5('osa', ax.id + ':' + n, (o.r || {})[n], ax.t + ' ' + n) + '</div>';
-        }).join('') + '</div><p class="hint">Posuň do strany, je jich pět →</p>' +
-        '<div class="qrow"><h3>Kde má Purpura být?</h3><span class="small">jedno číslo</span></div>' +
-        '<div class="pick" role="group" aria-label="Kde má Purpura být">' + ax.items.map(function (it, i) { return '<button type="button" data-pick="' + ax.id + '" data-n="' + (i + 1) + '" aria-pressed="' + (o.pick === i + 1) + '"><b>' + (i + 1) + '</b><span>' + esc(it[0]) + '</span></button>'; }).join('') + '</div>' +
-        '<div class="qrow"><h3>Od kterého čísla je to už moc?</h3><span class="small">nepovinné</span></div>' +
-        '<div class="pick moc" role="group" aria-label="Od kterého čísla je to už moc">' + ax.items.map(function (it, i) { return '<button type="button" data-moc="' + ax.id + '" data-n="' + (i + 1) + '" aria-pressed="' + (o.moc === i + 1) + '"' + (o.pick && i + 1 <= o.pick ? ' disabled' : '') + '><b>' + (i + 1) + '</b><span>' + (i + 1 === 5 ? 'jen 5' : 'od ' + (i + 1)) + '</span></button>'; }).join('') + '</div>' +
-        '<div class="chips" style="margin-top:10px"><button type="button" class="idk" data-moc="' + ax.id + '" data-n="9" aria-pressed="' + (o.moc === 9) + '">Nic není moc</button></div>' +
-        note('osa:' + ax.id);
+        }).join('') + '</div>' + note('osa:' + ax.id);
     }
     if (p[0] === 'kolo') {
       var k = +p[1], ids = roundIds(k), start = (k - 1) * PER, left = POOL.length - k * PER;
       return '<p class="lab">Rychlé kolo ' + k + ' · ukázky ' + (start + 1) + ' až ' + (start + ids.length) + ' z ' + POOL.length + '</p><h2>Co se líbí a co ne?</h2>' +
-        '<p class="lead">' + (k === 1 ? 'Osm náhodných ukázek: použití, prvky a principy značky. U každé jedno klepnutí, první dojem stačí. Texty jsou ukázkové, XY a [NÁZEV] doplníme.' : 'Dalších osm, zase náhodně.') + '</p>' + legend5() +
+        '<p class="lead">' + (k === 1 ? 'Osm ukázek, nejdřív prvky značky, potom použití. U každé jedno klepnutí, první dojem stačí. Texty jsou ukázkové, XY a [NÁZEV] doplníme.' : 'Dalších osm.') + '</p>' + legend5() +
         '<div class="bgrid">' + ids.map(function (id, i) {
           var t = poolOf(id), v = a.t[id] || '';
           return '<div class="bx" data-v="' + v + '"><button type="button" class="im" data-zoom="kolo:' + k + ':' + i + '" aria-label="Zvětšit: ' + esc(t[1]) + '"><img src="img/' + id + '.jpg" alt="' + esc(t[1]) + '" loading="lazy" decoding="async"></button>' +
@@ -379,8 +698,6 @@ details.note textarea { margin-top: 8px; }
   function axisTxt(o, ax) {
     if (!o) return '';
     var out = [];
-    if (o.pick) out.push('Tady chci být: ' + o.pick + ' ' + ax.items[o.pick - 1][0]);
-    if (o.moc) out.push(o.moc === 9 ? 'Nic není moc' : 'Už moc od: ' + o.moc);
     var r = o.r || {}, rs = ax.items.map(function (it, i) { return r[i + 1] ? (i + 1) + ' ' + SYM[r[i + 1]] : ''; }).filter(Boolean);
     if (rs.length) out.push('Hodnocení: ' + rs.join(', '));
     return out.join('\n');
@@ -393,19 +710,21 @@ details.note textarea { margin-top: 8px; }
     notes = notes || {};
     var pn = function (id) { return notes[id] ? 'Poznámka: ' + notes[id] : ''; };
     var out = [];
-    AXES.forEach(function (ax) { out.push(['Osa: ' + ax.t, [axisTxt(a.osa[ax.id], ax), pn('osa:' + ax.id)].filter(Boolean).join('\n')]); });
+    var axr = function (ax) { out.push(['Osa: ' + ax.t, [axisTxt(a.osa[ax.id], ax), pn('osa:' + ax.id)].filter(Boolean).join('\n')]); };
+    axr(AXES[0]);
+    out.push(['Odstín fialové', [a.one.barva && (a.one.barva === 'idk' ? 'nevím' : '#' + a.one.barva), a.txt.hex && 'vlastní ' + a.txt.hex].filter(Boolean).join(' · '), 'barva']);
+    AXES.slice(1).forEach(axr);
     var seen = Object.keys(a.t || {}).length, kn = [];
     for (var k = 1; k <= MAX_ROUNDS; k++) if (notes['kolo:' + k]) kn.push('Kolo ' + k + ': ' + notes['kolo:' + k]);
     var rn = a.rounds || MIN_ROUNDS;
     out.push(['Rychlá kola (' + rn + (rn < 5 ? ' kola' : ' kol') + ', ohodnoceno ' + seen + ')', [grouped(a.t, POOL)].concat(kn).filter(Boolean).join('\n')]);
-    out.push(['Fialová', [a.one.barva && (a.one.barva === 'idk' ? 'nevím' : '#' + a.one.barva), a.txt.hex && 'vlastní ' + a.txt.hex].filter(Boolean).join(' · '), 'barva']);
     out.push(['Hlavní věta', [grouped(a.claim, CLAIMS), a.txt.claim && 'Vlastní: ' + a.txt.claim].filter(Boolean).join('\n')]);
     out.push(['Praktické', [a.one.ga && 'GA: ' + lab(GA, a.one.ga), a.txt.projekt && 'Projekt: ' + a.txt.projekt, a.one.webkdo && 'Web upravuje: ' + lab(WEBKDO, a.one.webkdo), a.one.webjak && 'Jak často: ' + lab(WEBJAK, a.one.webjak), a.txt.ads && 'Ads: ' + a.txt.ads, a.one.news && 'Newsletter: ' + lab(NEWS, a.one.news)].filter(Boolean).join('\n'), 'prakticke']);
     out.push(['Cokoli dalšího', a.txt.volne || '']);
     return out;
   }
   function mirror(a, notes, role) { return '<div class="mirror">' + rows(a, notes).filter(function (r) { return !r[2] || okRole(r[2], role); }).map(function (r) { return '<div><b>' + esc(r[0]) + '</b>' + (r[1] ? esc(r[1]) : '<span class="small">nevyplněno</span>') + '</div>'; }).join('') + '</div>'; }
-  function plain() { return 'Purpura, ladění značky v3: ' + S.name + ' (' + (lab(ROLE, S.role) || '') + (S.roleText ? ': ' + S.roleText : '') + ', ' + S.id + ')\n' + rows(S.a, S.notes).filter(function (r) { return !r[2] || okRole(r[2], S.role); }).map(function (r) { return r[0] + ':\n' + (r[1] || '-'); }).join('\n\n'); }
+  function plain() { return 'Purpura, ladění značky v4: ' + S.name + ' (' + (lab(ROLE, S.role) || '') + (S.roleText ? ': ' + S.roleText : '') + ', ' + S.id + ')\n' + rows(S.a, S.notes).filter(function (r) { return !r[2] || okRole(r[2], S.role); }).map(function (r) { return r[0] + ':\n' + (r[1] || '-'); }).join('\n\n'); }
 
   /* --- render --- */
   var $bar = document.getElementById('bar'), $stepn = document.getElementById('stepn'), $back = document.getElementById('back'), $next = document.getElementById('next'), $nav = document.getElementById('nav');
@@ -421,10 +740,11 @@ details.note textarea { margin-top: 8px; }
     if (cur === 'uvod') {
       var last = lsGet(LS + 'last');
       h = '<p class="lab">Purpura × Kuba · ladění značky</p><h1>Kam až může značka zajít?</h1>' +
-        '<p class="lead">Ukážu ti značku v různých layoutech, barvách a s tečkou, vždy od nejklidnější po nejbláznivější verzi. Pak pár rychlých kol, kde jen klikáš, co se líbí a co ne. Na konci odstín fialové a pracovní hlavní věty. Zabere to asi 10 minut. Všechno je nepovinné, u všeho jde dát Nevím, ukládá se průběžně.</p>' +
+        '<p class="lead">Dotáhneme identitu a systém, ne web. Nejdřív jednoduché prvky v osách mezi dvěma póly: barvy v poměru, logo, tečka, překryv rudé a modré, písmo, tečka v pohybu a tlačítka. U každé osy pět kroků a jen klikáš, co se líbí a co ne. Pak dvě rychlá kola s ukázkami použití a pracovní hlavní věty. Zabere to asi 10 minut. Všechno je nepovinné, u všeho jde dát Nevím, ukládá se průběžně.</p>' +
         '<div class="card"><h3>Kdo jsi?</h3><div class="chips" style="margin-top:12px">' + ROLE.map(function (r) { return '<button type="button" class="chip" data-role="' + r[0] + '" aria-pressed="' + (S.role === r[0]) + '">' + r[1] + '</button>'; }).join('') + '</div>' +
         (S.role === 'jiny' ? '<label class="f">Kdo přesně?<input type="text" id="rt" maxlength="80" placeholder="Třeba kamarád studia" value="' + esc(S.roleText) + '"></label>' : '') +
-        '<label class="f">Jméno<input type="text" id="nm" maxlength="60" value="' + esc(S.name) + '"></label>' +
+        (S.role === 'anon' ? '<label class="f">Poznámka (dobrovolná)<span class="h">Nic o sobě psát nemusíš.</span><input type="text" id="nm" maxlength="60" placeholder="Nepovinné" value="' + esc(S.name) + '"></label>'
+          : '<label class="f">Jméno, pozice nebo cokoli (nepovinné)<span class="h">Klidně jen pozice nebo vymyšlená přezdívka, anonymně je to v pořádku.</span><input type="text" id="nm" maxlength="60" placeholder="Třeba Jana, projektantka, nebo X" value="' + esc(S.name) + '"></label>') +
         '<div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="nb pur" id="go" type="button">Začít</button></div></div>' +
         '<details class="note"' + (last ? ' open' : '') + '><summary>Pokračovat v rozpracovaném</summary><div class="card" style="margin-top:10px"><label class="f" style="margin-top:0">Kód z minula<input type="text" id="cd" maxlength="5" value="' + esc(last || '') + '"></label><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px"><span class="err" id="err"></span><button class="nb" id="resume" type="button">Pokračovat</button></div></div></details>';
     } else if (cur === 'konec') {
@@ -451,7 +771,7 @@ details.note textarea { margin-top: 8px; }
   /* lightbox: list of {src, num, name, sub, kind, key} with prev/next and the same rating inside */
   function zoomList(z) {
     var p = z.split(':');
-    if (p[0] === 'osa') { var ax = axisOf(p[1]); return { i: +p[2] - 1, list: ax.items.map(function (it, i) { return { src: 'img/o-' + ax.id + '-' + (i + 1) + '.jpg', num: i + 1, name: it[0], sub: it[1], kind: 'osa', key: ax.id + ':' + (i + 1) }; }) }; }
+    if (p[0] === 'osa') { var ax = axisOf(p[1]); return { i: +p[2] - 1, list: ax.items.map(function (it, i) { return { src: 'img/a-' + ax.id + '-' + (i + 1) + '.jpg', num: i + 1, name: it[0], sub: it[1], kind: 'osa', key: ax.id + ':' + (i + 1) }; }) }; }
     var k = +p[1], st = (k - 1) * PER; return { i: +p[2], list: roundIds(k).map(function (id, i) { var t = poolOf(id); return { src: 'img/' + id + '.jpg', num: two(st + i + 1), name: t[1], sub: t[2], kind: 't', key: id }; }) };
   }
   function lightbox(z) {
@@ -477,7 +797,7 @@ details.note textarea { margin-top: 8px; }
     document.addEventListener('keydown', key); paint(); document.body.appendChild(el);
   }
   function bind(cur) {
-    var a = S.a, ch = function () { var y = window.scrollY, sx = {}; each('.axis', function (e, i) { sx[i] = e.scrollLeft; }); save(); render(); each('.axis', function (e, i) { e.scrollLeft = sx[i] || 0; }); window.scrollTo(0, y); };
+    var a = S.a, ch = function () { var y = window.scrollY; save(); render(); window.scrollTo(0, y); };
     if (cur === 'uvod') {
       each('[data-role]', function (e) { e.addEventListener('click', function () { var t = document.getElementById('rt'); if (t) S.roleText = t.value; S.name = document.getElementById('nm').value; S.role = S.role === e.dataset.role ? '' : e.dataset.role; render(); }); });
       document.getElementById('go').addEventListener('click', function () {
@@ -495,8 +815,6 @@ details.note textarea { margin-top: 8px; }
     each('[data-note]', function (e) { e.addEventListener('input', function () { S.notes[e.dataset.note] = e.value; if (!e.value) delete S.notes[e.dataset.note]; save(); }); });
     each('[data-zoom]', function (e) { e.addEventListener('click', function () { lightbox(e.dataset.zoom); }); });
     each('[data-r]', function (e) { e.addEventListener('click', function () { setR(e.dataset.r, e.dataset.k, e.dataset.v); ch(); }); });
-    each('button[data-pick]', function (e) { e.addEventListener('click', function () { var o = OA(e.dataset.pick), n = +e.dataset.n; o.pick = o.pick === n ? 0 : n; if (o.moc && o.moc !== 9 && o.moc <= o.pick) o.moc = 0; ch(); }); });
-    each('button[data-moc]', function (e) { e.addEventListener('click', function () { var o = OA(e.dataset.moc), n = +e.dataset.n; o.moc = o.moc === n ? 0 : n; ch(); }); });
     each('[data-one]', function (e) { e.addEventListener('click', function () { var q = e.dataset.one; a.one[q] = a.one[q] === e.dataset.k ? '' : e.dataset.k; ch(); }); });
     each('[data-txt]', function (e) { e.addEventListener('input', function () { a.txt[e.dataset.txt] = e.value; save(); }); });
     var mr = document.getElementById('more'); if (mr) mr.addEventListener('click', function () { a.rounds = Math.min(MAX_ROUNDS, (a.rounds || MIN_ROUNDS) + 1); goto('kolo:' + a.rounds); });
@@ -520,16 +838,16 @@ details.note textarea { margin-top: 8px; }
     goto(c, true);
   });
 
-  /* --- results for Kuba: #vysledky=KEY reads the Sheet, v3 respondents side by side (older versions only counted), then sums --- */
+  /* --- results for Kuba: #vysledky=KEY reads the Sheet, v4 respondents side by side (older versions only counted), then sums --- */
   function mean(list) { return list.length ? (list.reduce(function (s, x) { return s + x; }, 0) / list.length) : null; }
   function f1(x) { return x === null ? '' : (x > 0 ? '+' : '') + x.toFixed(1).replace('.', ','); }
   function tally(rs) {
-    var h = '<h3 style="margin-top:28px">Osy: kde chtějí být</h3><div class="res"><table><tr><th>Osa</th><th>Verze</th><th>Tady chci být</th><th>Už moc od</th><th>−−</th><th>−</th><th>+</th><th>++</th><th>?</th><th>průměr</th></tr>';
+    var h = '<h3 style="margin-top:28px">Osy: hodnocení verzí</h3><div class="res"><table><tr><th>Osa</th><th>Verze</th><th>−−</th><th>−</th><th>+</th><th>++</th><th>?</th><th>průměr</th></tr>';
     AXES.forEach(function (ax) {
       ax.items.forEach(function (it, i) {
-        var n = i + 1, c = { mm: 0, m: 0, p: 0, pp: 0, idk: 0 }, sc = [], pk = 0, mc = 0;
-        rs.forEach(function (x) { var o = ((x.a || {}).osa || {})[ax.id]; if (!o) return; if (o.pick === n) pk++; if (o.moc === n) mc++; var v = (o.r || {})[n]; if (c[v] !== undefined) c[v]++; if (SCORE[v]) sc.push(SCORE[v]); });
-        h += '<tr><td>' + (i === 0 ? esc(ax.t) : '') + '</td><td>' + n + ' ' + esc(it[0]) + '</td><td class="n">' + pk + '</td><td class="n">' + mc + '</td><td class="n">' + c.mm + '</td><td class="n">' + c.m + '</td><td class="n">' + c.p + '</td><td class="n">' + c.pp + '</td><td class="n">' + c.idk + '</td><td class="n">' + f1(mean(sc)) + '</td></tr>';
+        var n = i + 1, c = { mm: 0, m: 0, p: 0, pp: 0, idk: 0 }, sc = [];
+        rs.forEach(function (x) { var o = ((x.a || {}).osa || {})[ax.id]; if (!o) return; var v = (o.r || {})[n]; if (c[v] !== undefined) c[v]++; if (SCORE[v]) sc.push(SCORE[v]); });
+        h += '<tr><td>' + (i === 0 ? esc(ax.t) : '') + '</td><td>' + n + ' ' + esc(it[0]) + '</td><td class="n">' + c.mm + '</td><td class="n">' + c.m + '</td><td class="n">' + c.p + '</td><td class="n">' + c.pp + '</td><td class="n">' + c.idk + '</td><td class="n">' + f1(mean(sc)) + '</td></tr>';
       });
     });
     h += '</table></div>';
@@ -543,7 +861,7 @@ details.note textarea { margin-top: 8px; }
   function renderRes() {
     document.getElementById('nav').hidden = true; $bar.style.width = '0'; $stepn.textContent = '';
     var key = (location.hash.match(/vysledky=([^&]+)/) || [])[1];
-    $app.innerHTML = '<p class="lab">Výsledky</p><h2>Purpura: ladění značky (v3)</h2><p class="small" id="rs">Načítám…</p><div class="res" id="rt"></div><div id="tl"></div><div style="margin-top:24px"><button class="nb" id="toflow" type="button">Zpět na dotazník</button></div>';
+    $app.innerHTML = '<p class="lab">Výsledky</p><h2>Purpura: ladění značky (v4)</h2><p class="small" id="rs">Načítám…</p><div class="res" id="rt"></div><div id="tl"></div><div style="margin-top:24px"><button class="nb" id="toflow" type="button">Zpět na dotazník</button></div>';
     document.getElementById('toflow').addEventListener('click', function () { location.hash = ''; });
     if (!SUBMIT_URL) { document.getElementById('rs').textContent = 'Lokální verze bez napojení na tabulku.'; return; }
     fetch(SUBMIT_URL + '?key=' + encodeURIComponent(key || '')).then(function (r) { return r.json(); }).then(function (d) {
@@ -553,7 +871,7 @@ details.note textarea { margin-top: 8px; }
       if (!rs.length) return;
       var head = rows(blank()).map(function (r) { return r[0].replace(/ \(.*$/, ''); });
       document.getElementById('rt').innerHTML = '<table><tr><th></th>' + rs.map(function (x) { return '<th>' + esc(x.name || '?') + '\n' + esc(lab(ROLE, x.role)) + (x.roleText ? ': ' + esc(x.roleText) : '') + ' · ' + esc(x.id) + '\n' + (x.status === 'sent' ? 'odesláno' : 'rozpracováno, krok ' + x.step) + '</th>'; }).join('') + '</tr>' +
-        head.map(function (hd, i) { return '<tr><th>' + esc(hd) + '</th>' + rs.map(function (x) { var r = rows(norm(x), x.notes || {})[i]; return '<td>' + esc((i === AXES.length ? r[0].replace(/^.*\(/, '(') + '\n' : '') + r[1]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+        head.map(function (hd, i) { return '<tr><th>' + esc(hd) + '</th>' + rs.map(function (x) { var r = rows(norm(x), x.notes || {})[i]; return '<td>' + esc((/^Rychlá/.test(r[0]) ? r[0].replace(/^.*\(/, '(') + '\n' : '') + r[1]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
       document.getElementById('tl').innerHTML = tally(rs);
     }, function () { document.getElementById('rs').textContent = 'Tabulku se nepodařilo načíst.'; });
   }
