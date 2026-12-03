@@ -83,10 +83,11 @@ details.note textarea { margin-top: 8px; }
 .ends { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; font: 600 14px var(--sans); color: var(--ink); margin: 4px 0 18px; }
 .ends i { height: 2px; background: var(--ink); position: relative; }
 .ends i::after { content: ''; position: absolute; right: -2px; top: -4px; border-left: 8px solid var(--ink); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
-.axis { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 32px 16px; }
-@media (max-width: 1279px) { .axis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 899px) { .axis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 599px) { .axis { grid-template-columns: minmax(0, 1fr); } }
+/* one card grid for every card step (axes, typography rows, quick rounds): 5 columns on desktop, same card width everywhere (Kuba 3. 12.) */
+.axis, .bgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 16px; }
+@media (max-width: 1279px) { .axis, .bgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .axis, .bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .axis, .bgrid { grid-template-columns: minmax(0, 1fr); } }
 .ax { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .ax .im { border: 1px solid var(--line2); background: #fff; }
 .ax .cap .nm span { color: var(--ink); }
@@ -98,9 +99,7 @@ details.note textarea { margin-top: 8px; }
 .s5 .gl.em { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif; font-size: 20px; font-weight: 400; letter-spacing: 0; }
 .idk { cursor: pointer; border: 1px dashed var(--line2); background: transparent; padding: 7px 12px; font-size: 14px; color: var(--ink2); }
 .idk[aria-pressed=true] { background: var(--ink); color: #fff; border-style: solid; }
-/* quick rounds: 8 tiles */
-.bgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 18px; }
-@media (max-width: 1000px) { .bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; } }
+/* quick rounds: 8 tiles in the shared card grid (5 + 3) */
 .bx { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .bx .im { aspect-ratio: 4 / 3; overflow: hidden; }
 .bx .im img { position: absolute; inset: 0; }
@@ -210,12 +209,18 @@ details.note textarea { margin-top: 8px; }
 .k2 .k2kn{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--d);transform:translate(-50%,-50%) scale(var(--ks,1))}
 .im.live .k2-b,.im.live .k2-c{margin-top:24px}.im.live .k2-d{margin-right:40px}.im.live .k2-e{margin-top:46px}
 /*PB:CSS-END*/
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* scroll hint: more card rows below the fold; fades out near the last row */
+.more-dn { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); transform: translateX(-50%); z-index: 4; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); background: var(--bg); padding: 7px 12px; font: 500 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+.more-dn.on { opacity: 1; visibility: visible; transition: opacity .25s; }
+.more-dn i { font-style: normal; color: var(--pur); display: inline-block; animation: dn 1.6s ease-in-out infinite; }
+@keyframes dn { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .more-dn i { animation: none; } }
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap topin"><span class="brand">PURPURA</span><div class="prog" aria-hidden="true"><i id="bar"></i></div><span class="stepn" id="stepn"></span></div></header>
 <main class="wrap" id="app" aria-live="polite"></main>
+<button type="button" class="more-dn" id="moredn" aria-hidden="true" tabindex="-1">Další řádky níž <i>↓</i></button>
 <nav class="nav" id="nav"><div class="wrap navin"><button class="nb" id="back" type="button">Zpět</button><span class="saved" id="saved"></span><button class="nb go" id="next" type="button">Dál</button></div></nav>
 <script>
 (function () {
@@ -678,8 +683,8 @@ var K2 = (function () {
       return '<p class="lab">Osa ' + idx + ' z ' + AXES.length + ' · ' + esc(ax.uc) + '</p><h2>' + esc(ax.t) + ': ' + esc(ax.q) + '</h2>' +
         '<p class="lead">' + (ax.live === 'b' ? 'Pět živých tlačítek, od klidu po crazy. Samy se každé čtyři vteřiny předvedou, myší nebo klepnutím si je vyzkoušíš (dveře se klikem otevřou). Nahoře hlavní tlačítko na bílé, dole vedlejší na fialové.' : ax.rows ? 'Žádné nové styly, jen jemné doladění dnešního loga. Tři krátké řádky po třech verzích, u každé jedno klepnutí: líbí, nelíbí. Klik na obrázek ho zvětší.' : ax.live ? 'Pět kroků mezi dvěma póly, všechny se samy hýbou. Obě strany jsou v pořádku, u každého kroku jedno klepnutí: líbí, nelíbí.' : 'Pět kroků mezi dvěma póly. Obě strany jsou v pořádku, u každého kroku jedno klepnutí: líbí, nelíbí. Klik na obrázek ho zvětší.') + '</p>' +
         (ax.rows ? '' : '<div class="ends"><span>1 ' + esc(ax.a) + '</span><i></i><span>' + N + ' ' + esc(ax.b) + '</span></div>') +
-        (ax.rows ? ax.rows.map(function (r, g) { return '<div class="qrow trow"><h3>' + esc(r[0]) + '</h3><span class="small">' + esc(r[1]) + '</span></div><div class="axis" style="--n:3">' + ax.items.slice(g * 3, g * 3 + 3).map(function (it, j) { return axItem(ax, o, it, g * 3 + j); }).join('') + '</div>'; }).join('')
-          : '<div class="axis" style="--n:' + N + '">' + ax.items.map(function (it, i) { return axItem(ax, o, it, i); }).join('') + '</div>') + note('osa:' + ax.id);
+        (ax.rows ? ax.rows.map(function (r, g) { return '<div class="qrow trow"><h3>' + esc(r[0]) + '</h3><span class="small">' + esc(r[1]) + '</span></div><div class="axis">' + ax.items.slice(g * 3, g * 3 + 3).map(function (it, j) { return axItem(ax, o, it, g * 3 + j); }).join('') + '</div>'; }).join('')
+          : '<div class="axis">' + ax.items.map(function (it, i) { return axItem(ax, o, it, i); }).join('') + '</div>') + note('osa:' + ax.id);
     }
     if (p[0] === 'kolo') {
       var k = +p[1], ids = roundIds(k), start = (k - 1) * PER, left = POOL.length - k * PER;
@@ -769,8 +774,22 @@ var K2 = (function () {
       h = '<p class="lab">Hotovo</p><h1>Díky' + (S.name ? ', ' + esc(S.name) : '') + '.</h1><p class="lead">' + (S.remote === false ? 'Odpovědi se nepodařilo poslat, zůstaly jen v tomto prohlížeči. Zkopíruj je prosím a pošli Kubovi mailem.' : 'Odpovědi má Kuba. Podle nich dotáhne vizuál, manuál a hlavní větu do dalšího kola.') + '</p>' +
         '<p>Tvůj kód: <span class="code">' + esc(S.id) + '</span></p><div class="chips" style="margin-top:22px"><button class="nb" id="copy" type="button">Zkopírovat odpovědi</button><button class="nb" id="restart" type="button">Vyplnit znovu (jiný člověk)</button></div>';
     } else h = stepHtml(cur);
-    $app.innerHTML = h; paintSaved(); bind(cur);
+    $app.innerHTML = h; paintSaved(); bind(cur); hint();
   }
+  /* scroll hint: only when the step has more than one row of cards and a row still starts below the fold */
+  var $dn = document.getElementById('moredn');
+  function hint() {
+    var cards = $app.querySelectorAll('.ax, .bx'), on = false;
+    if (cards.length && !$nav.hidden && S.view !== 'res') {
+      var tops = {}, fold = innerHeight - $nav.offsetHeight - 40, below = null;
+      Array.prototype.forEach.call(cards, function (c) { var t = Math.round(c.getBoundingClientRect().top); tops[t] = 1; if (t > fold && (below === null || t < below)) below = t; });
+      on = Object.keys(tops).length > 1 && below !== null;
+      $dn._to = below;
+    }
+    $dn.classList.toggle('on', on);
+  }
+  $dn.addEventListener('click', function () { if ($dn._to != null) window.scrollBy({ top: $dn._to - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  window.addEventListener('scroll', hint, { passive: true }); window.addEventListener('resize', hint); $app.addEventListener('load', hint, true);
   function goto(id, noPush) {
     S.cur = id; if (S.id) save(); render(); window.scrollTo(0, 0);
     if (!noPush) try { history.pushState({ cur: id }, ''); } catch (e) {}
