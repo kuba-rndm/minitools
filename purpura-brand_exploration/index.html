@@ -421,7 +421,7 @@ details.note textarea { margin-top: 8px; }
     if (cur === 'uvod') {
       var last = lsGet(LS + 'last');
       h = '<p class="lab">Purpura × Kuba · ladění značky</p><h1>Kam až může značka zajít?</h1>' +
-        '<p class="lead">Ukážu ti značku v různých layoutech, barvách a s tečkou, vždy od nejklidnější po nejbláznivější verzi. Pak pár rychlých kol, kde jen klikáš, co se líbí a co ne. Na konci odstín fialové a pracovní hlavní věty. Zabere to 5 až 8 minut. Všechno je nepovinné, u všeho jde dát Nevím, ukládá se průběžně.</p>' +
+        '<p class="lead">Ukážu ti značku v různých layoutech, barvách a s tečkou, vždy od nejklidnější po nejbláznivější verzi. Pak pár rychlých kol, kde jen klikáš, co se líbí a co ne. Na konci odstín fialové a pracovní hlavní věty. Zabere to asi 10 minut. Všechno je nepovinné, u všeho jde dát Nevím, ukládá se průběžně.</p>' +
         '<div class="card"><h3>Kdo jsi?</h3><div class="chips" style="margin-top:12px">' + ROLE.map(function (r) { return '<button type="button" class="chip" data-role="' + r[0] + '" aria-pressed="' + (S.role === r[0]) + '">' + r[1] + '</button>'; }).join('') + '</div>' +
         (S.role === 'jiny' ? '<label class="f">Kdo přesně?<input type="text" id="rt" maxlength="80" placeholder="Třeba kamarád studia" value="' + esc(S.roleText) + '"></label>' : '') +
         '<label class="f">Jméno<input type="text" id="nm" maxlength="60" value="' + esc(S.name) + '"></label>' +
