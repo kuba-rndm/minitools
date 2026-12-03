@@ -602,11 +602,11 @@ table.cmp td.q { color: var(--ink2); width: 200px; }
 
   /* --- state, drafts, saving --- */
   function blank() { return { dump: { babicka: '', s1: '', s2: '', s3: '', rok: '', volne: '' }, r: {}, one: {}, sl: {}, conf: {}, ten: {}, test: {}, map: { me: null, them: null } }; }
-  var S = { id: null, name: '', role: '', step: 0, a: blank(), notes: {}, status: 'draft', view: 'flow', saving: '', remote: null };
+  var S = { id: null, name: '', role: '', rolePos: '', step: 0, a: blank(), notes: {}, status: 'draft', view: 'flow', saving: '', remote: null };
   function newId() { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '', i; for (i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function docOf() { return { v: 8, name: S.name, role: S.role, id: S.id, step: S.step, a: S.a, notes: S.notes, status: S.status, updatedAt: new Date().toISOString() }; }
+  function docOf() { return { v: 8, name: S.name, role: S.role, rolePos: S.rolePos, id: S.id, step: S.step, a: S.a, notes: S.notes, status: S.status, updatedAt: new Date().toISOString() }; }
   function hasRemote() { return !!(SUBMIT_URL || db); }
   var timer = null;
   function push(d) {
@@ -634,7 +634,7 @@ table.cmp td.q { color: var(--ink2); width: 200px; }
     try { d = raw ? JSON.parse(raw) : null; } catch (e) {}
     if (!d) return Promise.reject();
     var b = blank(), a = Object.assign(blank(), d.a || {}); a.dump = Object.assign(b.dump, a.dump || {}); a.map = Object.assign(b.map, a.map || {});
-    S.id = d.id; S.name = d.name; S.role = d.role || ''; S.step = Math.max(1, Math.min(N, d.step || 1)); S.a = a; S.notes = d.notes || {}; S.status = d.status || 'draft'; S.remote = null;
+    S.id = d.id; S.name = d.name; S.role = d.role || ''; S.rolePos = d.rolePos || ''; S.step = Math.max(1, Math.min(N, d.step || 1)); S.a = a; S.notes = d.notes || {}; S.status = d.status || 'draft'; S.remote = null;
     lsSet(LS + 'last', S.id); render(); return Promise.resolve();
   }
 
@@ -943,7 +943,7 @@ table.cmp td.q { color: var(--ink2); width: 200px; }
     Object.keys(notes || {}).forEach(function (k) { if (notes[k]) { var st = STEPS.filter(function (x) { return x.id === k; })[0]; r.push(['Poznámka: ' + (st ? st.title : k), notes[k]]); } });
     return r;
   }
-  function answersText() { return ['FITKOV · ladění značky', 'Jméno: ' + S.name + (S.role ? ' (' + lab(ROLE, S.role) + ')' : '') + ' · kód ' + S.id, ''].concat(portraitText(S.a), ['']).concat(rows(S.a, S.notes).map(function (r) { return r[0] + ': ' + r[1]; })).join('\n'); }
+  function answersText() { return ['FITKOV · ladění značky', 'Jméno: ' + S.name + (S.role ? ' (' + lab(ROLE, S.role) + (S.rolePos ? ', ' + S.rolePos : '') + ')' : (S.rolePos ? ' (' + S.rolePos + ')' : '')) + ' · kód ' + S.id, ''].concat(portraitText(S.a), ['']).concat(rows(S.a, S.notes).map(function (r) { return r[0] + ': ' + r[1]; })).join('\n'); }
   function doneBlock() {
     if (S.remote === true) return '<div class="big"><h3>Odesláno, děkujeme.</h3><p class="sub">Co bude dál: odpovědi všech dáme vedle sebe. Kde se shodnete, je rozhodnuto. Kde ne, přineseme to jako otázku s doporučením, dřív než ukážeme první návrhy.</p><p class="sub">Váš kód <span class="code">' + esc(S.id) + '</span>.</p><div><button type="button" class="btn ghost" id="copyp">Zkopírovat portrét</button> <span class="saved" id="copied" role="status"></span></div><textarea id="out" readonly style="position:absolute;left:-9999px">' + esc(portraitText(S.a).join('\n')) + '</textarea></div>';
     if (hasRemote() && S.remote === null) return '<div class="big"><h3>Odesílám…</h3></div>';
@@ -964,6 +964,7 @@ table.cmp td.q { color: var(--ink2); width: 200px; }
         '<p class="sub">Nehlasujete o logu. Říkáte nám, kam mířit. Vyplňuje každý sám, odpovědi ostatních neuvidíte. Na konci dostanete krátký portrét svého FITKOVA.</p></div><div class="startform">' +
         '<div class="big"><div class="field"><label for="nm">Jak vám máme říkat? Jméno nebo přezdívka.</label><input type="text" id="nm" maxlength="40" value="' + esc(S.name) + '"></div>' +
         '<div class="field"><label>Kdo jste?</label><div class="radio" style="--min:120px">' + ROLE.map(function (o) { return '<button type="button" data-role="' + o[0] + '" aria-pressed="' + (S.role === o[0]) + '"><b>' + o[1] + '</b></button>'; }).join('') + '</div></div>' +
+        '<div class="field"><label for="rp">Upřesněte pozici, pokud chcete (třeba provozní ředitel, trenér, recepce).</label><input type="text" id="rp" maxlength="60" value="' + esc(S.rolePos) + '"></div>' +
         '<div><button type="button" class="btn" id="go">Začít</button></div><p class="err" id="err"></p></div>' +
         (lsGet(LS + 'last') ? '<div class="big"><div class="field"><label for="cd">Rozpracované v tomto prohlížeči. Váš kód:</label><input type="text" id="cd" maxlength="8" value="' + esc(lsGet(LS + 'last')) + '"></div><div><button type="button" class="btn ghost" id="resume">Pokračovat</button></div></div>' : '') + '</div></div></div>';
       $app.innerHTML = h; bindStart(); return;
@@ -982,11 +983,11 @@ table.cmp td.q { color: var(--ink2); width: 200px; }
   function settle() { setTimeout(function () { var s = document.querySelector('.step.enter'); if (s) s.classList.remove('enter'); }, 700); }
   function goto(n) { S.step = Math.max(0, Math.min(N, n)); MAPSEL = ''; ENTER = true; save(true); render(); settle(); window.scrollTo(0, 0); }
   function bindStart() {
-    Array.prototype.forEach.call(document.querySelectorAll('[data-role]'), function (e) { e.addEventListener('click', function () { S.role = S.role === e.dataset.role ? '' : e.dataset.role; var n = document.getElementById('nm').value; render(); document.getElementById('nm').value = n; }); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-role]'), function (e) { e.addEventListener('click', function () { S.role = S.role === e.dataset.role ? '' : e.dataset.role; var n = document.getElementById('nm').value, rp = document.getElementById('rp').value; render(); document.getElementById('nm').value = n; document.getElementById('rp').value = rp; }); });
     document.getElementById('go').addEventListener('click', function () {
       var n = document.getElementById('nm').value.trim();
       if (!n) { document.getElementById('err').textContent = 'Napište aspoň přezdívku.'; return; }
-      S.name = n; S.id = newId(); S.step = 1; S.a = blank(); S.notes = {}; S.status = 'draft'; S.remote = null; lsSet(LS + 'last', S.id); ENTER = true; save(true); render(); settle(); window.scrollTo(0, 0);
+      S.name = n; S.rolePos = document.getElementById('rp').value.trim(); S.id = newId(); S.step = 1; S.a = blank(); S.notes = {}; S.status = 'draft'; S.remote = null; lsSet(LS + 'last', S.id); ENTER = true; save(true); render(); settle(); window.scrollTo(0, 0);
     });
     var rs = document.getElementById('resume'); if (rs) rs.addEventListener('click', function () { load(document.getElementById('cd').value).catch(function () { document.getElementById('err').textContent = 'Takový kód v tomto prohlížeči nemám.'; }); });
   }
@@ -1055,7 +1056,7 @@ table.cmp td.q { color: var(--ink2); width: 200px; }
       rows6.sort(function (x, y) { return (x.role === 'majitel' ? 0 : 1) - (y.role === 'majitel' ? 0 : 1); });
       var Rr = rows6.map(function (r) { var b = blank(), a = Object.assign(blank(), r.a || {}); a.dump = Object.assign(b.dump, a.dump || {}); a.map = Object.assign(b.map, a.map || {}); return [['Portrét', portraitText(a).join(' ')]].concat(rows(a, r.notes)); });
       var labels = []; Rr.forEach(function (rr) { rr.forEach(function (x) { if (labels.indexOf(x[0]) < 0) labels.push(x[0]); }); });
-      h += '<div class="res-block scroll"><table class="cmp"><tr><th></th>' + rows6.map(function (r) { return '<th>' + esc(r.name) + '<br><span class="legend">' + esc(r.role ? lab(ROLE, r.role) : 'role neuvedena') + ' · ' + esc(r.id) + ' · ' + (r.status === 'sent' ? 'odesláno' : 'krok ' + r.step + ' z ' + N) + '</span></th>'; }).join('') + '</tr>' +
+      h += '<div class="res-block scroll"><table class="cmp"><tr><th></th>' + rows6.map(function (r) { return '<th>' + esc(r.name) + '<br><span class="legend">' + esc((r.role ? lab(ROLE, r.role) : 'role neuvedena') + (r.rolePos ? ', ' + r.rolePos : '')) + ' · ' + esc(r.id) + ' · ' + (r.status === 'sent' ? 'odesláno' : 'krok ' + r.step + ' z ' + N) + '</span></th>'; }).join('') + '</tr>' +
         labels.map(function (l) { return '<tr><td class="q">' + esc(l) + '</td>' + Rr.map(function (rr) { var x = rr.filter(function (y) { return y[0] === l; })[0]; return '<td>' + esc(x ? x[1] : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
     } else h += '<p class="sub">Zatím nic, nebo se výsledky nepodařilo načíst.</p>';
     $app.innerHTML = h; document.getElementById('toflow').addEventListener('click', function () { location.hash = ''; });
