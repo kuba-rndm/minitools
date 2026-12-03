@@ -776,19 +776,19 @@ var K2 = (function () {
     } else h = stepHtml(cur);
     $app.innerHTML = h; paintSaved(); bind(cur); hint();
   }
-  /* scroll hint: only when the step has more than one row of cards and a row still starts below the fold */
+  /* scroll hint: only when the step has more than one row of cards and the last row still ends below the fold */
   var $dn = document.getElementById('moredn');
   function hint() {
     var cards = $app.querySelectorAll('.ax, .bx'), on = false;
     if (cards.length && !$nav.hidden && S.view !== 'res') {
-      var tops = {}, fold = innerHeight - $nav.offsetHeight - 40, below = null;
-      Array.prototype.forEach.call(cards, function (c) { var t = Math.round(c.getBoundingClientRect().top); tops[t] = 1; if (t > fold && (below === null || t < below)) below = t; });
-      on = Object.keys(tops).length > 1 && below !== null;
-      $dn._to = below;
+      var tops = {}, fold = innerHeight - $nav.offsetHeight, end = 0;
+      Array.prototype.forEach.call(cards, function (c) { var r = c.getBoundingClientRect(); tops[Math.round(r.top)] = 1; end = Math.max(end, r.bottom); });
+      on = Object.keys(tops).length > 1 && end > fold + 8;
+      $dn._by = Math.min(innerHeight * .7, end - fold + 24);
     }
     $dn.classList.toggle('on', on);
   }
-  $dn.addEventListener('click', function () { if ($dn._to != null) window.scrollBy({ top: $dn._to - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  $dn.addEventListener('click', function () { window.scrollBy({ top: $dn._by || 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
   window.addEventListener('scroll', hint, { passive: true }); window.addEventListener('resize', hint); $app.addEventListener('load', hint, true);
   function goto(id, noPush) {
     S.cur = id; if (S.id) save(); render(); window.scrollTo(0, 0);
