@@ -93,6 +93,9 @@ details.note textarea { margin-top: 8px; }
 .ax .cap { min-height: 3.9em; }
 .qrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 26px 0 10px; }
 .qrow h3 { font-size: 18px; }
+.qrow.trow { margin: 30px 0 12px; } .qrow.trow:first-of-type { margin-top: 6px; }
+/* 'no opinion' = shrug emoji; explicit colour emoji stack so Android (Noto), Windows (Segoe) and Apple all draw it */
+.s5 .gl.em { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif; font-size: 20px; font-weight: 400; letter-spacing: 0; }
 .idk { cursor: pointer; border: 1px dashed var(--line2); background: transparent; padding: 7px 12px; font-size: 14px; color: var(--ink2); }
 .idk[aria-pressed=true] { background: var(--ink); color: #fff; border-style: solid; }
 /* quick rounds: 8 tiles */
@@ -226,7 +229,7 @@ details.note textarea { margin-top: 8px; }
 
   /* --- content v4 (Kuba 3. 12.): finalise the identity and the system, basic to complex. Renders in img/, sources src/vizualy/v4.cjs --- */
   var ROLE = [['adam', 'Adam'], ['tym', 'Tým studia'], ['klient', 'Klient'], ['externi', 'Externí spolupracovník'], ['jiny', 'Někdo jiný'], ['anon', 'Nechci sdílet']];
-  var S5 = [['mm', '−−', 'hodně nelíbí'], ['m', '−', 'nelíbí'], ['p', '+', 'líbí'], ['pp', '++', 'hodně líbí'], ['idk', '?', 'nevím']];
+  var S5 = [['mm', '−−', 'hodně nelíbí'], ['m', '−', 'nelíbí'], ['p', '+', 'líbí'], ['pp', '++', 'hodně líbí'], ['idk', '🤷', 'nemám názor']];
   var SCORE = { mm: -2, m: -1, p: 1, pp: 2 };
   /* Axes (v4.1, Kuba 3. 12. odpoledne): simple elements, each between two poles (a = step 1, b = step 5), five steps,
      rated like/dislike (Krunchly "Hranice" mechanics). Image img/a-<id>-<n>.jpg (src/vizualy/v5.cjs, prekryv v4.cjs);
@@ -244,6 +247,19 @@ details.note textarea { margin-top: 8px; }
       ['Bílé na fialové', 'Logo na barvě studia.'],
       ['Na fotce', 'Bílé logo přes vizualizaci.'],
       ['Přes celou plochu', 'Logo ořízne okraj, v tečce fotka.']] },
+    /* Typografie a logo (v4.2, Kuba 3. 12. večer): no font style experiments, the latest logo (brandkit/logo/logo-purpura.png:
+       dot + PURPURA in IBM Plex Mono Medium, current purple) in three small rows of three. Renders src/vizualy/v6.cjs. */
+    { id: 'typo', t: 'Typografie a logo', uc: 'Dnešní logo: tečka, PURPURA, současná fialová', q: 'Co doladit?', rows: [
+      ['Písmo', 'Tři blízká písma, logo jinak stejné'], ['PURPURA a .studio', 'Jak velké je .studio'], ['Tečka', 'Velikost a místo tečky']], items: [
+      ['IBM Plex Mono', 'Dnešní písmo loga.'],
+      ['DM Mono', 'Měkčí, kulatější.'],
+      ['JetBrains Mono', 'Užší, víc technické.'],
+      ['Stejně velké', 'PURPURA.studio jedním dechem.'],
+      ['Malé nahoře', '.studio drobně u horní hrany.'],
+      ['Pod názvem', '.studio na druhém řádku.'],
+      ['Malá tečka', 'Tečka menší než písmena.'],
+      ['Velká tečka', 'Tečka přerůstá písmo.'],
+      ['Tečka jako tečka', 'Tečka sedí v PURPURA.studio.']] },
     { id: 'slova', t: 'Tečka před slovy', uc: 'Tečka otevírá slovo: místnost, rubrika', q: 'Kolik práce má tečka dělat?', a: 'Tečka jen v logu', b: 'Tečka jako tvar', items: [
       ['Bez teček', 'Tečka zůstává v logu.'],
       ['Tečka u vybraného', 'Jen aktivní slovo, třeba v menu.'],
@@ -582,7 +598,7 @@ var K2 = (function () {
     var f = ['uvod'], ax = function (id) { f.push('osa:' + id); };
     ax('pomer');
     if (okRole('barva', role)) f.push('barva');
-    ['logo', 'slova', 'okno', 'prekryv', 'hlas', 'pohyb', 'tlacitka'].forEach(ax);
+    ['logo', 'typo', 'slova', 'okno', 'prekryv', 'hlas', 'pohyb', 'tlacitka'].forEach(ax);
     for (var k = 1; k <= Math.max(MIN_ROUNDS, Math.min(MAX_ROUNDS, a.rounds || MIN_ROUNDS)); k++) f.push('kolo:' + k);
     ['claim', 'prakticke', 'volne', 'zrcadlo'].forEach(function (id) { if (okRole(id, role)) f.push(id); });
     f.push('konec');
@@ -627,10 +643,10 @@ var K2 = (function () {
   /* --- small builders --- */
   function s5(kind, key, cur, name, big) {
     return '<div class="s5' + (big ? ' big' : '') + '" role="group" aria-label="Jak na tebe působí: ' + esc(name) + '">' + S5.map(function (v) {
-      return '<button type="button"' + (v[0] === 'idk' ? ' class="q"' : '') + ' data-r="' + kind + '" data-k="' + esc(key) + '" data-v="' + v[0] + '" aria-pressed="' + (cur === v[0]) + '" aria-label="' + esc(name) + ': ' + v[2] + '" title="' + v[2] + '"><span class="gl">' + v[1] + '</span>' + (big ? '<span class="tx">' + v[2] + '</span>' : '') + '</button>';
+      return '<button type="button"' + (v[0] === 'idk' ? ' class="q"' : '') + ' data-r="' + kind + '" data-k="' + esc(key) + '" data-v="' + v[0] + '" aria-pressed="' + (cur === v[0]) + '" aria-label="' + esc(name) + ': ' + v[2] + '" title="' + v[2] + '"><span class="gl' + (v[0] === 'idk' ? ' em' : '') + '">' + v[1] + '</span>' + (big ? '<span class="tx">' + v[2] + '</span>' : '') + '</button>';
     }).join('') + '</div>';
   }
-  function legend5() { return '<div class="s5 leg" aria-hidden="true">' + S5.map(function (v) { return '<button type="button" tabindex="-1"' + (v[0] === 'idk' ? ' class="q"' : '') + '><span class="gl">' + v[1] + '</span><span class="tx">' + v[2] + '</span></button>'; }).join('') + '</div>'; }
+  function legend5() { return '<div class="s5 leg" aria-hidden="true">' + S5.map(function (v) { return '<button type="button" tabindex="-1"' + (v[0] === 'idk' ? ' class="q"' : '') + '><span class="gl' + (v[0] === 'idk' ? ' em' : '') + '">' + v[1] + '</span><span class="tx">' + v[2] + '</span></button>'; }).join('') + '</div>'; }
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function opts(q, list, min) {
     var cur = S.a.one[q];
@@ -646,6 +662,12 @@ var K2 = (function () {
     if (ax.live === 'm') return MOTION[i];
     var v = 'k2' + 'abcde'[i]; return '<div class="im live"><div class="h">' + PBTPL[v].pr + '</div><div class="h dk">' + PBTPL[v].se + '</div></div>';
   }
+  function axItem(ax, o, it, i) {
+    var n = i + 1;
+    return '<div class="ax"><div class="cap"><span class="num">' + n + '</span><span class="nm"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></span></div>' +
+      (ax.live ? liveTile(ax, i) : '<button type="button" class="im" data-zoom="osa:' + ax.id + ':' + n + '" aria-label="Zvětšit: ' + esc(it[0]) + '"><img src="img/a-' + ax.id + '-' + n + '.jpg" alt="' + esc(ax.t + ' ' + n + ': ' + it[0]) + '" decoding="async"></button>') +
+      s5('osa', ax.id + ':' + n, (o.r || {})[n], ax.t + ' ' + n) + '</div>';
+  }
   function roundIds(k) { return S.a.order.slice((k - 1) * PER, k * PER); }
 
   /* --- steps --- */
@@ -654,14 +676,10 @@ var K2 = (function () {
     if (p[0] === 'osa') {
       var ax = axisOf(p[1]), o = a.osa[ax.id] || { r: {} }, idx = AXES.indexOf(ax) + 1, N = ax.items.length;
       return '<p class="lab">Osa ' + idx + ' z ' + AXES.length + ' · ' + esc(ax.uc) + '</p><h2>' + esc(ax.t) + ': ' + esc(ax.q) + '</h2>' +
-        '<p class="lead">' + (ax.live === 'b' ? 'Pět živých tlačítek, od klidu po crazy. Samy se každé čtyři vteřiny předvedou, myší nebo klepnutím si je vyzkoušíš (dveře se klikem otevřou). Nahoře hlavní tlačítko na bílé, dole vedlejší na fialové.' : ax.live ? 'Pět kroků mezi dvěma póly, všechny se samy hýbou. Obě strany jsou v pořádku, u každého kroku jedno klepnutí: líbí, nelíbí.' : 'Pět kroků mezi dvěma póly. Obě strany jsou v pořádku, u každého kroku jedno klepnutí: líbí, nelíbí. Klik na obrázek ho zvětší.') + '</p>' +
-        '<div class="ends"><span>1 ' + esc(ax.a) + '</span><i></i><span>' + N + ' ' + esc(ax.b) + '</span></div>' +
-        '<div class="axis" style="--n:' + N + '">' + ax.items.map(function (it, i) {
-          var n = i + 1;
-          return '<div class="ax"><div class="cap"><span class="num">' + n + '</span><span class="nm"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></span></div>' +
-            (ax.live ? liveTile(ax, i) : '<button type="button" class="im" data-zoom="osa:' + ax.id + ':' + n + '" aria-label="Zvětšit: ' + esc(it[0]) + '"><img src="img/a-' + ax.id + '-' + n + '.jpg" alt="' + esc(ax.t + ' ' + n + ': ' + it[0]) + '" decoding="async"></button>') +
-            s5('osa', ax.id + ':' + n, (o.r || {})[n], ax.t + ' ' + n) + '</div>';
-        }).join('') + '</div>' + note('osa:' + ax.id);
+        '<p class="lead">' + (ax.live === 'b' ? 'Pět živých tlačítek, od klidu po crazy. Samy se každé čtyři vteřiny předvedou, myší nebo klepnutím si je vyzkoušíš (dveře se klikem otevřou). Nahoře hlavní tlačítko na bílé, dole vedlejší na fialové.' : ax.rows ? 'Žádné nové styly, jen jemné doladění dnešního loga. Tři krátké řádky po třech verzích, u každé jedno klepnutí: líbí, nelíbí. Klik na obrázek ho zvětší.' : ax.live ? 'Pět kroků mezi dvěma póly, všechny se samy hýbou. Obě strany jsou v pořádku, u každého kroku jedno klepnutí: líbí, nelíbí.' : 'Pět kroků mezi dvěma póly. Obě strany jsou v pořádku, u každého kroku jedno klepnutí: líbí, nelíbí. Klik na obrázek ho zvětší.') + '</p>' +
+        (ax.rows ? '' : '<div class="ends"><span>1 ' + esc(ax.a) + '</span><i></i><span>' + N + ' ' + esc(ax.b) + '</span></div>') +
+        (ax.rows ? ax.rows.map(function (r, g) { return '<div class="qrow trow"><h3>' + esc(r[0]) + '</h3><span class="small">' + esc(r[1]) + '</span></div><div class="axis" style="--n:3">' + ax.items.slice(g * 3, g * 3 + 3).map(function (it, j) { return axItem(ax, o, it, g * 3 + j); }).join('') + '</div>'; }).join('')
+          : '<div class="axis" style="--n:' + N + '">' + ax.items.map(function (it, i) { return axItem(ax, o, it, i); }).join('') + '</div>') + note('osa:' + ax.id);
     }
     if (p[0] === 'kolo') {
       var k = +p[1], ids = roundIds(k), start = (k - 1) * PER, left = POOL.length - k * PER;
@@ -694,7 +712,7 @@ var K2 = (function () {
   }
 
   /* --- summary rows: shared by the mirror, the copy text and the results table --- */
-  var SYM = { mm: '−−', m: '−', p: '+', pp: '++', idk: '?' };
+  var SYM = { mm: '−−', m: '−', p: '+', pp: '++', idk: '🤷' };
   function axisTxt(o, ax) {
     if (!o) return '';
     var out = [];
@@ -740,7 +758,7 @@ var K2 = (function () {
     if (cur === 'uvod') {
       var last = lsGet(LS + 'last');
       h = '<p class="lab">Purpura × Kuba · ladění značky</p><h1>Kam až může značka zajít?</h1>' +
-        '<p class="lead">Dotáhneme identitu a systém, ne web. Nejdřív jednoduché prvky v osách mezi dvěma póly: barvy v poměru, logo, tečka, překryv rudé a modré, písmo, tečka v pohybu a tlačítka. U každé osy pět kroků a jen klikáš, co se líbí a co ne. Pak dvě rychlá kola s ukázkami použití a pracovní hlavní věty. Zabere to asi 10 minut. Všechno je nepovinné, u všeho jde dát Nevím, ukládá se průběžně.</p>' +
+        '<p class="lead">Dotáhneme identitu a systém, ne web. Nejdřív jednoduché prvky v osách mezi dvěma póly: barvy v poměru, logo a jeho typografie, tečka, překryv rudé a modré, písmo, tečka v pohybu a tlačítka. U každé osy pět kroků a jen klikáš, co se líbí a co ne. Pak dvě rychlá kola s ukázkami použití a pracovní hlavní věty. Zabere to asi 10 minut. Všechno je nepovinné, u hodnocení jde dát 🤷 nemám názor, ukládá se průběžně.</p>' +
         '<div class="card"><h3>Kdo jsi?</h3><div class="chips" style="margin-top:12px">' + ROLE.map(function (r) { return '<button type="button" class="chip" data-role="' + r[0] + '" aria-pressed="' + (S.role === r[0]) + '">' + r[1] + '</button>'; }).join('') + '</div>' +
         (S.role === 'jiny' ? '<label class="f">Kdo přesně?<input type="text" id="rt" maxlength="80" placeholder="Třeba kamarád studia" value="' + esc(S.roleText) + '"></label>' : '') +
         (S.role === 'anon' ? '<label class="f">Poznámka (dobrovolná)<span class="h">Nic o sobě psát nemusíš.</span><input type="text" id="nm" maxlength="60" placeholder="Nepovinné" value="' + esc(S.name) + '"></label>'
@@ -842,7 +860,7 @@ var K2 = (function () {
   function mean(list) { return list.length ? (list.reduce(function (s, x) { return s + x; }, 0) / list.length) : null; }
   function f1(x) { return x === null ? '' : (x > 0 ? '+' : '') + x.toFixed(1).replace('.', ','); }
   function tally(rs) {
-    var h = '<h3 style="margin-top:28px">Osy: hodnocení verzí</h3><div class="res"><table><tr><th>Osa</th><th>Verze</th><th>−−</th><th>−</th><th>+</th><th>++</th><th>?</th><th>průměr</th></tr>';
+    var h = '<h3 style="margin-top:28px">Osy: hodnocení verzí</h3><div class="res"><table><tr><th>Osa</th><th>Verze</th><th>−−</th><th>−</th><th>+</th><th>++</th><th>🤷</th><th>průměr</th></tr>';
     AXES.forEach(function (ax) {
       ax.items.forEach(function (it, i) {
         var n = i + 1, c = { mm: 0, m: 0, p: 0, pp: 0, idk: 0 }, sc = [];
@@ -854,7 +872,7 @@ var K2 = (function () {
     [['Rychlá kola (seřazeno podle průměru)', POOL, 't'], ['Hlavní věta', CLAIMS, 'claim']].forEach(function (g) {
       var L = g[1].map(function (t) { var c = { mm: 0, m: 0, p: 0, pp: 0, idk: 0 }, sc = []; rs.forEach(function (x) { var v = ((x.a || {})[g[2]] || {})[t[0]]; if (c[v] !== undefined) c[v]++; if (SCORE[v]) sc.push(SCORE[v]); }); return { t: t, c: c, m: mean(sc), n: sc.length }; });
       L.sort(function (x, y) { return (y.m === null ? -9 : y.m) - (x.m === null ? -9 : x.m) || y.n - x.n; });
-      h += '<h3 style="margin-top:28px">' + esc(g[0]) + '</h3><div class="res"><table><tr><th>Ukázka</th><th>−−</th><th>−</th><th>+</th><th>++</th><th>?</th><th>průměr</th></tr>' + L.map(function (r) { return '<tr><td>' + esc(r.t[1]) + '</td><td class="n">' + r.c.mm + '</td><td class="n">' + r.c.m + '</td><td class="n">' + r.c.p + '</td><td class="n">' + r.c.pp + '</td><td class="n">' + r.c.idk + '</td><td class="n">' + f1(r.m) + '</td></tr>'; }).join('') + '</table></div>';
+      h += '<h3 style="margin-top:28px">' + esc(g[0]) + '</h3><div class="res"><table><tr><th>Ukázka</th><th>−−</th><th>−</th><th>+</th><th>++</th><th>🤷</th><th>průměr</th></tr>' + L.map(function (r) { return '<tr><td>' + esc(r.t[1]) + '</td><td class="n">' + r.c.mm + '</td><td class="n">' + r.c.m + '</td><td class="n">' + r.c.p + '</td><td class="n">' + r.c.pp + '</td><td class="n">' + r.c.idk + '</td><td class="n">' + f1(r.m) + '</td></tr>'; }).join('') + '</table></div>';
     });
     return h;
   }
