@@ -546,6 +546,15 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
 
 /* colour amount: three option cards */
 .opt3 .tile { cursor: pointer; }
+.im.lw { position: relative; display: block; overflow: hidden; }
+.im.lw.dk { background: #07051A; }
+.im.lw.lt { background: #ECEAE4; }
+.im.lw { container-type: inline-size; }
+.im.lw i { position: absolute; display: block; }
+.im.lw i.big { font-style: normal; font-family: var(--sans); font-weight: 800; font-size: 26cqw; line-height: 1; letter-spacing: -.05em; color: #FFF8E0; display: flex; align-items: center; }
+.s-layouty { --n: 3; }
+.tile .im.lw { cursor: default; }
+@media (max-width: 760px) { .s-layouty { --n: 2; } }
 .im.sw { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 12%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
 .im.sw .swl { font-family: 'Inter Tight', Arial, sans-serif; font-weight: 800; font-size: clamp(22px, 3vw, 40px); letter-spacing: -.035em; color: #07051A; }
 .im.sw .swl i { font-style: normal; color: #F26B1D; }
@@ -651,6 +660,19 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
   ];
   var LOGO = [['01', 'Inter Tight (dnes)'], ['02', 'Schibsted Grotesk'], ['03', 'Archivo úzké'], ['04', 'Hanken Grotesk'], ['05', 'Onest'],
     ['06', 'Share Tech Mono'], ['07', 'Martian Mono úzké'], ['08', 'Doto'], ['09', 'VT323'], ['10', 'JetBrains Mono']];
+  /* Generic layouts as CSS wireframes: [key, label, blocks as "x y w h colour" in %] */
+  var LAYOUTY = [
+    ['typo', 'Velké písmo přes celou plochu', 'd', '5 8 90 56 X;6 70 40 4 l;6 78 30 4 l;70 84 24 8 o'],
+    ['split', 'Fotka a text půl na půl', 'd', '0 0 50 100 P;56 14 36 18 T;56 40 34 4 l;56 48 28 4 l;56 80 20 8 o'],
+    ['full', 'Fotka přes celou plochu, text malý', 'd', '0 0 100 100 P;6 76 34 12 T;80 8 14 5 l'],
+    ['grid', 'Mřížka z barevných bloků', 'l', '4 6 44 42 v;52 6 44 42 o;4 52 44 42 y;52 52 44 42 L'],
+    ['list', 'Technický list: tabulka a čáry', 'l', '6 8 40 14 D;6 30 88 1 k;6 42 88 1 k;6 54 88 1 k;6 66 88 1 k;6 78 88 1 k;88 33 4 6 b;88 45 4 6 b;88 57 4 6 b'],
+    ['okraj', 'Barevná stupnice na kraji, zbytek čistý', 'l', '0 0 18 25 v;0 25 18 25 r;0 50 18 25 o;0 75 18 25 y;26 14 50 18 D;26 44 40 4 k;26 52 30 4 k']
+  ];
+  function wire(L) {
+    var C = { X: 'transparent', T: '#FFF8E0', l: 'rgba(255,248,224,.45)', o: '#F26B1D', P: 'linear-gradient(135deg,#2A0B5E,#5B1D99 45%,#F26B1D 80%,#F9D24A)', D: '#07051A', k: 'rgba(7,5,26,.25)', b: 'transparent', v: '#5B1D99', y: '#F9A81C', r: '#E0452B', L: '#07051A' };
+    return '<span class="im lw ' + (L[2] === 'd' ? 'dk' : 'lt') + '">' + L[3].split(';').map(function (b) { var q = b.split(' '); return '<i style="left:' + q[0] + '%;top:' + q[1] + '%;width:' + q[2] + '%;height:' + q[3] + '%;background:' + C[q[4]] + (q[4] === 'b' ? ';border:2px solid #07051A' : '') + '"' + (q[4] === 'X' ? ' class="big">fitkov' : '>') + '</i>'; }).join('') + '</span>';
+  }
   var PODKLAD = [['bila', 'Bílá', 'čistá, jako papír do tiskárny', '#FFFFFF'], ['seda', 'Jemně šedá', 'chladná, technická', '#E9E9E7'], ['bezova', 'Béžová', 'teplá, jako recyklovaný papír', '#EDE4D3']];
   var KROUZEK = [['nechat', 'Kroužek nechat', 'fitkov°'], ['bez', 'Bez kroužku', 'fitkov']];
 
@@ -660,7 +682,8 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     { id: 'g1', eb: 'Část 1 ze 2: vouchery', title: 'Které poukazy se vám líbí?', sub: 'Texty a údaje na poukazech jsou zatím ilustrativní.' },
     { id: 'g2', eb: 'Část 1 ze 2: vouchery', title: 'A teď druhý formát', sub: 'Stejně jako předtím: tři, které se líbí, z nich nejlepší, a jeden nejhorší.' },
     { id: 'slova', eb: 'Část 1 ze 2: vouchery', title: 'Která slova na poukaz?', sub: 'Obraty z návrhů. U každého: ano, možná, nebo ne. Klidně nehodnoťte všechno, nejvíc nám pomůžou silné názory.' },
-    { id: 'prvky', eb: 'Část 2 ze 2: identita obecně', title: 'Které prvky a layouty chcete v identitě?', sub: 'Teď obecně, pro celou značku: web, ceník, navigace, sítě. Na tyhle otázky jsme narazili u voucherů. U každého prvku: ano, možná, nebo ne.' },
+    { id: 'prvky', eb: 'Část 2 ze 2: identita obecně', title: 'Které prvky chcete v identitě?', sub: 'Teď obecně, pro celou značku: web, ceník, navigace, sítě. Na tyhle otázky jsme narazili u voucherů. U každého prvku: ano, možná, nebo ne.' },
+    { id: 'layouty', eb: 'Část 2 ze 2: identita obecně', title: 'Jaké layouty?', sub: 'Šest obecných rozvržení pro plakát, web, ceník nebo sítě. Jen kostra, bez obsahu. U každého: ano, možná, nebo ne.' },
     { id: 'fotka', eb: 'Část 2 ze 2: identita obecně', title: 'Jaká fotka pro značku?', sub: 'Jedna nejlepší. Co nejde vůbec, označte ✕ (kolik chcete).' },
     { id: 'svetlo', eb: 'Část 2 ze 2: identita obecně', title: 'Světlá, nebo tmavá?', sub: 'Kam má značka celkově táhnout? Klepněte na bod na škále.' },
     { id: 'podklad', eb: 'Část 2 ze 2: identita obecně', title: 'A když světlá, tak jaká?', sub: 'Světlý podklad budeme potřebovat vždycky: ceník, formuláře, papír na psaní. Který odstín?' },
@@ -671,7 +694,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
   var N = STEPS.length - 1;
 
   /* --- state, drafts, saving (same mechanics as the brand questionnaire) --- */
-  function blank() { return { format: '', order: { dl: [], a6: [] }, dl: { like: [], best: '', no: [], idk: false }, a6: { like: [], best: '', no: [], idk: false }, prvky: {}, slova: {}, fotka: { best: '', no: [], idk: false }, svetlo: null, podklad: '', barvy: '', barvyPozn: '', logo: { like: [], idk: false }, krouzek: '', volne: '' }; }
+  function blank() { return { format: '', order: { dl: [], a6: [] }, dl: { like: [], best: '', no: [], idk: false }, a6: { like: [], best: '', no: [], idk: false }, prvky: {}, layouty: {}, slova: {}, fotka: { best: '', no: [], idk: false }, svetlo: null, podklad: '', barvy: '', barvyPozn: '', logo: { like: [], idk: false }, krouzek: '', volne: '' }; }
   var S = { id: null, name: '', role: '', rolePos: '', step: 0, a: blank(), notes: {}, status: 'draft', view: 'flow', saving: '', remote: null };
   function newId() { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '', i; for (i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -802,6 +825,13 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
           '<div class="cap two"><span class="t">' + esc(p[1]) + '</span></div>' + actsBar(YN, s, p[0], p[1]) + '</div>';
       }).join('') + '</div></div>';
     }
+    if (st.id === 'layouty') {
+      h += '<div class="s-prvky s-layouty"><div class="tg">' + LAYOUTY.map(function (p) {
+        var s = a.layouty[p[0]] || '';
+        return '<div class="tile ' + s + '">' + (s ? '<span class="mark ' + (s === 'ne' ? 'no' : '') + '">' + MK[s] + '</span>' : '') + wire(p) +
+          '<div class="cap two"><span class="t">' + esc(p[1]) + '</span></div>' + actsBar(YN, s, p[0], p[1]) + '</div>';
+      }).join('') + '</div></div>';
+    }
     if (st.id === 'slova') {
       h += '<div class="ynl">' + SLOVA.map(function (w) { var v = a.slova[w[0]] || ''; return '<div class="yn"><div class="ph">„' + esc(w[1]) + '“</div><div class="opts3" role="group" aria-label="' + esc(w[1]) + '">' + YN.map(function (x) { return '<button type="button" data-sw="' + w[0] + '" data-v="' + x[0] + '" aria-pressed="' + (v === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>'; }).join('') + '</div>';
     }
@@ -859,6 +889,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     L.push('Formát: ' + (a.format || ''));
     ['dl', 'a6'].forEach(function (g) { var r = a[g]; L.push(g.toUpperCase() + ': ' + (r.idk ? 'nevím' : 'líbí ' + r.like.concat(r.best ? [r.best] : []).join(', ') + ', nejlepší ' + (r.best || '-') + ', nejhorší ' + (r.no[0] || '-'))); });
     PRVKY.forEach(function (p) { L.push('Prvek ' + p[1] + ': ' + (lab(YN, a.prvky[p[0]]) || '')); });
+    LAYOUTY.forEach(function (p) { L.push('Layout ' + p[1] + ': ' + (lab(YN, a.layouty[p[0]]) || '')); });
     SLOVA.forEach(function (p) { L.push('Slovo ' + p[1] + ': ' + (lab(YN, a.slova[p[0]]) || '')); });
     L.push('Fotka: ' + (a.fotka.idk ? 'nevím' : 'nejlepší ' + (a.fotka.best ? lab(FOTO, a.fotka.best) : '-') + ', nejde ' + a.fotka.no.map(function (k) { return lab(FOTO, k); }).join(', ')));
     L.push('Světlá/tmavá: ' + (typeof a.svetlo === 'number' ? a.svetlo + '/5 ' + SV[a.svetlo - 1] : a.svetlo || ''));
@@ -882,7 +913,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     var st = STEPS[S.step], locked = S.status === 'sent', enter = ENTER ? ' enter' : ''; ENTER = false;
     var h = '<div class="top"><span class="brandrow"><span class="brand">FITKOV</span><span class="eyebrow">poukazy a identita</span></span>' + (S.id ? '<span class="who">' + esc(S.name) + ' · kód ' + esc(S.id) + ' · <span id="saved" class="saved">' + esc(S.saving) + '</span></span>' : '') + '</div>';
     if (st.id === 'start') {
-      h += '<div class="step start' + enter + '"><h1>Poukazy a identita</h1><div class="startgrid"><div class="intro"><p class="sub">Zhruba 7 minut, dvě části. Nejdřív krátký feedback k dárkovým poukazům (4 kroky). Pak obecná rozhodnutí pro celou identitu: prvky a layouty, fotka, světlá nebo tmavá, barvy, písmo k logu. Na některá jsme narazili právě u poukazů. Nic není povinné. Hodnoťte hlavně tam, kde máte jasný názor: silné ano a silné ne nám pomůžou nejvíc. Kde názor nemáte, klepněte na Nevím, nebo krok přeskočte. Odpovědi se ukládají samy.</p>' +
+      h += '<div class="step start' + enter + '"><h1>Poukazy a identita</h1><div class="startgrid"><div class="intro"><p class="sub">Zhruba 7 minut, dvě části. Nejdřív krátký feedback k dárkovým poukazům (4 kroky). Pak obecná rozhodnutí pro celou identitu: prvky, layouty, fotka, světlá nebo tmavá, barvy, písmo k logu. Na některá jsme narazili právě u poukazů. Nic není povinné. Hodnoťte hlavně tam, kde máte jasný názor: silné ano a silné ne nám pomůžou nejvíc. Kde názor nemáte, klepněte na Nevím, nebo krok přeskočte. Odpovědi se ukládají samy.</p>' +
         '<p class="sub">Nehodnotíte hotovou věc, ukazujete nám směr. Vyplňuje každý sám, odpovědi ostatních neuvidíte.</p></div><div class="startform">' +
         '<div class="big"><div class="field"><label for="nm">Jak vám máme říkat? Jméno nebo přezdívka.</label><input type="text" id="nm" maxlength="40" value="' + esc(S.name) + '"></div>' +
         '<div class="field"><label>Kdo jste?</label><div class="radio" style="--min:120px">' + ROLE.map(function (o) { return '<button type="button" data-role="' + o[0] + '" aria-pressed="' + (S.role === o[0]) + '"><b>' + o[1] + '</b></button>'; }).join('') + '</div></div>' +
@@ -925,7 +956,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     each('[data-val]', function (e) {
       e.addEventListener('click', function () {
         var k = e.dataset.k, v = e.dataset.val;
-        if (st.id === 'g1' || st.id === 'g2') setPair(gOf(st), k, v); else if (st.id === 'fotka') setFoto(k, v); else if (st.id === 'prvky') setYN(a.prvky, k, v);
+        if (st.id === 'g1' || st.id === 'g2') setPair(gOf(st), k, v); else if (st.id === 'fotka') setFoto(k, v); else if (st.id === 'prvky') setYN(a.prvky, k, v); else if (st.id === 'layouty') setYN(a.layouty, k, v);
         ch();
       });
     });
@@ -980,6 +1011,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
           tbl('✕ Nejhorší', GV[g].map(function (k) { return [code(k), by(function (r) { return r.a[g].no.indexOf(k) >= 0; })]; }));
       });
       h += '<h2>Prvky</h2>' + PRVKY.map(function (p) { return tbl(p[1], YN.map(function (y) { return [y[1], by(function (r) { return r.a.prvky[p[0]] === y[0]; })]; })); }).join('');
+      h += '<h2>Layouty</h2>' + LAYOUTY.map(function (p) { return tbl(p[1], YN.map(function (y) { return [y[1], by(function (r) { return (r.a.layouty || {})[p[0]] === y[0]; })]; })); }).join('');
       h += '<h2>Slova</h2>' + SLOVA.map(function (p) { return tbl('„' + p[1] + '“', YN.map(function (y) { return [y[1], by(function (r) { return r.a.slova[p[0]] === y[0]; })]; })); }).join('');
       h += '<h2>Fotka</h2>' + tbl('★ Nejlepší', FOTO.map(function (p) { return [p[1], by(function (r) { return r.a.fotka.best === p[0]; })]; }).concat([['Nevím', by(function (r) { return r.a.fotka.idk; })]])) +
         tbl('✕ Nejde', FOTO.map(function (p) { return [p[1], by(function (r) { return r.a.fotka.no.indexOf(p[0]) >= 0; })]; }));
