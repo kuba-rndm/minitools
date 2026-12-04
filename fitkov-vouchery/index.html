@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="googlebot" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer">
-<title>FITKOV poukazy</title>
+<title>FITKOV poukazy a identita</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 
@@ -546,6 +546,11 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
 
 /* colour amount: three option cards */
 .opt3 .tile { cursor: pointer; }
+.im.sw { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 12%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.im.sw .swl { font-family: 'Inter Tight', Arial, sans-serif; font-weight: 800; font-size: clamp(22px, 3vw, 40px); letter-spacing: -.035em; color: #07051A; }
+.im.sw .swl i { font-style: normal; color: #F26B1D; }
+.im.sw .swr { display: block; height: 6px; width: 80%; background: #07051A; opacity: .18; }
+.im.sw .swr.s { width: 55%; }
 .opt3 .tile .txt { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
 .opt3 .tile .txt b { font-size: var(--tb); line-height: 1.3; }
 .opt3 .tile .txt .sub { font-size: var(--tm); }
@@ -646,25 +651,27 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
   ];
   var LOGO = [['01', 'Inter Tight (dnes)'], ['02', 'Schibsted Grotesk'], ['03', 'Archivo úzké'], ['04', 'Hanken Grotesk'], ['05', 'Onest'],
     ['06', 'Share Tech Mono'], ['07', 'Martian Mono úzké'], ['08', 'Doto'], ['09', 'VT323'], ['10', 'JetBrains Mono']];
+  var PODKLAD = [['bila', 'Bílá', 'čistá, jako papír do tiskárny', '#FFFFFF'], ['seda', 'Jemně šedá', 'chladná, technická', '#E9E9E7'], ['bezova', 'Béžová', 'teplá, jako recyklovaný papír', '#EDE4D3']];
   var KROUZEK = [['nechat', 'Kroužek nechat', 'fitkov°'], ['bez', 'Bez kroužku', 'fitkov']];
 
   var STEPS = [
     { id: 'start' },
-    { id: 'format', eb: 'Začněme něčím aktuálním: vouchery', title: 'Který formát je lepší?', sub: 'Dárkový poukaz do černé obálky. Vyberte formát, který byste dali do ruky vy.' },
-    { id: 'g1', eb: 'Začněme něčím aktuálním: vouchery', title: 'Které poukazy se vám líbí?', sub: 'Texty a údaje na poukazech jsou zatím ilustrativní.' },
-    { id: 'g2', eb: 'Vouchery: druhý formát', title: 'A teď druhý formát', sub: 'Stejně jako předtím: tři, které se líbí, z nich nejlepší, a jeden nejhorší.' },
-    { id: 'prvky', title: 'Které prvky chcete dál?', sub: 'Osm prvků z poukazů. U každého: ano, možná, nebo ne. Klidně nehodnoťte všechno, nejvíc nám pomůžou silné názory.' },
-    { id: 'slova', title: 'Která slova na poukaz?', sub: 'Obraty z návrhů. U každého: ano, možná, nebo ne. Klidně nehodnoťte všechno, nejvíc nám pomůžou silné názory.' },
-    { id: 'fotka', title: 'Jaká fotka?', sub: 'Jedna nejlepší. Co nejde vůbec, označte ✕ (kolik chcete).' },
-    { id: 'svetlo', title: 'Světlá, nebo tmavá?', sub: 'Kam má poukaz celkově táhnout? Klepněte na bod na škále.' },
-    { id: 'barvy', title: 'Kolik barev?', sub: 'Jedna volba. Klidně připište, proč.' },
-    { id: 'logo', title: 'Logo na poukazu', sub: 'Deset písem pro nápis fitkov. Vyberte nejvýš dvě, která chcete vidět dál.' },
-    { id: 'konec', title: 'Cokoli dalšího?', sub: 'Nepovinné. Co vám chybí, co vadí, co by mělo na poukazu být.' }
+    { id: 'format', eb: 'Část 1 ze 2: vouchery', title: 'Který formát je lepší?', sub: 'Dárkový poukaz do černé obálky. Vyberte formát, který byste dali do ruky vy.' },
+    { id: 'g1', eb: 'Část 1 ze 2: vouchery', title: 'Které poukazy se vám líbí?', sub: 'Texty a údaje na poukazech jsou zatím ilustrativní.' },
+    { id: 'g2', eb: 'Část 1 ze 2: vouchery', title: 'A teď druhý formát', sub: 'Stejně jako předtím: tři, které se líbí, z nich nejlepší, a jeden nejhorší.' },
+    { id: 'slova', eb: 'Část 1 ze 2: vouchery', title: 'Která slova na poukaz?', sub: 'Obraty z návrhů. U každého: ano, možná, nebo ne. Klidně nehodnoťte všechno, nejvíc nám pomůžou silné názory.' },
+    { id: 'prvky', eb: 'Část 2 ze 2: identita obecně', title: 'Které prvky a layouty chcete v identitě?', sub: 'Teď obecně, pro celou značku: web, ceník, navigace, sítě. Na tyhle otázky jsme narazili u voucherů. U každého prvku: ano, možná, nebo ne.' },
+    { id: 'fotka', eb: 'Část 2 ze 2: identita obecně', title: 'Jaká fotka pro značku?', sub: 'Jedna nejlepší. Co nejde vůbec, označte ✕ (kolik chcete).' },
+    { id: 'svetlo', eb: 'Část 2 ze 2: identita obecně', title: 'Světlá, nebo tmavá?', sub: 'Kam má značka celkově táhnout? Klepněte na bod na škále.' },
+    { id: 'podklad', eb: 'Část 2 ze 2: identita obecně', title: 'A když světlá, tak jaká?', sub: 'Světlý podklad budeme potřebovat vždycky: ceník, formuláře, papír na psaní. Který odstín?' },
+    { id: 'barvy', eb: 'Část 2 ze 2: identita obecně', title: 'Kolik barev?', sub: 'Jedna volba. Klidně připište, proč.' },
+    { id: 'logo', eb: 'Část 2 ze 2: identita obecně', title: 'Jaké písmo vám sedí k logu?', sub: 'Deset písem pro nápis fitkov. Vyberte nejvýš dvě, která ke značce sedí nejvíc.' },
+    { id: 'konec', title: 'Cokoli dalšího?', sub: 'Nepovinné. Co vám chybí, co vadí, co by na poukazu nebo ve značce mělo být.' }
   ];
   var N = STEPS.length - 1;
 
   /* --- state, drafts, saving (same mechanics as the brand questionnaire) --- */
-  function blank() { return { format: '', order: { dl: [], a6: [] }, dl: { like: [], best: '', no: [], idk: false }, a6: { like: [], best: '', no: [], idk: false }, prvky: {}, slova: {}, fotka: { best: '', no: [], idk: false }, svetlo: null, barvy: '', barvyPozn: '', logo: { like: [], idk: false }, krouzek: '', volne: '' }; }
+  function blank() { return { format: '', order: { dl: [], a6: [] }, dl: { like: [], best: '', no: [], idk: false }, a6: { like: [], best: '', no: [], idk: false }, prvky: {}, slova: {}, fotka: { best: '', no: [], idk: false }, svetlo: null, podklad: '', barvy: '', barvyPozn: '', logo: { like: [], idk: false }, krouzek: '', volne: '' }; }
   var S = { id: null, name: '', role: '', rolePos: '', step: 0, a: blank(), notes: {}, status: 'draft', view: 'flow', saving: '', remote: null };
   function newId() { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '', i; for (i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -814,6 +821,13 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
         '<div class="radio" style="--min:160px"><button type="button" data-sv="oboji" aria-pressed="' + (v === 'oboji') + '"><b>Obojí, podle použití</b></button><button type="button" class="idkopt" data-sv="idk" aria-pressed="' + (v === 'idk') + '">Nevím / nemám názor</button></div></div>' +
         '<figure><button type="button" data-lb="svetlo" data-i="1" aria-label="Zvětšit světlou ukázku"><img src="' + I('P10-M') + '" alt="Světlý poukaz P10"></button><figcaption>Světlá, třeba P10</figcaption></figure></div>';
     }
+    if (st.id === 'podklad') {
+      h += '<div class="s-barvy s-podklad opt3"><div class="tg">' + PODKLAD.map(function (p) {
+        var on = a.podklad === p[0];
+        return '<div class="tile" role="button" tabindex="0" data-podklad="' + p[0] + '" aria-pressed="' + on + '"><span class="im sw" style="cursor:pointer;background:' + p[3] + '"><span class="swl">fitkov<i>°</i></span><span class="swr"></span><span class="swr s"></span><span class="swr"></span></span>' +
+          '<span class="txt"><b>' + esc(p[1]) + '</b><span class="sub">' + esc(p[2]) + '</span></span></div>';
+      }).join('') + '</div></div><div class="rowx"><div class="radio" style="--min:200px;max-width:420px"><button type="button" class="idkopt" data-podklad="idk" aria-pressed="' + (a.podklad === 'idk') + '">Nevím / nemám názor</button></div></div>';
+    }
     if (st.id === 'barvy') {
       h += '<div class="s-barvy opt3"><div class="tg">' + BARVY.map(function (p, i) {
         var on = a.barvy === p[0];
@@ -848,6 +862,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     SLOVA.forEach(function (p) { L.push('Slovo ' + p[1] + ': ' + (lab(YN, a.slova[p[0]]) || '')); });
     L.push('Fotka: ' + (a.fotka.idk ? 'nevím' : 'nejlepší ' + (a.fotka.best ? lab(FOTO, a.fotka.best) : '-') + ', nejde ' + a.fotka.no.map(function (k) { return lab(FOTO, k); }).join(', ')));
     L.push('Světlá/tmavá: ' + (typeof a.svetlo === 'number' ? a.svetlo + '/5 ' + SV[a.svetlo - 1] : a.svetlo || ''));
+    L.push('Světlý podklad: ' + (a.podklad ? (a.podklad === 'idk' ? 'nevím' : lab(PODKLAD, a.podklad)) : ''));
     L.push('Barvy: ' + (a.barvy ? (a.barvy === 'idk' ? 'nevím' : lab(BARVY, a.barvy)) : '') + (a.barvyPozn ? ' (' + a.barvyPozn + ')' : ''));
     L.push('Logo: ' + (a.logo.idk ? 'nevím' : a.logo.like.join(', ')) + ', kroužek: ' + (a.krouzek || ''));
     if (a.volne) L.push('Poznámka: ' + a.volne);
@@ -865,9 +880,9 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
   function render() {
     if (S.view === 'res') return renderRes();
     var st = STEPS[S.step], locked = S.status === 'sent', enter = ENTER ? ' enter' : ''; ENTER = false;
-    var h = '<div class="top"><span class="brandrow"><span class="brand">FITKOV</span><span class="eyebrow">dárkové poukazy</span></span>' + (S.id ? '<span class="who">' + esc(S.name) + ' · kód ' + esc(S.id) + ' · <span id="saved" class="saved">' + esc(S.saving) + '</span></span>' : '') + '</div>';
+    var h = '<div class="top"><span class="brandrow"><span class="brand">FITKOV</span><span class="eyebrow">poukazy a identita</span></span>' + (S.id ? '<span class="who">' + esc(S.name) + ' · kód ' + esc(S.id) + ' · <span id="saved" class="saved">' + esc(S.saving) + '</span></span>' : '') + '</div>';
     if (st.id === 'start') {
-      h += '<div class="step start' + enter + '"><h1>Poukazy: co dál?</h1><div class="startgrid"><div class="intro"><p class="sub">Zhruba 5 minut. Vybíráte z hotových návrhů dárkových poukazů a říkáte, které prvky, slova a barvy chcete dál. Nic není povinné. Hodnoťte hlavně tam, kde máte jasný názor: silné ano a silné ne nám pomůžou nejvíc. Kde názor nemáte, klepněte na Nevím, nebo krok přeskočte. Odpovědi se ukládají samy.</p>' +
+      h += '<div class="step start' + enter + '"><h1>Poukazy a identita</h1><div class="startgrid"><div class="intro"><p class="sub">Zhruba 7 minut, dvě části. Nejdřív krátký feedback k dárkovým poukazům (4 kroky). Pak obecná rozhodnutí pro celou identitu: prvky a layouty, fotka, světlá nebo tmavá, barvy, písmo k logu. Na některá jsme narazili právě u poukazů. Nic není povinné. Hodnoťte hlavně tam, kde máte jasný názor: silné ano a silné ne nám pomůžou nejvíc. Kde názor nemáte, klepněte na Nevím, nebo krok přeskočte. Odpovědi se ukládají samy.</p>' +
         '<p class="sub">Nehodnotíte hotovou věc, ukazujete nám směr. Vyplňuje každý sám, odpovědi ostatních neuvidíte.</p></div><div class="startform">' +
         '<div class="big"><div class="field"><label for="nm">Jak vám máme říkat? Jméno nebo přezdívka.</label><input type="text" id="nm" maxlength="40" value="' + esc(S.name) + '"></div>' +
         '<div class="field"><label>Kdo jste?</label><div class="radio" style="--min:120px">' + ROLE.map(function (o) { return '<button type="button" data-role="' + o[0] + '" aria-pressed="' + (S.role === o[0]) + '"><b>' + o[1] + '</b></button>'; }).join('') + '</div></div>' +
@@ -925,6 +940,10 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     });
     each('[data-sw]', function (e) { e.addEventListener('click', function () { setYN(a.slova, e.dataset.sw, e.dataset.v); ch(); }); });
     each('[data-sv]', function (e) { e.addEventListener('click', function () { var v = e.dataset.sv; v = /^\d$/.test(v) ? +v : v; a.svetlo = a.svetlo === v ? null : v; ch(); }); });
+    each('[data-podklad]', function (e) {
+      var fn = function () { var k = e.dataset.podklad; a.podklad = a.podklad === k ? '' : k; ch(); };
+      e.addEventListener('click', fn); e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(); } });
+    });
     each('[data-barva]', function (e) {
       var fn = function () { var k = e.dataset.barva; a.barvy = a.barvy === k ? '' : k; ch(); };
       e.addEventListener('click', fn); e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(); } });
@@ -965,6 +984,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
       h += '<h2>Fotka</h2>' + tbl('★ Nejlepší', FOTO.map(function (p) { return [p[1], by(function (r) { return r.a.fotka.best === p[0]; })]; }).concat([['Nevím', by(function (r) { return r.a.fotka.idk; })]])) +
         tbl('✕ Nejde', FOTO.map(function (p) { return [p[1], by(function (r) { return r.a.fotka.no.indexOf(p[0]) >= 0; })]; }));
       h += '<h2>Světlá, nebo tmavá</h2>' + tbl('Škála', SV.map(function (s, i) { return [(i + 1) + ' ' + s, by(function (r) { return r.a.svetlo === i + 1; })]; }).concat([['Obojí, podle použití', by(function (r) { return r.a.svetlo === 'oboji'; })], ['Nevím', by(function (r) { return r.a.svetlo === 'idk'; })]]));
+      h += '<h2>Světlý podklad</h2>' + tbl('Odstín', PODKLAD.map(function (p) { return [p[1], by(function (r) { return r.a.podklad === p[0]; })]; }).concat([['Nevím', by(function (r) { return r.a.podklad === 'idk'; })]]));
       h += '<h2>Kolik barev</h2>' + tbl('Volba', BARVY.map(function (p) { return [p[0].toUpperCase() + ') ' + p[1], by(function (r) { return r.a.barvy === p[0]; })]; }).concat([['Nevím', by(function (r) { return r.a.barvy === 'idk'; })]]));
       h += '<h2>Logo</h2>' + tbl('Písmo (nejvýš 2)', LOGO.map(function (p) { return [p[0] + ' ' + p[1], by(function (r) { return r.a.logo.like.indexOf(p[0]) >= 0; })]; }).concat([['Nevím', by(function (r) { return r.a.logo.idk; })]])) +
         tbl('Kroužek', KROUZEK.map(function (p) { return [p[1], by(function (r) { return r.a.krouzek === p[0]; })]; }).concat([['Nevím', by(function (r) { return r.a.krouzek === 'idk'; })]]));
