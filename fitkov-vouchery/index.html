@@ -606,7 +606,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     ['P07', 'Cesta po tečkách'], ['P09', 'Kokpit, herní menu'], ['P10', 'Technický list'], ['P11', 'Snímek po políčkách'], ['P12', 'Přeložená A6']];
   function pairImgs(k) { return k === 'P12' ? { imgs: [I('P12-M-venku'), I('P12-M-uvnitr'), I('P12-V-venku'), I('P12-V-uvnitr')], cols: 2, note: 'Vlevo venku, vpravo uvnitř. Nahoře 1 měsíc, dole 3 vstupy.' } : { imgs: [I(k + '-M'), I(k + '-V')], cols: 1, note: 'Nahoře 1 měsíc, dole 3 vstupy.' }; }
   var PRVKY = [
-    ['termo', 'Termo údaje kolem fotky', [I('E01'), I('E17')], 2],
+    ['termo', 'Termo údaje a micrographics', [I('E17')], 2],
     ['data', 'Grafy a čísla jako hlavní obraz', [I('E09'), I('E08')], 2],
     ['odskrt', 'Odškrtávání tréninků a toho, co zkusit', [I('P06-M'), I('P06-V'), I('P05-M')], 2],
     ['cesta', 'Cesta po krocích', [I('P07-M'), I('P07-V'), I('P08-M')], 3],
