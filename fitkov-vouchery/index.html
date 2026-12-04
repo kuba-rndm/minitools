@@ -504,7 +504,10 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
 .tile.ano .acts, .tile.like .acts, .tile.best .acts { background: var(--warm); }
 
 /* step sizing: the picture height comes from the space left on the screen */
-.s-pary { --n: 5; --ar: 480 / 466; --ih: max(96px, calc((var(--avail) - 2 * 64px - 12px) / 2)); --cw: calc(var(--ih) * 480 / 466); }
+.s-g.dl { --n: 4; --ar: 560 / 264; --ih: max(70px, calc((var(--avail) - 30px - 3 * 36px - 24px) / 3)); --cw: calc(var(--ih) * 560 / 264); }
+.s-g.a6 { --n: 4; --ar: 560 / 395; --ih: max(90px, calc((var(--avail) - 30px - 2 * 36px - 12px) / 2)); --cw: calc(var(--ih) * 560 / 395); }
+.s-fmt { --n: 2; --ar: 1000 / 400; --ih: max(120px, calc(var(--avail) - 170px)); --cw: calc(var(--ih) * 2.5); }
+.s-fmt .im img { object-fit: contain; }
 .s-prvky { --n: 4; --ar: 3 / 2; --ih: max(90px, calc((var(--avail) - 2 * 80px - 12px) / 2)); --cw: calc(var(--ih) * 1.5); }
 .s-fotka { --n: 4; --ar: 3 / 4; --ih: max(160px, calc(var(--avail) - 64px)); --cw: calc(var(--ih) * .75); }
 .s-logo { --n: 5; --ar: 688 / 500; --ih: max(80px, calc((var(--avail) - 150px - 12px) / 2)); --cw: calc(var(--ih) * 1.376); }
@@ -512,10 +515,11 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
 .s-logo .tile { cursor: pointer; }
 .s-logo .tile .im { cursor: pointer; }
 @media (max-width: 899px) {
-  .s-pary, .s-prvky, .s-logo, .s-fotka, .s-barvy { --n: 2; --cw: 1fr; }
+  .s-g.dl, .s-g.a6, .s-prvky, .s-logo, .s-fotka, .s-barvy { --n: 2; --cw: 1fr; }
+  .s-fmt { --n: 1; }
   .tg { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
 }
-@media (max-width: 899px) and (min-width: 600px) { .s-pary, .s-logo { --n: 3; } }
+@media (max-width: 899px) and (min-width: 600px) { .s-g.dl, .s-logo { --n: 3; } }
 @media (max-width: 420px) { .s-barvy { --n: 1; } }
 
 /* yes / no / don't know rows (phrases) */
@@ -594,7 +598,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
      Every payload carries v 'vouchery-1' and form 'vouchery' so the rows can be told apart. */
   var SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbwKhY8n47d0F1w7Z0YzsKq9ZhP2HLDBC9UQRRr_7VIvD3_IxhyRZwAaDnwu8V54G2-e/exec';
   if (SUBMIT_URL.indexOf('__') === 0) SUBMIT_URL = '';
-  var MAILTO = 'me@kubanovak.cz', LS = 'fkv1-', VER = 'vouchery-1', FORM = 'vouchery';
+  var MAILTO = 'me@kubanovak.cz', LS = 'fkv1-', VER = 'vouchery-2', FORM = 'vouchery';
   var Q = new URLSearchParams(location.search), PREVIEW = Q.has('nahled'); /* ?nahled=N opens step N without saving (for screenshots) */
   var $app = document.getElementById('app');
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -602,9 +606,16 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
 
   /* --- content --- */
   var ROLE = [['majitel', 'Majitel'], ['architekt', 'Architekt'], ['mmp', 'MMP'], ['jiny', 'Někdo jiný']];
-  var PAIRS = [['P01', 'Hledáček'], ['P02', 'Celoplošná termofotka'], ['P04', 'Obří číslo'], ['P05', 'Škála na straně'], ['P06', 'Týdny ve čtvercích'],
-    ['P07', 'Cesta po tečkách'], ['P09', 'Kokpit, herní menu'], ['P10', 'Technický list'], ['P11', 'Snímek po políčkách'], ['P12', 'Přeložená A6']];
-  function pairImgs(k) { return k === 'P12' ? { imgs: [I('P12-M-venku'), I('P12-M-uvnitr'), I('P12-V-venku'), I('P12-V-uvnitr')], cols: 2, note: 'Vlevo venku, vpravo uvnitř. Nahoře 1 měsíc, dole 3 vstupy.' } : { imgs: [I(k + '-M'), I(k + '-V')], cols: 1, note: 'Nahoře 1 měsíc, dole 3 vstupy.' }; }
+  /* v2 (Kuba 4. 12.): first the preferred format, then its vouchers without labels, then the other format. Codes stay internal. */
+  var FORMATS = [['dl', 'Karta do obálky', 'DL, 99 × 210 mm, do obálky DL', I('fmt-dl')], ['a6', 'Přeložená A6', 'A5 přeložená na A6, do obálky C6', I('fmt-a6')]];
+  var GV = {
+    dl: 'X-F05-M X-F02-M X-F07-M X-F08-M X-F06-M X-R06-M X-R04-M X-R03-M X-R09-M X-R11-M X-P05-M X-P10-M'.split(' '),
+    a6: 'X-F09-M X-F09-V X-F10-M X-F10-V X-F11-M X-F11-V X-R12-M-bez-fotky X-R12b-V-bez-fotky'.split(' ')
+  };
+  function shuffled(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = l[i]; l[i] = l[j]; l[j] = x; } return l; }
+  function gOrder(g) { var o = S.a.order[g]; return o && o.length === GV[g].length ? o : (S.a.order[g] = shuffled(GV[g])); }
+  function prefFmt() { return S.a.format === 'a6' ? 'a6' : 'dl'; }
+  function gOf(st) { return st.id === 'g1' ? prefFmt() : prefFmt() === 'dl' ? 'a6' : 'dl'; }
   var PRVKY = [
     ['termo', 'Termo údaje a micrographics', [I('E17')], 2],
     ['data', 'Grafy a čísla jako hlavní obraz', [I('E09'), I('E08')], 2],
@@ -639,7 +650,9 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
 
   var STEPS = [
     { id: 'start' },
-    { id: 'pary', title: 'Které poukazy jsou dobré?', sub: 'Každá dvojice ukazuje systém: dva poukazy (1 měsíc a 3 vstupy), každý trochu jiný, ale jasně jedna značka. Texty a údaje na poukazech jsou zatím ilustrativní.' },
+    { id: 'format', eb: 'Začněme něčím aktuálním: vouchery', title: 'Který formát je lepší?', sub: 'Dárkový poukaz do černé obálky. Vyberte formát, který byste dali do ruky vy.' },
+    { id: 'g1', eb: 'Začněme něčím aktuálním: vouchery', title: 'Které poukazy se vám líbí?', sub: 'Texty a údaje na poukazech jsou zatím ilustrativní.' },
+    { id: 'g2', eb: 'Vouchery: druhý formát', title: 'A teď druhý formát', sub: 'Stejně jako předtím: tři, které se líbí, z nich nejlepší, a jeden nejhorší.' },
     { id: 'prvky', title: 'Které prvky chcete dál?', sub: 'Osm prvků z poukazů. U každého: ano, ne, nebo nevím. Na velkém náhledu uvidíte, kde je prvek použitý.' },
     { id: 'slova', title: 'Která slova na poukaz?', sub: 'Obraty z návrhů. U každého: použít ano, ne, nebo nevím.' },
     { id: 'fotka', title: 'Jaká fotka?', sub: 'Jedna nejlepší. Co nejde vůbec, označte ✕ (kolik chcete).' },
@@ -651,7 +664,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
   var N = STEPS.length - 1;
 
   /* --- state, drafts, saving (same mechanics as the brand questionnaire) --- */
-  function blank() { return { pary: { like: [], best: '', no: [], idk: false }, prvky: {}, slova: {}, fotka: { best: '', no: [], idk: false }, svetlo: null, barvy: '', barvyPozn: '', logo: { like: [], idk: false }, krouzek: '', volne: '' }; }
+  function blank() { return { format: '', order: { dl: [], a6: [] }, dl: { like: [], best: '', no: [], idk: false }, a6: { like: [], best: '', no: [], idk: false }, prvky: {}, slova: {}, fotka: { best: '', no: [], idk: false }, svetlo: null, barvy: '', barvyPozn: '', logo: { like: [], idk: false }, krouzek: '', volne: '' }; }
   var S = { id: null, name: '', role: '', rolePos: '', step: 0, a: blank(), notes: {}, status: 'draft', view: 'flow', saving: '', remote: null };
   function newId() { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '', i; for (i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -685,9 +698,9 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
 
   /* --- answers --- */
   /* Pairs: ✓ good (good + best together at most 3), ★ best (one, counts as good), ✕ worst (one). */
-  function pState(k) { var r = S.a.pary; return r.best === k ? 'best' : r.like.indexOf(k) >= 0 ? 'like' : r.no.indexOf(k) >= 0 ? 'no' : ''; }
-  function setPair(k, v) {
-    var r = S.a.pary, cur = pState(k), i; r.idk = false;
+  function pState(g, k) { var r = S.a[g]; return r.best === k ? 'best' : r.like.indexOf(k) >= 0 ? 'like' : r.no.indexOf(k) >= 0 ? 'no' : ''; }
+  function setPair(g, k, v) {
+    var r = S.a[g], cur = pState(g, k), i; r.idk = false;
     if ((i = r.like.indexOf(k)) >= 0) r.like.splice(i, 1);
     if ((i = r.no.indexOf(k)) >= 0) r.no.splice(i, 1);
     if (r.best === k) r.best = '';
@@ -738,10 +751,10 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     document.addEventListener('keydown', kd); document.body.style.overflow = 'hidden'; document.body.appendChild(el); show();
     var x = el.querySelector('.x'); if (x) x.focus();
   }
-  var PV = [['like', '✓ Dobrá'], ['best', '★ Nejlepší'], ['no', '✕ Nejhorší']];
-  function pairStatus() { var r = S.a.pary, g = r.like.length + (r.best ? 1 : 0); return 'Dobré: ' + g + ' ze 3. Nejlepší: ' + (r.best || 'zatím ne') + '. Nejhorší: ' + (r.no[0] || 'zatím ne') + '.'; }
+  var PV = [['like', '✓ Líbí se'], ['best', '★ Nejlepší'], ['no', '✕ Nejhorší']];
+  function pairStatus(g) { var r = S.a[g], n = r.like.length + (r.best ? 1 : 0); return 'Líbí se: ' + n + ' ze 3. Nejlepší: ' + (r.best ? 'vybraná' : 'zatím ne') + '. Nejhorší: ' + (r.no[0] ? 'vybraná' : 'zatím ne') + '.'; }
   var LB = {
-    pary: function (i) { openLb({ i: i, list: PAIRS.map(function (p) { var x = pairImgs(p[0]); return { k: p[0], c: p[0], t: p[1], imgs: x.imgs, cols: x.cols, note: x.note }; }), vals: PV, get: pState, set: setPair, status: pairStatus }); },
+    g: function (i, g) { openLb({ i: i, list: gOrder(g).map(function (k, n) { return { k: k, t: 'Poukaz ' + (n + 1), imgs: [I('v-' + k)], cols: 1, note: g === 'a6' ? 'Rozložená A6: vlevo zadní strana, vpravo přední.' : '' }; }), vals: PV, get: function (k) { return pState(g, k); }, set: function (k, v) { return setPair(g, k, v); }, status: function () { return pairStatus(g); } }); },
     prvky: function (i) { openLb({ i: i, list: PRVKY.map(function (p) { return { k: p[0], t: p[1], imgs: p[2], cols: p[3], note: 'Chcete tenhle prvek dál?' }; }), vals: YN, get: function (k) { return S.a.prvky[k] || ''; }, set: function (k, v) { return setYN(S.a.prvky, k, v); } }); },
     fotka: function (i) { openLb({ i: i, list: FOTO.map(function (p) { return { k: p[0], t: p[1] + ' (' + p[2] + ')', imgs: p[4], cols: p[5] }; }), vals: [['best', '★ Nejlepší'], ['no', '✕ Nejde']], get: fState, set: setFoto }); },
     barvy: function (i) { openLb({ i: i, list: BARVY.map(function (p) { return { k: p[0], c: p[0].toUpperCase(), t: p[1], imgs: p[4], cols: p[5], note: p[2] }; }), vals: [['vybrat', 'Vybrat tuhle']], get: function (k) { return S.a.barvy === k ? 'vybrat' : ''; }, set: function (k) { S.a.barvy = S.a.barvy === k ? '' : k; return S.a.barvy ? 'vybrat' : ''; } }); },
@@ -756,17 +769,24 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
 
   function body(st) {
     var a = S.a, h = '';
-    if (st.id === 'pary') {
-      var r = a.pary;
-      h += '<div class="lay s-pary"><div class="tg">' + PAIRS.map(function (p, i) {
-        var s = r.idk ? '' : pState(p[0]);
-        return '<div class="tile ' + s + '">' + (s ? '<span class="mark ' + s + '">' + MK[s] + '</span>' : '') + '<button type="button" class="im" data-lb="pary" data-i="' + i + '" aria-label="Zvětšit ' + esc(p[0] + ' ' + p[1]) + '"><img src="' + I('t-' + p[0]) + '" alt="' + esc(p[0] + ' ' + p[1]) + '"></button>' +
-          '<div class="cap"><span class="c">' + p[0] + '</span><span class="t">' + esc(p[1]) + '</span></div>' +
-          actsBar([['like', '✓', 'Dobrá'], ['best', '★', 'Nejlepší'], ['no', '✕', 'Nejhorší']], s, p[0], p[0]) + '</div>';
+    if (st.id === 'format') {
+      h += '<div class="s-fmt opt3"><div class="tg">' + FORMATS.map(function (p) {
+        var on = a.format === p[0];
+        return '<div class="tile" role="button" tabindex="0" data-fmt="' + p[0] + '" aria-pressed="' + on + '"><span class="im" style="cursor:pointer;background:#ECEAE6"><img src="' + p[3] + '" alt="' + esc(p[1]) + '"></span>' +
+          '<span class="txt"><b>' + esc(p[1]) + '</b><span class="sub">' + esc(p[2]) + '</span></span></div>';
+      }).join('') + '</div></div><div class="radio" style="--min:200px;max-width:420px"><button type="button" class="idkopt" data-fmt="idk" aria-pressed="' + (a.format === 'idk') + '">Nevím / nemám názor</button></div>' +
+        '<p class="how">Potom uvidíte poukazy v tomto formátu a hned potom i v tom druhém.</p>';
+    }
+    if (st.id === 'g1' || st.id === 'g2') {
+      var g = gOf(st), r = a[g];
+      h += '<p class="row-h">' + esc(g === 'dl' ? 'Karta do obálky (DL)' : 'Přeložená A6, rozložená: vpravo přední strana') + '</p><div class="lay s-g ' + g + '"><div class="tg">' + gOrder(g).map(function (k, i) {
+        var s = r.idk ? '' : pState(g, k);
+        return '<div class="tile ' + s + '">' + (s ? '<span class="mark ' + s + '">' + MK[s] + '</span>' : '') + '<button type="button" class="im" data-lb="g" data-g="' + g + '" data-i="' + i + '" aria-label="Zvětšit poukaz ' + (i + 1) + '"><img src="' + I('vt-' + k) + '" alt="Poukaz ' + (i + 1) + '"></button>' +
+          actsBar([['like', '✓', 'Líbí se'], ['best', '★', 'Nejlepší'], ['no', '✕', 'Nejhorší']], s, k, 'Poukaz ' + (i + 1)) + '</div>';
       }).join('') + '</div><aside class="side"><div class="legendbox" aria-label="Jak hodnotit"><div class="lg-t">Jak hodnotit</div>' +
-        '<div class="lg-i"><span class="ic yes">✓</span><span><b>Dobrá</b>: tři</span></div><div class="lg-i"><span class="ic top">★</span><span><b>Nejlepší</b>: jedna z těch tří</span></div><div class="lg-i"><span class="ic no">✕</span><span><b>Nejhorší</b>: jedna ze všech</span></div>' +
+        '<div class="lg-i"><span class="ic yes">✓</span><span><b>Líbí se</b>: tři</span></div><div class="lg-i"><span class="ic top">★</span><span><b>Nejlepší</b>: jeden z těch tří</span></div><div class="lg-i"><span class="ic no">✕</span><span><b>Nejhorší</b>: jeden ze všech</span></div>' +
         '<div class="lg-n">Klepněte na náhled: otevře se velký, hodnotíte v něm a pak naskočí další.</div></div>' +
-        '<p class="status" id="pst">' + (r.idk ? 'Nevím.' : pairStatus().replace(/^Dobré: (\d) ze 3/, '<b>Dobré: $1 ze 3</b>')) + '</p>' + idkBtn(r.idk, 'pary') + '</aside></div>';
+        '<p class="status">' + (r.idk ? 'Nevím.' : pairStatus(g).replace(/^Líbí se: (\d) ze 3/, '<b>Líbí se: $1 ze 3</b>')) + '</p>' + idkBtn(r.idk, g) + '</aside></div>';
     }
     if (st.id === 'prvky') {
       h += '<div class="s-prvky"><div class="tg">' + PRVKY.map(function (p, i) {
@@ -822,7 +842,8 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
   function answersText() {
     var a = S.a, L = [];
     L.push('FITKOV poukazy · ' + S.name + (S.role ? ' (' + lab(ROLE, S.role) + (S.rolePos ? ', ' + S.rolePos : '') + ')' : '') + ' · kód ' + S.id);
-    L.push('Poukazy: ' + (a.pary.idk ? 'nevím' : 'dobré ' + a.pary.like.concat(a.pary.best ? [a.pary.best] : []).join(', ') + ', nejlepší ' + (a.pary.best || '-') + ', nejhorší ' + (a.pary.no[0] || '-')));
+    L.push('Formát: ' + (a.format || ''));
+    ['dl', 'a6'].forEach(function (g) { var r = a[g]; L.push(g.toUpperCase() + ': ' + (r.idk ? 'nevím' : 'líbí ' + r.like.concat(r.best ? [r.best] : []).join(', ') + ', nejlepší ' + (r.best || '-') + ', nejhorší ' + (r.no[0] || '-'))); });
     PRVKY.forEach(function (p) { L.push('Prvek ' + p[1] + ': ' + (lab(YN, a.prvky[p[0]]) || '')); });
     SLOVA.forEach(function (p) { L.push('Slovo ' + p[1] + ': ' + (lab(YN, a.slova[p[0]]) || '')); });
     L.push('Fotka: ' + (a.fotka.idk ? 'nevím' : 'nejlepší ' + (a.fotka.best ? lab(FOTO, a.fotka.best) : '-') + ', nejde ' + a.fotka.no.map(function (k) { return lab(FOTO, k); }).join(', ')));
@@ -857,7 +878,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     }
     h += '<div class="prog">' + STEPS.slice(1).map(function (s, i) { return '<i class="' + (i + 1 < S.step ? 'on' : i + 1 === S.step ? 'cur' : '') + '"></i>'; }).join('') + '</div>';
     if (locked) h += '<div class="locked"><span>Odpovědi pod kódem ' + esc(S.id) + ' jsou odeslané a nejdou měnit.</span><button type="button" class="btn ghost" id="restart">Začít znovu s novým kódem</button></div>';
-    h += '<div class="step' + enter + '"><div class="eyebrow">Krok ' + S.step + ' z ' + N + '</div><div class="headrow"><div class="headtxt"><h2>' + esc(st.title) + '</h2>' + (st.sub ? '<p class="sub">' + esc(st.sub) + '</p>' : '') + '</div></div>' +
+    h += '<div class="step' + enter + '"><div class="eyebrow">' + (st.eb ? esc(st.eb) + ' · ' : '') + 'krok ' + S.step + ' z ' + N + '</div><div class="headrow"><div class="headtxt"><h2>' + esc(st.title) + '</h2>' + (st.sub ? '<p class="sub">' + esc(st.sub) + '</p>' : '') + '</div></div>' +
       '<fieldset id="body"' + (locked ? ' disabled' : '') + '>' + body(st) + '</fieldset>' +
       (st.id === 'konec' && locked ? doneBlock() : '') + (st.id !== 'konec' && !locked ? noteBox(st.id) : '') + '</div>';
     h += '<div class="nav"><button type="button" class="btn ghost" id="back">Zpět</button><span class="cnt">' + S.step + ' / ' + N + '</span>' + (S.step < N ? '<button type="button" class="btn" id="next">Dál</button>' : '<span></span>') + '</div>';
@@ -870,7 +891,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     document.getElementById('go').addEventListener('click', function () {
       var n = document.getElementById('nm').value.trim();
       if (!n) { document.getElementById('err').textContent = 'Napište aspoň přezdívku.'; return; }
-      S.name = n; S.rolePos = document.getElementById('rp').value.trim(); S.id = newId(); S.step = 1; S.a = blank(); S.notes = {}; S.status = 'draft'; S.remote = null; lsSet(LS + 'last', S.id); ENTER = true; save(true); render(); settle(); window.scrollTo(0, 0);
+      S.name = n; S.rolePos = document.getElementById('rp').value.trim(); S.id = newId(); S.step = 1; S.a = blank(); S.a.order = { dl: shuffled(GV.dl), a6: shuffled(GV.a6) }; S.notes = {}; S.status = 'draft'; S.remote = null; lsSet(LS + 'last', S.id); ENTER = true; save(true); render(); settle(); window.scrollTo(0, 0);
     });
     var rs = document.getElementById('resume'); if (rs) rs.addEventListener('click', function () { load(document.getElementById('cd').value).catch(function () { document.getElementById('err').textContent = 'Takový kód v tomto prohlížeči nemám.'; }); });
   }
@@ -881,18 +902,22 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     document.getElementById('back').addEventListener('click', function () { goto(S.step - 1); });
     var nx = document.getElementById('next'); if (nx) nx.addEventListener('click', function () { goto(S.step + 1); });
     var nt = root.querySelector('#note'); if (nt) nt.addEventListener('input', function () { S.notes[st.id] = nt.value; save(); });
-    each('[data-lb]', function (e) { e.addEventListener('click', function () { LB[e.dataset.lb](+e.dataset.i); }); });
+    each('[data-lb]', function (e) { e.addEventListener('click', function () { LB[e.dataset.lb](+e.dataset.i, e.dataset.g); }); });
+    each('[data-fmt]', function (e) {
+      var fn = function () { var k = e.dataset.fmt; a.format = a.format === k ? '' : k; ch(); };
+      e.addEventListener('click', fn); e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(); } });
+    });
     each('[data-val]', function (e) {
       e.addEventListener('click', function () {
         var k = e.dataset.k, v = e.dataset.val;
-        if (st.id === 'pary') setPair(k, v); else if (st.id === 'fotka') setFoto(k, v); else if (st.id === 'prvky') setYN(a.prvky, k, v);
+        if (st.id === 'g1' || st.id === 'g2') setPair(gOf(st), k, v); else if (st.id === 'fotka') setFoto(k, v); else if (st.id === 'prvky') setYN(a.prvky, k, v);
         ch();
       });
     });
     each('[data-idk]', function (e) {
       e.addEventListener('click', function () {
         var q = e.dataset.idk;
-        if (q === 'pary') a.pary = { like: [], best: '', no: [], idk: !a.pary.idk };
+        if (q === 'dl' || q === 'a6') a[q] = { like: [], best: '', no: [], idk: !a[q].idk };
         else if (q === 'fotka') a.fotka = { best: '', no: [], idk: !a.fotka.idk };
         else if (q === 'logo') a.logo = { like: [], idk: !a.logo.idk };
         ch();
@@ -918,7 +943,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
   /* --- results for Kuba: #vysledky=KEY reads the Sheet, counts per question (rows with form 'vouchery' only) --- */
   var RES = [];
   function renderRes() {
-    var R = RES.filter(function (r) { return r.form === FORM; }).map(function (r) { r.a = merge(r.a); return r; });
+    var R = RES.filter(function (r) { return r.form === FORM && r.v === VER; }).map(function (r) { r.a = merge(r.a); return r; });
     var who = function (r) { return r.name; };
     var tbl = function (title, opts) {
       var max = Math.max.apply(null, [1].concat(opts.map(function (o) { return o[1].length; })));
@@ -928,9 +953,13 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     var h = '<div class="top"><span class="brandrow"><span class="brand">FITKOV</span><span class="eyebrow">výsledky poukazy</span></span><button type="button" class="btn ghost" id="toflow">Zpět na dotazník</button></div><div class="res"><h1>' + R.length + ' odpovědí</h1>';
     if (R.length) {
       h += '<table class="cmp"><tr><th>Kdo</th><th>Role</th><th>Kód</th><th>Stav</th></tr>' + R.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + esc((r.role ? lab(ROLE, r.role) : '') + (r.rolePos ? ', ' + r.rolePos : '')) + '</td><td>' + esc(r.id) + '</td><td>' + (r.status === 'sent' ? 'odesláno' : 'krok ' + r.step + ' z ' + N) + '</td></tr>'; }).join('') + '</table>';
-      h += '<h2>Poukazy</h2>' + tbl('✓ Dobrá (včetně nejlepší)', PAIRS.map(function (p) { return [p[0] + ' ' + p[1], by(function (r) { return r.a.pary.best === p[0] || r.a.pary.like.indexOf(p[0]) >= 0; })]; }).concat([['Nevím', by(function (r) { return r.a.pary.idk; })]])) +
-        tbl('★ Nejlepší', PAIRS.map(function (p) { return [p[0] + ' ' + p[1], by(function (r) { return r.a.pary.best === p[0]; })]; })) +
-        tbl('✕ Nejhorší', PAIRS.map(function (p) { return [p[0] + ' ' + p[1], by(function (r) { return r.a.pary.no.indexOf(p[0]) >= 0; })]; }));
+      h += '<h2>Formát</h2>' + tbl('Preferovaný formát', FORMATS.map(function (p) { return [p[1], by(function (r) { return r.a.format === p[0]; })]; }).concat([['Nevím', by(function (r) { return r.a.format === 'idk'; })]]));
+      ['dl', 'a6'].forEach(function (g) {
+        var code = function (k) { return k.replace(/^X-/, ''); };
+        h += '<h2>Poukazy ' + (g === 'dl' ? 'DL' : 'A6') + '</h2>' + tbl('✓ Líbí se (včetně nejlepšího)', GV[g].map(function (k) { return [code(k), by(function (r) { return r.a[g].best === k || r.a[g].like.indexOf(k) >= 0; })]; }).concat([['Nevím', by(function (r) { return r.a[g].idk; })]])) +
+          tbl('★ Nejlepší', GV[g].map(function (k) { return [code(k), by(function (r) { return r.a[g].best === k; })]; })) +
+          tbl('✕ Nejhorší', GV[g].map(function (k) { return [code(k), by(function (r) { return r.a[g].no.indexOf(k) >= 0; })]; }));
+      });
       h += '<h2>Prvky</h2>' + PRVKY.map(function (p) { return tbl(p[1], YN.map(function (y) { return [y[1], by(function (r) { return r.a.prvky[p[0]] === y[0]; })]; })); }).join('');
       h += '<h2>Slova</h2>' + SLOVA.map(function (p) { return tbl('„' + p[1] + '“', YN.map(function (y) { return [y[1], by(function (r) { return r.a.slova[p[0]] === y[0]; })]; })); }).join('');
       h += '<h2>Fotka</h2>' + tbl('★ Nejlepší', FOTO.map(function (p) { return [p[1], by(function (r) { return r.a.fotka.best === p[0]; })]; }).concat([['Nevím', by(function (r) { return r.a.fotka.idk; })]])) +
@@ -958,7 +987,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
   window.addEventListener('hashchange', route);
   if (PREVIEW) { S.id = 'NAHLED'; S.name = 'Náhled'; S.step = Math.max(0, Math.min(N, +Q.get('nahled') || 0)); }
   route();
-  if (PREVIEW && Q.has('lb') && LB[STEPS[S.step].id]) LB[STEPS[S.step].id](+Q.get('lb') || 0);
+  if (PREVIEW && Q.has('lb')) { var sid = STEPS[S.step].id; if (sid === 'g1' || sid === 'g2') LB.g(+Q.get('lb') || 0, gOf(STEPS[S.step])); else if (LB[sid]) LB[sid](+Q.get('lb') || 0); }
 })();
 </script>
 </body>
