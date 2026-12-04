@@ -1,0 +1,779 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krunchly: brand exploration</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Anton&family=Playfair+Display:ital,wght@1,900&family=Syne:wght@800&family=DM+Mono:wght@500&family=Fraunces:ital,opsz,wght@1,9..144,600;0,9..144,700&family=Archivo+Black&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&family=Fredoka:wght@400;600&family=Nunito:wght@400;600&family=Caveat+Brush&family=DM+Sans:wght@400;500&display=swap">
+<style>
+/* Layout: one decision per screen, app shell with progress on top and nav at the bottom.
+   Frame is deliberately neutral (white, ink, no accent) so it does not favour any direction. */
+:root{
+  --bg:#ffffff; --ink:#131313; --ink2:#5a5a5a; --ink3:#767676; --line:#e3e3e3; --tint:#f4f4f3; --sel:#131313; --onsel:#ffffff;
+  --ui:'Inter',-apple-system,'Helvetica Neue',Arial,sans-serif; --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace; --line2:#c9c9c9;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.topin{display:flex;align-items:center;gap:16px;padding-block:12px}
+.brand{font-weight:800;letter-spacing:-.02em}
+.prog{flex:1;height:4px;background:var(--tint);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.stepn{font-family:var(--mono);font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+main{padding-block:28px 120px}
+h1{font-size:clamp(30px,5vw,52px);line-height:.98;letter-spacing:-.04em;margin:0 0 14px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(32px,4.8vw,60px);line-height:.98;letter-spacing:-.04em;margin:0 0 16px;text-wrap:balance;font-weight:800}
+.lead{font-size:18px;color:var(--ink2);max-width:60ch;margin:0 0 32px}
+.small{font-size:13px;color:var(--ink3)}
+.lab{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0;color:var(--ink3);margin:0 0 12px}
+label.f{display:block;font-weight:600;margin:18px 0 6px}
+input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;background:#fff;color:var(--ink)}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.row3{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:2px;padding:8px 14px;cursor:pointer;font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--sel);color:var(--onsel);border-color:var(--sel)}
+.chip:focus-visible,.rb:focus-visible,.nav button:focus-visible,.tile:focus-visible,.sc button:focus-visible{outline:2px solid #2753d8;outline-offset:2px}
+nav.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+.navin{display:flex;gap:10px;justify-content:space-between;align-items:center;padding-block:12px}
+.nav button{border:1px solid var(--ink);background:#fff;border-radius:0;padding:12px 24px;font-weight:600;cursor:pointer;min-height:48px}
+.nav button.go{background:var(--ink);color:#fff}
+.nav button[disabled]{opacity:.35;cursor:default}
+.saved{font-size:12px;color:var(--ink3)}
+
+/* rating */
+.rate{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rb{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:2px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.rb .g{font-size:17px;line-height:1}
+.rb[aria-pressed=true]{background:var(--sel);color:#fff;border-color:var(--sel)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:6px 0 18px}
+
+/* direction board */
+.board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
+@media (max-width:900px){.board{grid-template-columns:1fr}}
+.hero{position:relative;border-radius:6px;overflow:hidden;background:var(--tint);aspect-ratio:4/5;max-width:100%}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.ai{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;font-weight:600;padding:4px 8px;border-radius:4px}
+.side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.dname{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dnum{font-size:13px;color:var(--ink3);font-weight:700;font-variant-numeric:tabular-nums}
+.idea{font-size:16px;line-height:1.5;max-width:60ch}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:32px 18px 18px;border-radius:6px;position:relative}
+.stamp{position:absolute;right:10px;top:8px;font-size:10px;font-weight:700;letter-spacing:.1em;opacity:.7}
+.pk{aspect-ratio:5/7;position:relative;overflow:hidden;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:560px){.mini{grid-template-columns:1fr}}
+.pal{display:flex;height:42px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.react{margin-top:6px!important}
+.pal span{flex:1}
+.spec{font-size:30px;line-height:1;margin-top:6px;overflow-wrap:anywhere}
+.tone{display:flex;flex-direction:column;gap:6px}
+.tone q{quotes:none;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair figure{margin:0;position:relative}.pair img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:6px}.pair figcaption{font-size:12px;color:var(--ink3);margin-top:4px}
+.second{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.second img{width:120px;height:120px;object-fit:cover;border-radius:4px;display:block}
+.react{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;display:grid;gap:14px}
+
+/* rank, remix */
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:820px){.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{position:relative;border:2px solid transparent;border-radius:0;background:#fff;padding:0;cursor:pointer;text-align:left;overflow:hidden}
+.tile img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.tile b{display:block;padding:8px 10px;font-size:14px}
+.tile[aria-pressed=true]{border-color:var(--ink)}
+.badge{position:absolute;left:8px;top:8px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.mx{overflow-x:auto}
+.mx table{border-collapse:collapse;min-width:820px;width:100%;table-layout:fixed}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center;vertical-align:bottom}
+.mx th:first-child,.mx td:first-child{text-align:left;font-weight:700;width:96px;position:sticky;left:0;background:var(--bg);z-index:1}
+.mx th:last-child,.mx td:last-child{width:76px}
+.mx thead button{border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%}
+.mx thead img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:6px;display:block;margin:0 0 6px}
+.mx thead span{font-size:13px;font-weight:700}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid #bbb;background:#fff;cursor:pointer}
+.dot[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.nv{font-size:12px;border:1px solid var(--line);border-radius:2px;background:#fff;padding:5px 10px;cursor:pointer}
+.nv[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* scales */
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.sc .l{text-align:right}
+.sc .pts{display:flex;gap:8px;align-items:center}
+.sc button.p{width:34px;height:34px;border-radius:50%;border:1.5px solid #bbb;background:#fff;cursor:pointer}
+.sc button.p[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.sc .nv{margin-left:6px}
+@media (max-width:640px){.sc{grid-template-columns:1fr 1fr}.sc .l{text-align:left}.sc .pts{grid-column:1/-1;order:3;justify-content:center}}
+
+/* lines */
+.lines{display:grid;gap:10px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ln .t{font-size:19px;font-weight:700;letter-spacing:-.015em}
+.ln .cz{font-size:13px;color:var(--ink3)}
+@media (max-width:640px){.ln{grid-template-columns:1fr}}
+
+/* single boxes: one box front per tile, free rating (no cap) */
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
+@media (max-width:960px){.bgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
+.bx{border:0;background:#fff;display:flex;flex-direction:column;min-width:0}
+.bx[data-v=love] .im{outline:2px solid var(--ink);outline-offset:-2px}
+.bx .im{position:relative;aspect-ratio:3/4;background:var(--tint)}
+.bx .im img{width:100%;height:100%;object-fit:cover;display:block}
+.bx .no{position:absolute;left:0;top:0;background:#fff;color:var(--ink);font-family:var(--mono);font-weight:500;font-size:12px;line-height:1;padding:6px 8px;font-variant-numeric:tabular-nums}
+.bx .meta{padding:10px 0 0;display:grid;gap:8px}
+.bx .meta b{font-size:14px;font-weight:600;line-height:1.25;overflow-wrap:anywhere;min-height:2.5em}
+.bx .rate{flex-wrap:nowrap;gap:6px}
+.bx .rb{flex:1;justify-content:center;gap:5px;padding:6px 4px;min-height:40px;font-size:13px;min-width:0}
+@media (max-width:620px){.bx .rb .t{display:none}.bx .rb .g{font-size:18px}}
+
+/* mirror */
+.mirror{border-top:2px solid var(--ink);padding-top:18px;display:grid;gap:12px;max-width:760px}
+.mirror p{margin:0}
+.res table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+.res th,.res td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.note{background:var(--tint);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--ink2)}
+/* directions: one step, visuals only, 5 big rating buttons each */
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px}
+@media (max-width:980px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.dgrid{grid-template-columns:1fr;gap:34px}}
+.dc{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dc .vis{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px}
+.vis button{border:0;padding:0;background:var(--tint);cursor:zoom-in;border-radius:0;overflow:hidden;position:relative;display:block;min-height:0}
+.vis img{width:100%;height:100%;object-fit:cover;display:block}
+.vis .main{grid-row:1/3;aspect-ratio:4/5}
+.dc h3{margin:0;font-size:24px;line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.r5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.r5 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;padding:8px 2px;font-size:11px;font-weight:600;line-height:1.1;color:var(--ink2);text-align:center}
+.r5 svg{height:30px;width:auto;display:block}
+.r5 button:hover{border-color:var(--ink)}
+.r5 button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--onsel)}
+.r5 button:focus-visible,.vis button:focus-visible,.mx thead button:focus-visible{outline:2px solid #2753d8;outline-offset:2px}
+.fav{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.fav h3{margin:4px 0 12px;font-size:20px;letter-spacing:-.02em}
+.favs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.favs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lb{position:fixed;inset:0;background:rgba(12,12,12,.94);z-index:20;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 24px}
+.lbhead{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1400px;margin:0 auto 12px;color:#fff}
+.lbhead h3{margin:0;font-size:22px}
+.lbhead button{border:1px solid #fff;background:none;color:#fff;border-radius:2px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.lbin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:1400px;margin:0 auto}
+@media (max-width:760px){.lbin{grid-template-columns:1fr}}
+.lbin img{width:100%;max-height:84vh;object-fit:contain;display:block;border-radius:6px}
+/* rating scale: five joined squares, spec-sheet style (Kuba 2. 12.: "techničtější, čtverce na sebe navazující")
+   order -- - + ++ then a detached ? ; same control for directions and boxes */
+.s5{display:flex;align-items:stretch}
+.s5 button{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border:1px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer;padding:0;border-radius:0;height:44px;font-family:var(--mono)}
+.s5 button+button{margin-left:-1px}
+.s5 button.q{margin-left:6px}
+.s5 .gl{font-size:16px;font-weight:600;letter-spacing:.08em;line-height:1}
+.s5 .tx{font-size:10px;line-height:1.1;color:var(--ink3);letter-spacing:0;text-align:center}
+.s5.big button{height:64px}
+.s5 button:hover{background:var(--tint);z-index:1}
+.s5 button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;z-index:2}
+.s5 button[aria-pressed=true] .tx{color:#fff}
+.s5 button:focus-visible{outline:2px solid #2753d8;outline-offset:1px;z-index:3}
+.s5.leg{pointer-events:none;max-width:420px;margin:0 0 32px}
+.s5.leg button{height:auto;padding:8px 2px;cursor:default}
+@media (max-width:620px){.s5 .gl{font-size:15px}.s5 button.q{margin-left:4px}}
+.s5 button.q .gl{letter-spacing:0;font-size:18px}
+/* number in a black square, name regular next to it (Kuba 3. 12.) */
+.cap{display:flex;align-items:flex-start;gap:8px;min-height:2.6em}
+.num{flex:none;background:var(--ink);color:#fff;font-family:var(--mono);font-size:12px;font-weight:500;line-height:1;padding:5px 6px;font-variant-numeric:tabular-nums}
+.cap .nm{font-size:14px;font-weight:400;line-height:1.3;overflow-wrap:anywhere}
+.dname .num{align-self:center}
+/* palettes and type specimens: same card rhythm as boxes */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
+@media (max-width:960px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.pgrid{gap:28px 12px}}
+.pc{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sw{display:flex;aspect-ratio:3/4;box-shadow:0 0 0 1px var(--line)}
+.sw span{flex:1 1 0;min-width:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
+.sw span i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.04em;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+@media (max-width:760px){.tgrid{grid-template-columns:1fr;gap:32px}}
+.tspec{background:var(--tint);padding:26px 22px 18px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;overflow:hidden}
+.tspec .h{font-size:64px;line-height:.95;color:var(--ink);overflow-wrap:anywhere}
+.tspec .t{font-size:18px;line-height:1.35;color:var(--ink)}
+.tspec .m{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+@media (max-width:620px){.tspec .h{font-size:52px}}
+
+/* 3. 12. late (Kuba): every dense step fits one screen on desktop and tablet so options can be compared side by side.
+   Directions 3 x 2, palettes 4 x 2 as squares, type 4 x 2, lines compact, boxes 6 per row (11 + 10), elements 4 x 2.
+   The detailed 5-point scale only for directions, boxes and elements; palettes, type and lines get a 3-point scale. */
+@media (min-width:700px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dgrid{gap:22px 18px}
+.dc{gap:8px}
+.dc .vis{grid-template-columns:1.5fr 1fr;height:clamp(140px,13vw,220px)}
+/* dense steps: smaller heading so two rows fit a laptop screen */
+.dense h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:8px}
+.dense .lead{font-size:15px;margin-bottom:18px}
+.dense .s5.leg{margin-bottom:18px}
+.vis .main{aspect-ratio:auto}
+.dc h3{font-size:20px}
+.s5.big button{height:50px}
+.s5.big .tx{font-size:9.5px}
+.s3{max-width:260px}
+.pgrid2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}
+@media (max-width:700px){.pgrid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
+.sq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));box-shadow:0 0 0 1px var(--line)}
+.sq span{aspect-ratio:1}
+.pc .cap{min-height:0}
+.tgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+@media (max-width:700px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
+.tspec{padding:14px 14px 10px;min-height:0;height:clamp(112px,10vw,170px);gap:6px}
+.tspec .h{font-size:clamp(26px,3vw,40px)}
+.tspec .t{font-size:14px;line-height:1.3}
+.tspec .m{font-size:10px}
+.lines{gap:8px}
+.ln{padding:10px 14px;border-radius:0}
+.ln .t{font-size:17px}
+.ln .s5{width:240px}
+@media (max-width:640px){.ln .s5{width:100%}}
+.bgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 14px}
+.bgrid.c4{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1000px){.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:620px){.bgrid,.bgrid.c4{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
+.bx button.im{border:0;padding:0;width:100%;cursor:zoom-in;display:block}
+.bx .s5 .gl{font-size:14px}
+.bxlb{display:flex;flex-direction:column;align-items:center;gap:14px;background:#111}
+@media (pointer:coarse){.bxlb .hint .k{display:none}}
+.bxlb .lbhead{width:100%;max-width:760px;margin:0}
+.bxlb .lbhead h3{display:flex;gap:10px;align-items:center;font-weight:400;font-size:18px}
+.bxlb .lbhead .num{background:#fff;color:var(--ink)}
+.bxlb .cnt{font-family:var(--mono);font-size:12px;color:#bbb;margin-left:auto}
+.bxstage{display:flex;align-items:center;gap:10px;width:100%;max-width:760px;justify-content:center}
+.bxstage img{max-height:calc(100vh - 270px);max-width:calc(100% - 120px);width:auto;object-fit:contain;display:block}
+.bxstage .ar{flex:none;width:48px;height:48px;border:1px solid #777;background:none;color:#fff;font-size:22px;cursor:pointer}
+.bxstage .ar[disabled]{opacity:.25;cursor:default}
+.bxlb .s5{width:100%;max-width:520px}
+.bxlb .hint{color:#aaa;font-size:12px;margin:0;font-family:var(--mono)}
+@media (max-width:620px){.bxstage .ar{width:36px;height:36px}.bxstage img{max-width:calc(100% - 92px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap topin">
+  <span class="brand">Krunchly</span>
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  <span class="stepn" id="stepn"></span>
+</div></header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<nav class="nav"><div class="wrap navin">
+  <button id="back" type="button">Zpět</button>
+  <span class="saved" id="saved"></span>
+  <button id="next" class="go" type="button">Dál</button>
+</div></nav>
+
+<script>
+/* ---------- content ---------- */
+const FL=['Choco Crush','Honey Glaze','Fruit Blast'];
+const D=[
+ {id:'prasklina',n:'Prasklina',img:'img/prasklina-2.jpg',img2:'img/prasklina-1.jpg',
+  idea:'Zlom k lepšímu. Prasklina vede přes každý formát a přes celou polici: tři krabice vedle sebe dají jeden zlom. Radost je fyzická, je to zvuk křupnutí, ne tabulka.',
+  from:'posun směru Snap z kola 2 a 3',app:'Krabice se rozlomí v ruce',
+  font:"'Bricolage Grotesque',sans-serif",fontName:'Bricolage Grotesque, tučně, malá písmena',spec:'krunchly',specStyle:'font-weight:800;letter-spacing:-.05em',
+  pal:['#7A120D','#D7261E','#F08A00','#FFC400','#D3126A','#FF5FA2'],
+  lines:['Loud on purpose.','Crack it open.'],second:'Detail: zvuk křupnutí jako obraz.',
+  bg:'#FFFFFF',risk:'Nejbližší dnešní značce, posun bude nejmíň vidět.'},
+ {id:'bulvar',n:'Ranní bulvár',img:'img/bulvar-1.jpg',
+  idea:'Tvoje ráno je senzace. Každá krabice je titulní strana bulváru, která o obyčejném ránu píše jako o skandálu. Každé vydání má nový titulek.',
+  from:'posun směru The Daily Krunch z kola 3',app:'Plakát na novinovém stánku',
+  font:"'Anton',sans-serif",fontName:'Anton (titulky) a Playfair Display (hlavička)',spec:'CRUNCH CONFIRMED',specStyle:'',
+  pal:['#E10600','#111111','#FFE500','#FFFFFF'],
+  lines:['Mom finishes coffee while still hot.','Monday survived. Crunch confirmed.'],second:null,
+  bg:'#EDEDED',risk:'Nejvíc vtipu a obsahu, na obalu méně chuti.'},
+ {id:'nocni',n:'Po setmění',img:'img/nocni-1.jpg',img2:'img/nocni-2.jpg',
+  idea:'Cereálie nejsou jen ráno. Noční paleta, světlo z lednice, čas jako prvek značky (23:47, 02:13, 06:58). Pro tu, co jí, kdy chce, ne kdy se má.',
+  from:'posun směru After Hours z kola 3',app:'Půlnoc, děti spí',
+  font:"'Syne',sans-serif",fontName:'Syne (značka) a DM Mono (čas)',spec:'23:47',specStyle:"font-family:'DM Mono',monospace",
+  pal:['#0D1030','#E8F1FF','#FF7A45','#FFC23A','#FF4FA0'],
+  lines:['23:47. Still counts.','Breakfast is a feeling, not a time.'],second:'Detail: flash a tma, cereálie svítí.',
+  bg:'#0D1030',dark:true,risk:'Tmavý obal v e-shopu, noční jídlo vedle snídaňové kategorie.'},
+ {id:'cukrarna',n:'Cukrárna',img:'img/cukrarna-1.jpg',
+  idea:'Dezert, který nikomu nemusíš vysvětlovat. Obal jako krabička z dobré cukrárny se stuhou, kroužky naservírované jako zákusek, lesk a polevy.',
+  from:'nový pokus o Dessert Club z kola 1 (koncept silný, vizuál tehdy neprošel)',app:'Víkendový brunch',
+  font:"'Fraunces',serif",fontName:'Fraunces, kurzíva',spec:'Choco Crush',specStyle:'font-style:italic;font-weight:600',
+  pal:['#A3102F','#F6C9D2','#3A1610','#F4CF6B'],
+  lines:['Dessert for breakfast. We won’t tell.','Patisserie hours: 7 to 10.'],second:null,
+  bg:'#F6E1E4',risk:'Stojí a padá s food stylingem, hrozí sladký kýč.'},
+ {id:'stitky',n:'Štítkovač',img:'img/stitky-1.jpg',img2:'img/stitky-2.jpg',
+  idea:'Hlas kamarádky, která ví, že jsi spala pět hodin. Plné barvy a na každé krabici jiný vzkaz ze štítkovače. Značku nese slovo, ne obraz.',
+  from:'nový pokus o Parťačku z kola 1 (strategicky nejsilnější)',app:'Ráno u snídaně s dětmi',
+  font:"'Space Mono',monospace",fontName:'Archivo Black (značka) a Space Mono (vzkazy)',spec:'SLEPT 5 HRS',specStyle:'font-weight:700',
+  pal:['#E63B2E','#2348C9','#F6B400','#141414'],
+  lines:['Kids fed. You next.','Slept 5 hours. Still here.'],second:'Detail: vzkaz se lepí ručně, každá krabice jiná.',
+  bg:'#EEEEEC',risk:'Potřebuje dobrého copywritera na každé vydání.'},
+ {id:'galerie',n:'Galerie',img:'img/galerie-1.jpg',img2:'img/galerie-2.jpg',
+  idea:'Kroužek jako designový objekt. Studiová fotka, jeden kroužek jako socha, barevná zeď, muzejní popisek jako místo pro vtip.',
+  from:'Still Life z kola 1, tentokrát v plné barvě',app:'Citylight na zastávce',
+  font:"'Instrument Serif',serif",fontName:'Instrument Serif a Inter',spec:'Ring No. 3, 2026',specStyle:'font-style:italic',
+  pal:['#1F3FD1','#E8432E','#F2A7C3','#FFFFFF','#1A1A1A'],
+  lines:['Ring No. 3. Soy, pea, crunch.','Please touch the art.'],second:'Detail: výstava, kde se smí jíst.',
+  bg:'#F3F3F3',risk:'Může působit chladně, víc design než chuť.'}
+];
+const TAKE=['Barvy','Písmo','Fotka','Obal','Tón vět','Nápad','Nic'];
+const REMIX=[['napad','Nápad'],['barvy','Barvy'],['pismo','Písmo'],['fotka','Fotka'],['obal','Obal'],['ton','Tón']];
+const SCALES=[
+ ['hlas','Tichá, nenápadná','Hlasitá, výrazná'],
+ ['vtip','Upřímná, přímá','Ironická, s nadhledem'],
+ ['foto','Jídlo na fotkách vyladěné, dokonalé','Jídlo na fotkách syrové, jako z mobilu'],
+ ['obal','Obal grafický','Obal s fotkou jídla'],
+ ['navaz','Navázat na dnešní Krunchly','Začít úplně znovu'],
+ ['chut','Chuť a radost napřed','Bílkoviny a čísla napřed']
+];
+const LINES=[
+ ['l1','Treat yourself like an adult.','Dopřej si jako dospělá.'],
+ ['l2','Mornings are hard. Breakfast isn\u2019t.','Rána jsou těžká. Snídaně ne.'],
+ ['l3','Crunch first. Protein second.','Nejdřív křupnutí, pak protein.'],
+ ['l4','The good part of the morning.','Ta lepší část rána.'],
+ ['l5','Loud breakfast for quiet mornings.','Hlasitá snídaně pro tichá rána.']
+];
+
+/* ---------- single boxes (rounds 4 to 13) ----------
+   3. 12.: order = display order (mixed so no step repeats a concept); ids stay stable, new tiles 43 to 59
+   (51 to 55 are new out-of-the-box concepts from kolo13). Tiles built by kolo13/dotaznik-dlazdice13.py.
+   One box front per tile, cropped from the renders (src, crop = x0,y0,x1,y1 in the source image).
+   Paths in src: img/... = dotaznik-v1/img, kolo7/... and kolo9/... = sibling folders in krunchly/.
+   Lineup crops keep only the one box sharp; the sides of the 3:4 tile are a blurred fill.
+   Superseded versions (rejected in Kuba's comments, 2. 12.) are removed: 05 24 32 Barevný svět v1, 06 09 Real morning,
+   20 25 Prasklinky v1, 11 19 29 older Chat, 33 Etiketa minimal. Ids stay stable, new ones get new ids.
+   Late 2. 12.: same ids, newer images: 01 pastel caps, 37 Barevný svět v3 paper cut (was v2 gradient tower), 42 Prasklinky k9 (was patentka).
+   3. 12. final pass: 03 Velké jméno přes hřbety (was old Chat k8), 22 Slunce (was the rejected lighter blue name), 37 Barevný svět v4 krémová A,
+   14 17 30 same images with invented net weights and the AI how-to line painted out. */
+/* 3. 12. evening (Kuba: "krabice pro většinu konceptů stačí ukazovat jednu za koncept", "2-3 stránky s jednotlivýma krabicema a pak 1-2 s prvky"):
+   concepts = one box each (21 tiles, 3 steps); elements = graphic elements cut out of the boxes (8 tiles, 1 step, el:1).
+   New 60 Chat 3 with blue bubbles and a light band (replaces 39 40 41), 61 Prasklinky kafe with "morning happens." (replaces 42 48 58),
+   62 3D flavour wordmark (replaces 54 Pohlednice, "vyhoď"), elements 63 to 68 cropped in kolo14/dotaznik-dlazdice14.py.
+   Ids never change meaning; retired tiles keep off:1 so older ratings still resolve to a name.
+   4. 12. later (Kuba's questionnaire comments): 68 renamed Haptické obrazy, 64 ring only in the corner without text (kolo16/slunce-krouzek.py), 70 zoomed to the honey box.
+   4. 12. (kolo15/dotaznik-dlazdice16.py, Kuba's deck comment): new 69 Jméno kolem krabice (deck concept opener), element 70 the 3D flavour trio at the end.
+   3. 12. late (kolo15): 60 = Chat from Kuba's canvas sketch (yellow band on top, iMessage-like bubbles, light rings); 14 17 party boxes with the real flavours. */
+const BOXES=[
+ {id:'51',n:'Okýnka: produkt jako vzor',img:'img/boxes/b51.jpg',src:'kolo13/img/vysek-okna.jpg',crop:[120,150,848,1120]},
+ {id:'01',n:'KRUNCHLY kapitálky',img:'img/boxes/b01.jpg',src:'kolo11/img/velke-caps-pastel.jpg',crop:[97,67,588,873]},
+ {id:'36',n:'Ranní obličeje',img:'img/boxes/b36.jpg',src:'kolo10/img/oblicej-trio.jpg',crop:[555,160,965,765]},
+ {id:'04',n:'Kreslí holky',img:'img/boxes/b04.jpg',src:'kolo7/img/holky-curanice.jpg',crop:[539,99,1011,851]},
+ {id:'30',n:'Etiketa na teplém papíře',img:'img/boxes/b30.jpg',src:'kolo12/img/k8-etiketa3-fix2.jpg',crop:[0,82,1024,1448]},
+ {id:'62',n:'Jméno z příchutě: čokoládový balónek',img:'img/boxes/b62.jpg',src:'kolo14/img/3d-trio.jpg',crop:[30,150,520,850]},
+ {id:'60',n:'Chat: žlutý pruh a bubliny',img:'img/boxes/b60.jpg',src:'kolo15/img/chat15-front1.jpg',crop:[0,0,800,1067]},
+ {id:'52',n:'Ranní účtenka',img:'img/boxes/b52.jpg',src:'kolo13/img/uctenka.jpg',crop:[80,95,879,1160]},
+ {id:'69',n:'Jméno kolem krabice',img:'img/boxes/b69.jpg',src:'kolo7/img/velke-wrap.jpg',crop:[400,0,1110,960]},
+ {id:'61',n:'Prasklinky: kafe',img:'img/boxes/b61.jpg',src:'kolo14/img/prasklinky-text.jpg',crop:[580,125,975,800]},
+ {id:'08',n:'Ruka umělkyně: výšivka',img:'img/boxes/b08.jpg',src:'kolo7/img/remeslnice.jpg',crop:[534,104,1033,861]},
+ {id:'22',n:'Slunce',img:'img/boxes/b22.jpg',src:'kolo11/img/slunce-celo-krouzek-foto.jpg',crop:null},
+ {id:'02',n:'Štítkovač',img:'img/boxes/b02.jpg',src:'img/stitky-obal.jpg',crop:[29,249,301,641]},
+ {id:'14',n:'Life is a messy party',img:'img/boxes/b14.jpg',src:'kolo15/img/blesk-party-prichute.jpg',crop:[65,75,585,955]},
+ {id:'53',n:'Zvuk křupnutí',img:'img/boxes/b53.jpg',src:'kolo13/img/zvuk-krupnuti.jpg',crop:[117,135,837,1095]},
+ {id:'49',n:'Divadlo: rozložená krabice',img:'img/boxes/b49.jpg',src:'kolo9/img/divadlo-rozbalena.jpg',crop:[30,60,500,690]},
+ {id:'21',n:'Omalovánky',img:'img/boxes/b21.jpg',src:'kolo7/img/omalovanky.jpg',crop:[156,0,839,911]},
+ {id:'26',n:'Po setmění',img:'img/boxes/b26.jpg',src:'img/nocni-obal.jpg',crop:[17,287,328,748]},
+ {id:'37',n:'Barevný svět: ilustrace na krémové',img:'img/boxes/b37.jpg',src:'kolo12/img/obal-a-kremova.jpg',crop:[95,165,545,880]},
+ {id:'23',n:'Ranní bulvár',img:'img/boxes/b23.jpg',src:'img/bulvar-obal.jpg',crop:[0,256,289,734]},
+ {id:'55',n:'Slepotisk: tichá krabice',img:'img/boxes/b55.jpg',src:'kolo13/img/slepotisk.jpg',crop:[127,120,832,1060]},
+ {id:'16',n:'Galerie',img:'img/boxes/b16.jpg',src:'img/galerie-obal.jpg',crop:[501,261,789,754]},
+ // elements (one step)
+ {id:'56',n:'Bublina z cereálie',img:'img/boxes/b56.jpg',src:'kolo11/img/k11-bub-a2-tile.jpg',crop:[75,0,525,600],el:1},
+ {id:'63',n:'Páska ze štítkovače',img:'img/boxes/b63.jpg',src:'dotaznik-v1/img/stitky-2.jpg',crop:[100,0,775,900],el:1},
+ {id:'64',n:'Jeden kroužek jako slunce',img:'img/boxes/b64.jpg',src:'kolo16/slunce-krouzek.py',crop:null,el:1},
+ {id:'65',n:'Datový blok',img:'img/boxes/b65.jpg',src:'kolo12/img/k8-etiketa3-fix2.jpg',crop:[180,650,830,1517],el:1},
+ {id:'66',n:'Oči z kroužků',img:'img/boxes/b66.jpg',src:'kolo10/img/oblicej-trio.jpg',crop:[545,110,965,670],el:1},
+ {id:'67',n:'Ruční poznámky a doodly',img:'img/boxes/b67.jpg',src:'kolo11/img/velke-v3b-fix.jpg',crop:[960,300,1290,740],el:1},
+ {id:'68',n:'Haptické obrazy',img:'img/boxes/b68.jpg',src:'kolo7/img/remeslnice.jpg',crop:[120,400,500,907],el:1},
+ {id:'57',n:'Plochá ilustrace',img:'img/boxes/b57.jpg',src:'kolo12/img/flat-04-slunce.jpg',crop:[128,0,896,1024],el:1},
+ {id:'70',n:'Jméno z příchutě: med',img:'img/boxes/b70.jpg',src:'kolo14/img/3d-trio.jpg',crop:[520,170,1015,830],el:1},
+ // retired (3. 12.): kept only so older ratings still resolve to a name
+ {id:'03',n:'Velké jméno přes hřbety',img:'img/boxes/b03.jpg',off:1},{id:'13',n:'Jméno kolem krabice',img:'img/boxes/b13.jpg',off:1},
+ {id:'44',n:'Ranní obličeje: Honey Glaze',img:'img/boxes/b44.jpg',off:1},{id:'43',n:'Kreslí holky: Choco Crush',img:'img/boxes/b43.jpg',off:1},
+ {id:'38',n:'Ranní obličeje: zimní edice',img:'img/boxes/b38.jpg',off:1},{id:'45',n:'Ranní obličeje: letní edice',img:'img/boxes/b45.jpg',off:1},
+ {id:'59',n:'Ranní obličeje: kafe',img:'img/boxes/b59.jpg',off:1},{id:'17',n:'Life is a messy party',img:'img/boxes/b17.jpg',off:1},
+ {id:'46',n:'Barevný svět: plná barva',img:'img/boxes/b46.jpg',off:1},{id:'47',n:'Barevný svět: papírový řez',img:'img/boxes/b47.jpg',off:1},
+ {id:'28',n:'Ruka umělkyně: tufting',img:'img/boxes/b28.jpg',off:1},{id:'12',n:'Ruka umělkyně: keramika',img:'img/boxes/b12.jpg',off:1},
+ {id:'39',n:'Chat 3: pruh a vrstva',img:'img/boxes/b39.jpg',off:1},{id:'40',n:'Chat 3: přes okraj misky',img:'img/boxes/b40.jpg',off:1},
+ {id:'41',n:'Chat 3: rozsypané',img:'img/boxes/b41.jpg',off:1},{id:'42',n:'Prasklinky',img:'img/boxes/b42.jpg',off:1},
+ {id:'48',n:'Prasklinky: kafe (bez věty)',img:'img/boxes/b48.jpg',off:1},{id:'58',n:'Prasklinky: prázdná miska',img:'img/boxes/b58.jpg',off:1},
+ {id:'50',n:'Divadlo: večerní stínohra',img:'img/boxes/b50.jpg',off:1},{id:'54',n:'Pohlednice z kuchyně',img:'img/boxes/b54.jpg',off:1},
+ {id:'07',n:'Štítkovač',img:'img/boxes/b07.jpg',off:1},{id:'10',n:'Prasklina',img:'img/boxes/b10.jpg',off:1},
+ {id:'15',n:'Prasklina',img:'img/boxes/b15.jpg',off:1},{id:'18',n:'Cukrárna',img:'img/boxes/b18.jpg',off:1},
+ {id:'27',n:'Ranní bulvár',img:'img/boxes/b27.jpg',off:1},{id:'31',n:'Galerie',img:'img/boxes/b31.jpg',off:1},
+ {id:'34',n:'Po setmění',img:'img/boxes/b34.jpg',off:1},{id:'35',n:'Cukrárna',img:'img/boxes/b35.jpg',off:1}
+];
+// chunk evenly: 21 concepts -> 11/10 (two rows of 6 on desktop, Kuba 3. 12.: "8 nebo klidně 10 na stránku"), elements -> one step of 9 (5 + 4)
+const chunk=(a,max)=>{const n=Math.ceil(a.length/max)||1,sz=Math.ceil(a.length/n),o=[];for(let i=0;i<a.length;i+=sz)o.push(a.slice(i,i+sz));return o};
+const LIVE_BOXES=BOXES.filter(b=>!b.off&&!b.el), LIVE_ELS=BOXES.filter(b=>!b.off&&b.el);
+const BOX_STEPS=chunk(LIVE_BOXES,11), EL_STEPS=chunk(LIVE_ELS,10);
+
+/* ---------- colour palettes (3. 12.) ----------
+   Hexes sampled with PIL from the box tiles of each direction (kolo14/pal/sample2.py, samples-tiles.json; a few from
+   whole renders, kolo14/pal/sample.py). Names are neutral on purpose; the source direction stays here and in the owner table only.
+   p1 Štítkovač · p2 Slunce · p3 Velké jméno (kapitálky v pastelu) · p4 Etiketa · p5 Ranní obličeje · p6 Barevný svět v4
+   p7 Prasklinky (browns shared with Divadlo, Ruka umělkyně) · p8 Galerie. Not used: Kreslí holky (neutral, colour comes from the kids),
+   Chat 3 (white and chocolate), Divadlo and Ruka umělkyně (covered by p7). */
+const PAL=[
+ {id:'p1',n:'Signál',src:'Štítkovač',c:['#D13524','#EAA708','#2F3C77','#171517','#F3EEE6']},
+ {id:'p2',n:'Žár',src:'Slunce',c:['#E8432F','#E8A642','#F2C275','#B0651C','#FCF4E9']},
+ {id:'p3',n:'Pastel',src:'Velké jméno (pastel)',c:['#A4C2CE','#E8D29B','#DCB8B6','#C3CBBA','#181715']},
+ {id:'p4',n:'Papír',src:'Etiketa',c:['#EEE5DC','#D0C3B4','#AD9575','#9C7B4B','#594835']},
+ {id:'p5',n:'Pomeranč',src:'Ranní obličeje',c:['#DB6915','#E29F32','#E9B25A','#5B3320','#1C1711']},
+ {id:'p6',n:'Ovoce',src:'Barevný svět v4',c:['#CE5B19','#5B416A','#8F4745','#E9A553','#EAD5BD']},
+ {id:'p7',n:'Káva',src:'Prasklinky',c:['#CBBFB5','#A38E80','#9C7A65','#5F3F2D','#221815']},
+ {id:'p8',n:'Studio',src:'Galerie',c:['#1F397C','#475E9B','#DA95A4','#87423E','#DDD7D3']}
+];
+/* ---------- type pairings (3. 12.), Google Fonts only, loaded by the one fonts link at the top ----------
+   t1 condensed grotesk of Velké jméno · t2 typewriter of Etiketa · t3 rounded of Barevný svět v2 to v4 · t4 label-maker mono of Štítkovač
+   t5 heavy grotesk of Chat 3, Prasklinky, Ranní obličeje, Slunce · t6 serif italic of Galerie · t7 hand lettering of Kreslí holky,
+   Ruka umělkyně and the notes of Velké jméno v3 · t8 soft serif of Cukrárna and the storybook tone of Divadlo */
+const TYP=[
+ {id:'t1',n:'Úzká a hlasitá',src:'Velké jméno',h:"font-family:'Anton',sans-serif;font-weight:400;letter-spacing:-.01em",b:"font-family:'Work Sans',sans-serif",fn:'Anton + Work Sans'},
+ {id:'t2',n:'Psací stroj',src:'Etiketa',h:"font-family:'Courier Prime',monospace;font-weight:700;letter-spacing:-.03em",b:"font-family:'Courier Prime',monospace",fn:'Courier Prime'},
+ {id:'t3',n:'Kulatá',src:'Barevný svět',h:"font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:-.02em",b:"font-family:'Nunito',sans-serif",fn:'Fredoka + Nunito'},
+ {id:'t4',n:'Černá a mono',src:'Štítkovač',h:"font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.03em",b:"font-family:'Space Mono',monospace;font-size:15px",fn:'Archivo Black + Space Mono'},
+ {id:'t5',n:'Tučná groteska',src:'Chat 3, Prasklinky, Ranní obličeje, Slunce',h:"font-family:'Inter',sans-serif;font-weight:900;letter-spacing:-.05em",b:"font-family:'Inter',sans-serif",fn:'Inter Black + Inter'},
+ {id:'t6',n:'Kurzíva',src:'Galerie',h:"font-family:'Instrument Serif',serif;font-style:italic;font-weight:400",b:"font-family:'Inter',sans-serif",fn:'Instrument Serif + Inter'},
+ {id:'t7',n:'Ruční',src:'Kreslí holky, Ruka umělkyně',h:"font-family:'Caveat Brush',cursive;font-weight:400",b:"font-family:'DM Sans',sans-serif",fn:'Caveat Brush + DM Sans'},
+ {id:'t8',n:'Měkký serif',src:'Cukrárna, Divadlo',h:"font-family:'Fraunces',serif;font-weight:700;letter-spacing:-.02em",b:"font-family:'DM Sans',sans-serif",fn:'Fraunces + DM Sans'}
+];
+const TYP_LINE='Good mornings start with a crunch.';
+
+/* ---------- packs (CSS mockups, sample copy only) ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pack(d,i){
+  const f=FL[i], sub='high protein cereal · 210 g';
+  if(d.id==='prasklina'){
+    const c=[['#D7261E','#7A120D','#FFFFFF'],['#FFC400','#F08A00','#2A1200'],['#FF5FA2','#D3126A','#FFFFFF']][i];
+    const ys=[[58,54,60,55,62],[62,57,59,53,58],[58,60,54,61,57]][i];
+    const poly=`polygon(0 ${ys[0]}%,25% ${ys[1]}%,50% ${ys[2]}%,75% ${ys[3]}%,100% ${ys[4]}%,100% 100%,0 100%)`;
+    return `<div class="pk" style="background:${c[0]}"><div style="position:absolute;inset:0;background:${c[1]};clip-path:${poly}"></div>
+    <div style="position:absolute;left:8%;top:7%;font:800 clamp(15px,2.3vw,26px)/.9 'Bricolage Grotesque';letter-spacing:-.05em;color:${c[2]}">krunchly</div>
+    <div style="position:absolute;left:50%;top:${ys[2]-4}%;width:38%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-8deg);border-radius:50%;border:clamp(7px,1.1vw,12px) solid ${c[2]};opacity:.95"></div>
+    <div style="position:absolute;left:8%;bottom:8%;color:${c[2]};font:800 clamp(10px,1.2vw,14px)/1 'Bricolage Grotesque';letter-spacing:-.02em">${f}<div style="font:600 8px/1.3 Inter;letter-spacing:.06em;text-transform:uppercase;margin-top:4px;opacity:.85">${sub}</div></div></div>`;}
+  if(d.id==='bulvar'){
+    const h=['MONDAY SURVIVED. CRUNCH CONFIRMED.','HONEY SCANDAL ROCKS KITCHEN','FRUIT BLAST: THE TRUTH'][i];
+    return `<div class="pk" style="background:#fff;border:1px solid #ddd">
+    <div style="background:#E10600;color:#fff;padding:5% 6%;font:900 italic clamp(11px,1.4vw,16px)/1 'Playfair Display'">The Krunchly</div>
+    <div style="padding:5% 6% 0;font:400 clamp(15px,2.1vw,25px)/.95 Anton;color:#111;text-transform:uppercase">${h}</div>
+    <div style="position:absolute;right:6%;bottom:16%;width:42%;aspect-ratio:1;background:#FFE500;clip-path:polygon(50% 0,61% 22%,85% 15%,78% 39%,100% 50%,78% 61%,85% 85%,61% 78%,50% 100%,39% 78%,15% 85%,22% 61%,0 50%,22% 39%,15% 15%,39% 22%);display:flex;align-items:center;justify-content:center;text-align:center;font:400 clamp(8px,.9vw,11px)/1 Anton;color:#111;padding:8%">EXTRA CRUNCH</div>
+    <div style="position:absolute;left:6%;bottom:6%;font:700 clamp(9px,1vw,12px)/1.2 Inter;color:#111">${f}<div style="font:600 8px/1.3 Inter;letter-spacing:.06em;text-transform:uppercase;color:#E10600">${sub}</div></div></div>`;}
+  if(d.id==='nocni'){
+    const c=['#FF7A45','#FFC23A','#FF4FA0'][i], t=['23:47','02:13','06:58'][i];
+    return `<div class="pk" style="background:#0D1030">
+    <div style="position:absolute;left:8%;top:7%;font:800 clamp(12px,1.6vw,18px)/1 Syne;color:#E8F1FF;letter-spacing:-.02em">krunchly</div>
+    <div style="position:absolute;left:8%;top:24%;font:500 clamp(18px,2.5vw,30px)/1 'DM Mono',monospace;color:${c};letter-spacing:-.04em">${t}</div>
+    <div style="position:absolute;right:0;top:0;bottom:0;width:16%;background:linear-gradient(90deg,rgba(232,241,255,0),rgba(232,241,255,.85));"></div>
+    <div style="position:absolute;left:8%;right:22%;top:52%;height:3px;background:${c};box-shadow:0 0 14px ${c}"></div>
+    <div style="position:absolute;left:8%;bottom:8%;color:#E8F1FF;font:800 clamp(10px,1.1vw,13px)/1.1 Syne">${f}<div style="font:500 8px/1.3 'DM Mono';margin-top:4px;opacity:.75">${sub}</div></div></div>`;}
+  if(d.id==='cukrarna'){
+    const c=[['#F6C9D2','#3A1610'],['#F4CF6B','#A3102F'],['#FBE3E8','#A3102F']][i];
+    return `<div class="pk" style="background:${c[0]}">
+    <div style="position:absolute;top:0;bottom:0;left:44%;width:12%;background:#A3102F"></div>
+    <div style="position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:78%;padding:9% 4%;background:#fffaf6;border-radius:50%;text-align:center;box-shadow:0 0 0 2px #A3102F inset">
+      <div style="font:700 clamp(13px,1.9vw,22px)/1 Fraunces;color:#3A1610;letter-spacing:-.02em">Krunchly</div>
+      <div style="font:600 italic clamp(9px,1.1vw,13px)/1.2 Fraunces;color:#A3102F;margin-top:3px">${f}</div></div>
+    <div style="position:absolute;left:0;right:0;bottom:7%;text-align:center;font:600 8px/1.3 Inter;letter-spacing:.08em;text-transform:uppercase;color:${c[1]}">${sub}</div></div>`;}
+  if(d.id==='stitky'){
+    const bg=['#E63B2E','#2348C9','#F6B400'][i], fg=i===2?'#141414':'#fff';
+    const t=[['SLEPT 5 HRS.','STILL CUTE.'],['MAIL ANSWERED','BEFORE 9. WOW.'],['NO PLANS.','GOOD PLAN.']][i];
+    const tape=(s,r,top)=>`<div style="position:absolute;left:7%;top:${top}%;transform:rotate(${r}deg);background:#141414;color:#fff;font:700 clamp(8px,1vw,12px)/1 'Space Mono';padding:5px 7px;letter-spacing:.04em;box-shadow:0 1px 0 rgba(255,255,255,.25) inset">${s}</div>`;
+    return `<div class="pk" style="background:${bg}">
+    <div style="position:absolute;left:7%;top:6%;font:400 clamp(15px,2.2vw,25px)/.9 'Archivo Black';color:${fg};letter-spacing:-.03em">krunchly</div>
+    ${tape(t[0],-3,40)}${tape(t[1],2,52)}
+    <div style="position:absolute;left:7%;bottom:7%;font:400 clamp(9px,1vw,12px)/1.2 'Archivo Black';color:${fg}">${f}<div style="font:700 8px/1.3 'Space Mono';opacity:.85">${sub}</div></div></div>`;}
+  if(d.id==='galerie'){
+    const wall=['#1F3FD1','#E8432E','#F2A7C3'][i], ring=['#5A2C1A','#E9A93A','#E0507F'][i];
+    return `<div class="pk" style="background:#fff;border:1px solid #e2e2e2">
+    <div style="position:absolute;left:0;right:0;top:0;height:66%;background:${wall}"></div>
+    <div style="position:absolute;left:26%;right:26%;top:12%;aspect-ratio:1;background:#fff;border:3px solid #1A1A1A;display:flex;align-items:center;justify-content:center"><div style="width:34%;aspect-ratio:1;border-radius:50%;border:clamp(4px,.6vw,7px) solid ${ring}"></div></div>
+    <div style="position:absolute;left:8%;top:70%;font:italic 400 clamp(11px,1.3vw,15px)/1.1 'Instrument Serif';color:#1A1A1A">${f}, 2026<div style="font:400 8px/1.3 Inter;color:#555;margin-top:3px">soy, pea, crunch</div></div>
+    <div style="position:absolute;right:8%;bottom:6%;font:700 clamp(8px,.9vw,11px)/1 Inter;color:#1A1A1A;letter-spacing:-.01em">krunchly</div>
+    <div style="position:absolute;left:8%;bottom:6%;font:600 7px/1 Inter;letter-spacing:.06em;text-transform:uppercase;color:#555">high protein</div></div>`;}
+}
+
+/* ---------- state ---------- */
+const KEY='krunchly-dotaznik-v1-1';
+let S=load()||{v:1,name:'',role:'',words:['','',''],broken:'',dirs:{},rank:[],remix:{},scales:{},lines:{},free:'',status:'draft'};
+let step=0, db=null, me=null, isOwner=false;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function persist(){S.ts=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}queueRemote()}
+let rt=null;function queueRemote(){if(!db||!me)return;clearTimeout(rt);rt=setTimeout(saveRemote,900)}
+async function saveRemote(){try{await db.collection('odpovedi').doc(me).set(JSON.parse(JSON.stringify(S)));flash('Uloženo')}catch(e){flash('Uloženo jen v tomto prohlížeči')}}
+function flash(t){const el=document.getElementById('saved');el.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>el.textContent='',2400)}
+const dir=id=>S.dirs[id]||(S.dirs[id]={r:'',take:[],note:''});
+/* Direction rating v2 (2. 12.): 5-point r5 stored next to the old r (top|yes|no|idk), which stays untouched.
+   r5: love|like|dislike|hate|idk, '-' = cleared on purpose. Effective rating = r5, else old r mapped. */
+const R5=[['love','Hodně líbí'],['like','Líbí'],['dislike','Nelíbí'],['hate','Hodně nelíbí'],['idk','Nevím']];
+const OLD2R5={top:'love',yes:'like',no:'dislike',idk:'idk'};
+const rate5=a=>!a?'':a.r5==='-'?'':(a.r5||OLD2R5[a.r]||'');
+const lab5=v=>(R5.find(x=>x[0]===v)||[,''])[1];
+// 3. 12. glyphs (Kuba): cross for hodně nelíbí, heart for hodně líbí, shrug instead of ?
+const S5=[['hate','×','hodně nelíbí'],['dislike','−','nelíbí'],['like','+','líbí'],['love','♥','hodně líbí'],['idk','🤷','nevím']];
+// one control for directions (attr r5, with labels) and boxes (attr b5, glyphs only)
+function scale5(attr,id,cur,name,big){return `<div class="s5${big?' big':''}" role="group" aria-label="Jak na vás působí ${esc(name)}">${S5.map(([v,g,t])=>`<button type="button"${v==='idk'?' class="q"':''} data-${attr}="${id}" data-v="${v}" aria-pressed="${cur===v}" aria-label="${esc(name)}: ${t}" title="${t}"><span class="gl">${g}</span>${big?`<span class="tx">${t}</span>`:''}</button>`).join('')}</div>`}
+const legend5=()=>`<div class="s5 leg" aria-hidden="true">${S5.map(([v,g,t])=>`<button type="button" tabindex="-1"${v==='idk'?' class="q"':''}><span class="gl">${g}</span><span class="tx">${t}</span></button>`).join('')}</div>`;
+// 3-point scale for palettes, type and lines (Kuba 3. 12.: keep the detailed scale for the main ratings only)
+const S3=[['dislike','×','nelíbí'],['like','+','líbí'],['love','♥','hodně líbí']];
+const S3L=[['no','×','nelíbí'],['yes','+','líbí'],['top','♥','nejlepší (jedna)']];
+function scale3(f,id,cur,name,opts){opts=opts||S3;return `<div class="s5 s3" role="group" aria-label="${esc(name)}">${opts.map(([v,g,t])=>`<button type="button" data-s3="${f}" data-id="${id}" data-v="${v}" aria-pressed="${cur===v}" aria-label="${esc(name)}: ${t}" title="${t}"><span class="gl">${g}</span><span class="tx">${t}</span></button>`).join('')}</div>`}
+const cur3=v=>v==='hate'?'dislike':v;
+/* Box rating v2 (3. 12.): 5-point bx5[id] next to the old boxes[id] (top|yes|no), which stays untouched. */
+const OLDB2R5={top:'love',yes:'like',no:'dislike'};
+const bxv=(st,id)=>{const n=(st.bx5||{})[id];if(n==='-')return '';return n||OLDB2R5[(st.boxes||{})[id]]||''};
+const bx5=()=>(S.bx5&&typeof S.bx5==='object')?S.bx5:(S.bx5={});
+// favourite direction: new S.fav ('' = none on purpose), else first of the old ranking, else the old star
+const favOf=s=>{if(typeof s.fav==='string')return s.fav;if(s.rank&&s.rank.length)return s.rank[0];const t=D.find(d=>((s.dirs||{})[d.id]||{}).r==='top');return t?t.id:''};
+// box ratings {"01":"top"|"yes"|"no"}; created lazily so older saved states still load
+const boxes=()=>(S.boxes&&typeof S.boxes==='object')?S.boxes:(S.boxes={});
+/* Palettes and type (3. 12.): new maps S.pal5[id] and S.typ5[id], same values as bx5 (love|like|dislike|hate|idk, '-' = cleared). */
+const m5=(st,f,id)=>{const v=((st&&st[f])||{})[id];return v==='-'?'':(v||'')};
+const map5=f=>(S[f]&&typeof S[f]==='object')?S[f]:(S[f]={});
+const sets5=(st,list,f)=>{const o={};S5.forEach(([v])=>o[v]=list.filter(x=>m5(st,f,x.id)===v));return o};
+const lum=h=>{const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255};
+
+/* ---------- steps ---------- */
+/* 3. 12.: palettes sit between the two text steps (scales, lines) as a visual break; type follows the lines (voice, then how it looks);
+   the free text moved to the end, after everything has been seen. */
+const STEPS=['intro','dump','dirs','remix','scales','pal','lines','type',...BOX_STEPS.map((_,i)=>'box:'+i),...EL_STEPS.map((_,i)=>'el:'+i),'free','end'];
+const app=document.getElementById('app');
+function render(keep){
+  const k=STEPS[step];
+  document.getElementById('bar').style.width=(step/(STEPS.length-1)*100)+'%';
+  document.getElementById('stepn').textContent=(step+1)+' / '+STEPS.length;
+  document.getElementById('back').disabled=step===0;
+  const nx=document.getElementById('next');
+  nx.textContent=k==='end'?(S.status==='sent'?'Odesláno':(db&&me?'Odeslat':'Zkopírovat odpovědi')):(k==='intro'?'Začít':'Dál');
+  nx.disabled=k==='end'&&S.status==='sent';
+  if(k==='intro')app.innerHTML=vIntro();
+  else if(k==='dump')app.innerHTML=vDump();
+  else if(k==='dirs')app.innerHTML=vDirs();
+  else if(k==='remix')app.innerHTML=vRemix();
+  else if(k==='scales')app.innerHTML=vScales();
+  else if(k==='lines')app.innerHTML=vLines();
+  else if(k==='free')app.innerHTML=vFree();
+  else if(k.startsWith('box:'))app.innerHTML=vBoxes(+k.slice(4));
+  else if(k.startsWith('el:'))app.innerHTML=vEls(+k.slice(3));
+  else if(k==='pal')app.innerHTML=vPal();
+  else if(k==='type')app.innerHTML=vType();
+  else if(k==='end')app.innerHTML=vEnd();
+  app.classList.toggle('dense',['dirs','pal','lines','type'].includes(k)||k.startsWith('box:')||k.startsWith('el:'));
+  bind();if(!keep)window.scrollTo(0,0);
+}
+function vIntro(){return `
+ <h1 style="margin-bottom:6px">Krunchly: brand (visual) exploration</h1>
+ <p class="lead" style="margin:0 0 18px;font-weight:600;color:var(--ink)">Interaktivní dotazník · zhruba 10 minut</p>
+ <p class="lead">Ukážeme hodně odlišné vizuální směry pro Krunchly, pak barvy, písmo, jednotlivé krabice a prvky z explorace. Nic z toho není hotové logo ani obal, jsou to nálady a principy. Hledáme, co vás táhne, co odpuzuje a co si vzít z čeho. Vyplňuje každý sám, bez porady. Všechno je nepovinné.</p>
+ <div class="row3">
+  <div><label class="f" for="nm">Jméno</label><input type="text" id="nm" value="${esc(S.name)}" autocomplete="name"></div>
+  <div><label class="f" for="rl">Role</label><input type="text" id="rl" value="${esc(S.role)}" placeholder="majitel, marketing, designér…"></div>
+ </div>
+ <p class="note" style="margin-top:22px">Obaly a fotky jsou AI vizualizace, aby šlo směr vidět v reálu. Nejsou to hotové návrhy ani skutečná produkce. Texty na obalech jsou ukázky; na skutečném obalu budou jen tvrzení, která produkt splňuje.</p>`}
+function vDump(){return `
+ <p class="lab">Než cokoli uvidíte</p>
+ <h2>Jak má Krunchly působit?</h2>
+ <p class="lead">Tři slova nebo krátké věty, které by měly lidi napadnout, až uvidí krabici. Vlastními slovy, než vás ovlivníme.</p>
+ <div class="row3">${[0,1,2].map(i=>`<input type="text" id="w${i}" aria-label="Slovo nebo věta ${i+1}" value="${esc(S.words[i])}">`).join('')}</div>
+ <label class="f" for="br">Co na dnešním Krunchly nejvíc nesedí?</label>
+ <textarea id="br" placeholder="Obal, web, tón, cokoli. Klidně jedna věta.">${esc(S.broken)}</textarea>`}
+function rateBtns(cur,attr){return `<div class="rate" role="group" aria-label="Hodnocení">
+ <button type="button" class="rb" ${attr}="top" aria-pressed="${cur==='top'}"><span class="g">★</span>Nejlepší</button>
+ <button type="button" class="rb" ${attr}="yes" aria-pressed="${cur==='yes'}"><span class="g">✓</span>Líbí</button>
+ <button type="button" class="rb" ${attr}="no" aria-pressed="${cur==='no'}"><span class="g">✕</span>Nelíbí</button><button type="button" class="nv" ${attr}="idk" aria-pressed="${cur==='idk'}">Nevím</button></div>`}
+function icon(v){
+ const th='<path d="M7 11v9H4.5A1.5 1.5 0 0 1 3 18.5v-6A1.5 1.5 0 0 1 4.5 11H7zm0 0 3.4-7a1.7 1.7 0 0 1 3.2 1L13 9.5h5.3a2 2 0 0 1 2 2.4l-1.3 6.5a2 2 0 0 1-2 1.6H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>';
+ const one=(up,x)=>`<g transform="translate(${x} 0)${up?'':' rotate(180 12 12)'}">${th}</g>`;
+ const svg=(w,inner)=>`<svg viewBox="0 0 ${w} 24" aria-hidden="true">${inner}</svg>`;
+ if(v==='love')return svg(38,one(1,0)+one(1,14));
+ if(v==='like')return svg(24,one(1,0));
+ if(v==='dislike')return svg(24,one(0,0));
+ if(v==='hate')return svg(38,one(0,0)+one(0,14));
+ return svg(24,'<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/>');
+}
+function r5Btns(id,cur,n){return `<div class="r5" role="group" aria-label="Jak na vás působí ${esc(n)}">${R5.map(([v,l])=>`<button type="button" data-r5="${id}" data-v="${v}" aria-pressed="${cur===v}">${icon(v)}<span>${l}</span></button>`).join('')}</div>`}
+const hstyle=d=>`font-family:${d.font};${d.id==='bulvar'?'font-weight:400;text-transform:uppercase;':''}${d.id==='cukrarna'?'font-style:italic;':''}`;
+function vDirs(){return `
+ <p class="lab">Směry</p><h2>Šest směrů. Jak na vás působí?</h2>
+ <p class="lead">U každého jedno kliknutí podle prvního dojmu. Obrázky zvětšíte klepnutím.</p>
+ <div class="dgrid">${D.map((d,i)=>`<div class="dc">
+  <div class="vis"><button type="button" class="main" data-zoom="${d.id}" aria-label="Zvětšit ${esc(d.n)}"><img src="img/${d.id}-obal.jpg" alt="Obaly směru ${esc(d.n)}"><span class="ai">AI vizualizace</span></button><button type="button" data-zoom="${d.id}" aria-label="Zvětšit ${esc(d.n)}"><img src="img/${d.id}-app.jpg" alt="" loading="lazy"></button><button type="button" data-zoom="${d.id}" aria-label="Zvětšit ${esc(d.n)}"><img src="${d.img}" alt="" loading="lazy"></button></div>
+  <div class="dname"><span class="num">${String(i+1).padStart(2,'0')}</span><h3 style="${hstyle(d)}">${esc(d.n)}</h3></div>
+  ${scale5('r5',d.id,rate5(dir(d.id)),d.n,true)}</div>`).join('')}</div>`}
+function openLb(id){const d=D.find(x=>x.id===id);if(!d)return;const el=document.createElement('div');
+ el.className='lb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',d.n);
+ el.innerHTML=`<div class="lbhead"><h3>${esc(d.n)}</h3><button type="button" class="x">Zavřít</button></div><div class="lbin">${[`img/${d.id}-obal.jpg`,`img/${d.id}-app.jpg`,d.img].map(s=>`<img src="${s}" alt="">`).join('')}</div>`;
+ const close=()=>{el.remove();document.removeEventListener('keydown',kd)};const kd=e=>{if(e.key==='Escape')close()};
+ el.onclick=e=>{if(e.target===el||e.target.classList.contains('x')||e.target.classList.contains('lbin'))close()};
+ document.addEventListener('keydown',kd);document.body.appendChild(el);el.querySelector('.x').focus()}
+function setBox(id,v){const m=bx5();m[id]=bxv(S,id)===v?'-':v;persist();const cur=bxv(S,id);
+ const t=app.querySelector(`.bx[data-box="${id}"]`);if(t){t.dataset.v=cur;t.querySelectorAll('[data-b5]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===cur))}return cur}
+function openBox(list,i){if(!list||i<0)return;const el=document.createElement('div');el.className='lb bxlb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+ let t=null;const show=()=>{const b=list[i];el.setAttribute('aria-label',b.n);
+  el.innerHTML=`<div class="lbhead"><h3><span class="num">${b.id}</span>${esc(b.n)}</h3><span class="cnt">${i+1} / ${list.length}</span><button type="button" class="x">Zavřít</button></div>
+  <div class="bxstage"><button type="button" class="ar" data-go="-1" aria-label="Předchozí"${i?'':' disabled'}>←</button><img src="${b.img}" alt="${esc(b.n)}"><button type="button" class="ar" data-go="1" aria-label="Další"${i<list.length-1?'':' disabled'}>→</button></div>
+  ${scale5('lb',b.id,bxv(S,b.id),b.id+' '+b.n,true)}<p class="hint">Po hodnocení naskočí další<span class="k"> · ← → listovat · klávesy 1 až 5 hodnotí · Esc zavře</span></p>`;
+  el.querySelector('.x').onclick=close;el.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>go(+a.dataset.go));
+  el.querySelectorAll('[data-lb]').forEach(a=>a.onclick=()=>rate(a.dataset.v))};
+ const go=d=>{clearTimeout(t);const n=i+d;if(n<0||n>=list.length)return;i=n;show()};
+ const rate=v=>{clearTimeout(t);const cur=setBox(list[i].id,v);el.querySelectorAll('[data-lb]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===cur));
+  if(cur)t=setTimeout(()=>{if(i<list.length-1)go(1);else close()},320)};
+ const close=()=>{clearTimeout(t);el.remove();document.removeEventListener('keydown',kd)};
+ const kd=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(/^[1-5]$/.test(e.key))rate(S5[+e.key-1][0])};
+ el.onclick=e=>{if(e.target===el)close()};document.addEventListener('keydown',kd);document.body.appendChild(el);show()}
+function vRemix(){return `
+ <p class="lab">Remix</p><h2>Kdybyste mohli skládat</h2>
+ <div class="fav" style="margin:0 0 34px;border:0;padding:0"><h3>Kdyby šel dál jen jeden směr?</h3>
+ <div class="favs">${D.map(d=>`<button type="button" class="tile" data-fav="${d.id}" aria-pressed="${favOf(S)===d.id}"><img src="img/${d.id}-obal.jpg" alt="">${favOf(S)===d.id?'<span class="badge">★</span>':''}<b>${esc(d.n)}</b></button>`).join('')}</div></div>
+ <p class="lead">A kdybyste mohli skládat: z kterého směru vzít nápad, barvy, písmo, fotku, obal a tón? Klidně pokaždé z jiného. I ze směru, který celý nesedí. Obrázek zvětšíte klepnutím.</p>
+ <div class="mx"><table><thead><tr><th></th>${D.map(d=>`<th><button type="button" data-zoom="${d.id}" aria-label="Zvětšit ${esc(d.n)}"><img src="img/${d.id}-obal.jpg" alt=""></button><span>${esc(d.n)}</span></th>`).join('')}<th></th></tr></thead><tbody>
+ ${REMIX.map(([k,l])=>`<tr><td>${l}</td>${D.map(d=>`<td><button type="button" class="dot" data-mx="${k}" data-v="${d.id}" aria-label="${l} z ${esc(d.n)}" aria-pressed="${S.remix[k]===d.id}"></button></td>`).join('')}<td><button type="button" class="nv" data-mx="${k}" data-v="x" aria-pressed="${S.remix[k]==='x'}">Nevím</button></td></tr>`).join('')}
+ </tbody></table></div>`}
+function vScales(){return `
+ <p class="lab">Hranice</p><h2>Kam má Krunchly jít</h2>
+ <p class="lead">Obě strany jsou v pořádku. Klikněte, kde má značka být. Střed je jen „napůl“, ne únik.</p>
+ ${SCALES.map(([k,a,b])=>`<div class="sc"><span class="l">${a}</span><span class="pts">${[1,2,3,4,5].map(v=>`<button type="button" class="p" data-sc="${k}" data-v="${v}" aria-label="${a} až ${b}: ${v} z 5" aria-pressed="${S.scales[k]===v}"></button>`).join('')}<button type="button" class="nv" data-sc="${k}" data-v="x" aria-pressed="${S.scales[k]==='x'}">Nevím</button></span><span>${b}</span></div>`).join('')}`}
+function vLines(){return `
+ <p class="lab">Hlas</p><h2>Které věty zní jako Krunchly?</h2>
+ <p class="lead">Pět vět, na kterých by mohla stát celá značka. Nejsou to hotové claimy, hodnoťte jen, jak zní.</p>
+  <div class="lines">${LINES.map(([k,t,cz])=>`<div class="ln"><div><div class="t">${esc(t)}</div><div class="cz">${esc(cz)}</div></div>${scale3('lines',k,(S.lines||{})[k]||'',t,S3L)}</div>`).join('')}</div>`}
+function vFree(){return `
+ <p class="lab">Na závěr</p><h2>Co jsme neukázali a mělo zaznít?</h2>
+ <p class="lead">Nápad, reference, značka, kterou obdivujete, nebo obava. Cokoli.</p>
+ <textarea id="fr" style="min-height:160px">${esc(S.free)}</textarea>`}
+function tiles(list,c4){return `<div class="bgrid${c4?' c4':''}">${list.map(b=>{const v=bxv(S,b.id);return `<div class="bx" data-box="${b.id}" data-v="${v}"><button type="button" class="im" data-open="${b.id}" aria-label="Zvětšit ${esc(b.n)}"><img src="${b.img}" alt="${esc(b.n)}" loading="lazy" decoding="async" width="600" height="800"></button><div class="meta"><div class="cap"><span class="num">${b.id}</span><span class="nm">${esc(b.n)}</span></div>${scale5('b5',b.id,v,b.id+' '+b.n,false)}</div></div>`}).join('')}</div>`}
+function vBoxes(p){return `
+ <p class="lab">Krabice ${p+1} / ${BOX_STEPS.length}</p><h2>${p===0?'Jednotlivé krabice':'Další krabice'}</h2>
+ ${p===0?`<p class="lead">Z každého konceptu jedna krabice. Klepnutím na obrázek ji zvětšíte a hodnotíte rovnou ve velkém, pak naskočí další. Nic není povinné.</p>`:`<p class="lead">Stejně jako předtím: klepnutím zvětšíte, po hodnocení naskočí další.</p>`}
+ ${legend5()}${tiles(BOX_STEPS[p])}`}
+function vEls(p){return `
+ <p class="lab">Prvky${EL_STEPS.length>1?' '+(p+1)+' / '+EL_STEPS.length:''}</p><h2>Prvky z krabic</h2>
+ <p class="lead">Detaily, které by mohly žít samostatně: bublina, páska, kroužek, data, oči, poznámky, haptické obrazy, ilustrace, jméno z příchutě. Hodnoťte prvek, ne celou krabici.</p>
+ ${legend5()}${tiles(EL_STEPS[p],1)}`}
+function vPal(){const m=S.pal5||{};return `
+ <p class="lab">Barvy</p><h2>Které barvy jsou Krunchly?</h2>
+ <p class="lead">Osm palet vedle sebe. Na nic jiného teď nemyslete, jen na barvy.</p>
+ <div class="pgrid2">${PAL.map((p,i)=>{const v=cur3(m5(S,'pal5',p.id));return `<div class="pc"><div class="sq" role="img" aria-label="Paleta ${esc(p.n)}: ${p.c.join(', ')}">${p.c.map(h=>`<span style="background:${h}" title="${h}"></span>`).join('')}</div><div class="cap"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="nm">${esc(p.n)}</span></div>${scale3('pal5',p.id,v,'paleta '+p.n)}</div>`}).join('')}</div>`}
+function vType(){return `
+ <p class="lab">Písmo</p><h2>Jak má Krunchly psát?</h2>
+ <p class="lead">Osm dvojic písma: nahoře nadpis, pod ním text. Hodnoťte, jak písmo působí, ne slova.</p>
+ <div class="tgrid">${TYP.map((t,i)=>{const v=cur3(m5(S,'typ5',t.id));return `<div class="pc"><div class="tspec"><div class="h" style="${t.h}">krunchly</div><div><div class="t" style="${t.b}">${esc(TYP_LINE)}</div><div class="m" style="margin-top:8px">${esc(t.fn)}</div></div></div><div class="cap"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="nm">${esc(t.n)}</span></div>${scale3('typ5',t.id,v,'písmo '+t.n)}</div>`}).join('')}</div>`}
+function boxSets(st){st=st||{};const pick=v=>BOXES.filter(b=>b&&bxv(st,b.id)===v);return {love:pick('love'),like:pick('like'),dislike:pick('dislike'),hate:pick('hate'),idk:pick('idk')}}
+function portrait(){
+ const nm=id=>(D.find(d=>d.id===id)||{}).n;
+ const favD=D.find(d=>d.id===favOf(S));
+ const groups=R5.slice(0,4).map(([v,l])=>[l,D.filter(d=>rate5(dir(d.id))===v).map(d=>d.n)]).filter(g=>g[1].length);
+ const mix=REMIX.filter(([k])=>S.remix[k]&&S.remix[k]!=='x').map(([k,l])=>`${l.toLowerCase()} z ${nm(S.remix[k])}`);
+ const sc=SCALES.filter(([k])=>typeof S.scales[k]==='number').map(([k,a,b])=>{const v=S.scales[k];return v<3?a:v>3?b:'napůl ('+a.toLowerCase()+' i '+b.toLowerCase()+')'});
+ const out=[];
+ if(favD)out.push(`Kdyby šel dál jen jeden: <b>${esc(favD.n)}</b>.`);
+ groups.forEach(([l,ns])=>out.push(`${l}: ${esc(ns.join(', '))}.`));
+ if(S.rank.length>1)out.push(`Pořadí z dřívější verze dotazníku: ${S.rank.map((id,i)=>(i+1)+'. '+esc(nm(id))).join(', ')}.`);
+ if(mix.length)out.push(`Váš remix: ${esc(mix.join(', '))}.`);
+ if(sc.length)out.push(`Kam má značka jít: ${esc(sc.join('. '))}.`);
+ const bx=boxSets(S);
+ if(bx.love.length)out.push(`Krabice, které se vám hodně líbí: ${bx.love.map(b=>'<b>'+b.id+'</b> '+esc(b.n)).join(', ')}.`);
+ const bl=[['like','líbí'],['dislike','nelíbí'],['hate','hodně nelíbí']].filter(([v])=>bx[v].length).map(([v,l])=>`${l} ${bx[v].length} (${bx[v].map(b=>b.id).join(', ')})`);
+ if(bl.length)out.push(`Další krabice: ${bl.join(', ')}.`);
+ const pl=sets5(S,PAL,'pal5'),ty=sets5(S,TYP,'typ5');
+ if(pl.love.length||pl.like.length)out.push(`Barvy, které berete: ${esc([...pl.love.map(x=>x.n+' (hodně)'),...pl.like.map(x=>x.n)].join(', '))}.`);
+ if(pl.hate.length||pl.dislike.length)out.push(`Barvy, které ne: ${esc([...pl.hate,...pl.dislike].map(x=>x.n).join(', '))}.`);
+ if(ty.love.length||ty.like.length)out.push(`Písmo, které berete: ${esc([...ty.love.map(x=>x.n+' (hodně)'),...ty.like.map(x=>x.n)].join(', '))}.`);
+ if(ty.hate.length||ty.dislike.length)out.push(`Písmo, které ne: ${esc([...ty.hate,...ty.dislike].map(x=>x.n).join(', '))}.`);
+ const ws=S.words.filter(Boolean);if(ws.length)out.push(`Vaše slova na začátku: ${esc(ws.join(', '))}.`);
+ // gentle contradictions, max two
+ const flags=[];
+ if(S.scales.navaz<=2&&favD&&['galerie','cukrarna','stitky'].includes(favD.id))flags.push(`Chcete navázat na dnešní Krunchly, ale nejvíc vás táhne směr, který je od něj nejdál.`);
+ if(S.scales.chut>=4&&favD&&['cukrarna','nocni'].includes(favD.id))flags.push(`Chcete bílkoviny a čísla napřed, ale vybrali jste směr postavený na chuti.`);
+ return {out,flags:flags.slice(0,2)};
+}
+function vEnd(){const p=portrait();return `
+ <p class="lab">Zrcadlo</p><h2>Takhle to čteme z vašich odpovědí</h2>
+ <div class="mirror">${p.out.length?p.out.map(x=>`<p>${x}</p>`).join(''):'<p>Zatím nic vyplněného. Klidně se vraťte.</p>'}
+ ${p.flags.map(f=>`<p class="note">${f}</p>`).join('')}</div>
+ <p class="lead" style="margin-top:22px">Sedí to? Když ne, vraťte se a upravte. Odpovědi uvidí jen Kuba.</p>
+ <div id="sendinfo"></div>
+ <p><button type="button" class="chip" id="copy">Zkopírovat odpovědi jako text</button></p>
+ <div id="results"></div>`}
+
+/* ---------- bindings ---------- */
+function bind(){
+ const k=STEPS[step], q=s=>app.querySelector(s), qa=s=>app.querySelectorAll(s);
+ const inp=(id,fn)=>{const el=q('#'+id);if(el)el.addEventListener('input',()=>{fn(el.value);persist()})};
+ inp('nm',v=>S.name=v);inp('rl',v=>S.role=v);inp('br',v=>S.broken=v);inp('fr',v=>S.free=v);
+ [0,1,2].forEach(i=>inp('w'+i,v=>S.words[i]=v));
+ // direction rating: update in place so the images do not reload; clicking the active one clears it
+ qa('[data-r5]').forEach(b=>b.onclick=()=>{const id=b.dataset.r5,v=b.dataset.v,a=dir(id);
+  a.r5=rate5(a)===v?'-':v;persist();const cur=rate5(a);
+  qa(`[data-r5="${id}"]`).forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===cur))});
+ qa('[data-fav]').forEach(b=>b.onclick=()=>{const id=b.dataset.fav;S.fav=favOf(S)===id?'':id;persist();
+  qa('[data-fav]').forEach(c=>{const on=c.dataset.fav===S.fav;c.setAttribute('aria-pressed',on);const bd=c.querySelector('.badge');
+   if(on&&!bd)c.querySelector('img').insertAdjacentHTML('afterend','<span class="badge">★</span>');if(!on&&bd)bd.remove()})});
+ qa('[data-zoom]').forEach(b=>b.onclick=()=>openLb(b.dataset.zoom));
+ qa('[data-mx]').forEach(b=>b.onclick=()=>{const kk=b.dataset.mx,v=b.dataset.v;S.remix[kk]=S.remix[kk]===v?undefined:v;persist();render(true)});
+ qa('[data-sc]').forEach(b=>b.onclick=()=>{const kk=b.dataset.sc,v=b.dataset.v==='x'?'x':+b.dataset.v;S.scales[kk]=S.scales[kk]===v?undefined:v;persist();render(true)});
+ qa('[data-lr]').forEach(b=>b.onclick=()=>{const kk=b.dataset.l,v=b.dataset.lr;
+  if(v==='top')Object.keys(S.lines).forEach(x=>{if(S.lines[x]==='top')S.lines[x]='yes'});
+  S.lines[kk]=S.lines[kk]===v?'':v;persist();render(true)});
+ // box ratings: no cap, clicking the active one clears it; update in place so images do not reload
+ qa('[data-b5]').forEach(b=>b.onclick=()=>{const id=b.dataset.b5,v=b.dataset.v,m=bx5();
+  m[id]=bxv(S,id)===v?'-':v;persist();const cur=bxv(S,id);
+  const t=app.querySelector(`.bx[data-box="${id}"]`);if(t){t.dataset.v=cur;t.querySelectorAll('[data-b5]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===cur))}});
+ qa('[data-s3]').forEach(b=>b.onclick=()=>{const f=b.dataset.s3,id=b.dataset.id,v=b.dataset.v;
+  if(f==='lines'){if(!S.lines)S.lines={};if(v==='top')Object.keys(S.lines).forEach(x=>{if(S.lines[x]==='top'&&x!==id)S.lines[x]='yes'});
+   S.lines[id]=S.lines[id]===v?'':v;persist();render(true);return}
+  const m=map5(f);m[id]=cur3(m5(S,f,id))===v?'-':v;persist();const cur=cur3(m5(S,f,id));
+  qa(`[data-s3="${f}"][data-id="${id}"]`).forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===cur))});
+ qa('[data-open]').forEach(b=>b.onclick=()=>{const k=STEPS[step],list=k.startsWith('el:')?EL_STEPS[+k.slice(3)]:BOX_STEPS[+k.slice(4)];
+  openBox(list,list.findIndex(x=>x.id===b.dataset.open))});
+ [['p5','pal5'],['t5','typ5']].forEach(([at,f])=>qa(`[data-${at}]`).forEach(b=>b.onclick=()=>{const id=b.dataset[at],v=b.dataset.v,m=map5(f);
+  m[id]=m5(S,f,id)===v?'-':v;persist();const cur=m5(S,f,id);qa(`[data-${at}="${id}"]`).forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===cur))}));
+ const cp=q('#copy');if(cp)cp.onclick=()=>{const t=summaryText();
+  navigator.clipboard.writeText(t).then(()=>flash('Zkopírováno')).catch(()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.minHeight='200px';cp.after(ta);ta.select();flash('Označeno, zkopírujte ručně')})};
+ if(k==='end'){const si=q('#sendinfo');
+  si.innerHTML=S.status==='sent'?'<p class="note">Odesláno. Díky! Můžete ještě upravovat, uloží se to.</p>':(db&&me?'':'<p class="note">Tady se odpovědi ukládají jen v tomto prohlížeči. Po vyplnění prosím zkopírujte odpovědi tlačítkem níže a pošlete je Kubovi.</p>');
+  if(isOwner)loadResults();}
+}
+function summaryText(){const nm=id=>(D.find(d=>d.id===id)||{}).n||id;const r=v=>({top:'★',yes:'✓',no:'✕',idk:'nevím'}[v]||'-');
+ return [`Krunchly dotazník V1: ${S.name||'(bez jména)'}, ${S.role||''}`,`Slova: ${S.words.filter(Boolean).join(' | ')}`,`Nesedí dnes: ${S.broken}`,
+ ...D.map(d=>{const a=dir(d.id);return `${d.n}: ${lab5(rate5(a))||'-'}${a.r?' (dřívější hodnocení '+r(a.r)+')':''}${a.note?' · '+a.note:''}`}),
+ `Kdyby šel dál jen jeden: ${favOf(S)?nm(favOf(S)):'-'}`,`Pořadí z dřívější verze: ${S.rank.map(nm).join(' > ')||'-'}`,`Remix: ${REMIX.map(([k,l])=>l+'='+(S.remix[k]?(S.remix[k]==='x'?'nevím':nm(S.remix[k])):'-')).join(', ')}`,
+ `Škály (1 = levá strana, 5 = pravá): ${SCALES.map(([k,a,b])=>a+' / '+b+': '+(S.scales[k]??'-')).join('; ')}`,
+ ...S5.map(([v,g,t])=>`Palety ${g} ${t}: ${sets5(S,PAL,'pal5')[v].map(x=>x.n).join(', ')||'-'}`),
+ `Věty: ${LINES.map(([k,t])=>t+' '+r(S.lines[k])).join(' | ')}`,
+ ...S5.map(([v,g,t])=>`Písmo ${g} ${t}: ${sets5(S,TYP,'typ5')[v].map(x=>x.n+' ['+x.fn+']').join(', ')||'-'}`),`Cokoli dalšího: ${S.free}`,
+ ...(()=>{const bx=boxSets(S),l=a=>a.length?a.map(b=>b.id+' '+b.n).join(', '):'-';return S5.map(([v,g,t])=>`Krabice ${g} ${t}: ${l(bx[v])}`)})()].join('\n')}
+// owner view: boxes ranked by stars, then likes, across all answers
+function boxTally(rows){const W={love:2,like:1,dislike:-1,hate:-2};const t=BOXES.filter(Boolean).map(b=>{const c={love:0,like:0,dislike:0,hate:0};rows.forEach(s=>{const v=bxv(s,b.id);if(c[v]!==undefined)c[v]++});return {b,...c,sc:Object.keys(W).reduce((a,k)=>a+W[k]*c[k],0)}}).filter(x=>x.love||x.like||x.dislike||x.hate).sort((x,y)=>y.sc-x.sc||y.love-x.love);
+ if(!t.length)return '';return `<p class="small" style="margin-top:14px"><b>Krabice napříč odpověďmi</b> (♥ / + / − / ×): ${t.map(x=>esc(x.b.id+' '+x.b.n+' '+x.love+'/'+x.like+'/'+x.dislike+'/'+x.hate)).join(' · ')}</p>`}
+function tally5(rows,list,f,label,nm){const W={love:2,like:1,dislike:-1,hate:-2};const t=list.map(x=>{const c={love:0,like:0,dislike:0,hate:0};rows.forEach(s=>{const v=m5(s,f,x.id);if(c[v]!==undefined)c[v]++});return {x,...c,sc:Object.keys(W).reduce((a,k)=>a+W[k]*c[k],0)}}).filter(y=>y.love||y.like||y.dislike||y.hate).sort((a,b)=>b.sc-a.sc||b.love-a.love);
+ if(!t.length)return '';return `<p class="small" style="margin-top:10px"><b>${label} napříč odpověďmi</b> (♥ / + / − / ×): ${t.map(y=>esc(nm(y.x)+' '+y.love+'/'+y.like+'/'+y.dislike+'/'+y.hate)).join(' · ')}</p>`}
+async function loadResults(){const box=app.querySelector('#results');if(!box||!db)return;
+ try{const snap=await db.collection('odpovedi').get();const rows=(snap.docs||snap).map(x=>x.data?x.data():x).filter(Boolean);
+  const nm=id=>(D.find(d=>d.id===id)||{}).n||'-';const r=v=>({top:'★',yes:'✓',no:'✕'}[v]||'·');
+  box.innerHTML=`<h2 style="margin-top:34px">Výsledky vedle sebe</h2><p class="small">Vidíš jen ty jako vlastník. ${rows.length} odpovědí.</p><div class="res" style="overflow-x:auto"><table><thead><tr><th>Kdo</th>${D.map(d=>`<th>${esc(d.n)}</th>`).join('')}<th>Jeden</th><th>Pořadí (dřív)</th><th>Remix</th><th>Škály (1 až 5)</th><th>Věty</th><th>Palety</th><th>Písmo</th><th>Krabice a prvky</th></tr></thead><tbody>${rows.map(s=>`<tr><td><b>${esc(s.name||'?')}</b><br><span class="small">${esc(s.role||'')} · ${s.status==='sent'?'odesláno':'rozpracováno'}</span></td>${D.map(d=>{const a=(s.dirs||{})[d.id]||{};return `<td>${esc(lab5(rate5(a))||'·')}${a.r?'<br><span class="small">dřív '+r(a.r)+'</span>':''}${a.note?'<br><span class="small">'+esc(a.note)+'</span>':''}</td>`}).join('')}<td>${esc(nm(favOf(s)))}</td><td>${esc((s.rank||[]).map(nm).join(' > '))}</td><td>${esc(REMIX.map(([k,l])=>s.remix&&s.remix[k]&&s.remix[k]!=='x'?l+': '+nm(s.remix[k]):'').filter(Boolean).join(', '))}</td><td>${esc(SCALES.map(([k,a,b])=>a.split(',')[0]+'/'+b.split(',')[0]+': '+((s.scales||{})[k]??'-')).join('; '))}</td><td>${esc(LINES.map(([k,t])=>t+' '+r((s.lines||{})[k])).join(' | '))}</td>${[[PAL,'pal5',x=>x.n+' ('+x.src+')'],[TYP,'typ5',x=>x.n+' ('+x.src+')']].map(([L,f,nm])=>{const o=sets5(s,L,f);return '<td>'+S5.slice(0,4).map(([v,g])=>esc(g+' '+(o[v].map(nm).join(', ')||'-'))).join('<br>')+'</td>'}).join('')}<td>${(()=>{const bx=boxSets(s),l=a=>a.map(x=>x.id).join(', ')||'-';return S5.slice(0,4).map(([v,g])=>esc(g+' '+l(bx[v]))).join('<br>')})()}</td></tr>`).join('')}</tbody></table></div>${boxTally(rows)}${tally5(rows,PAL,'pal5','Palety',x=>x.n+' ('+x.src+')')}${tally5(rows,TYP,'typ5','Písmo',x=>x.n+' ('+x.src+')')}`;
+ }catch(e){box.innerHTML='<p class="small">Výsledky se nepodařilo načíst.</p>'}}
+
+document.getElementById('back').onclick=()=>{if(step>0){step--;render()}};
+document.getElementById('next').onclick=()=>{if(STEPS[step]==='end'){if(db&&me){S.status='sent';persist();saveRemote();render(true)}else{const t=summaryText();navigator.clipboard.writeText(t).then(()=>flash('Odpovědi zkopírované, pošlete je prosím Kubovi')).catch(()=>{document.getElementById('copy').click()})}return}step=Math.min(step+1,STEPS.length-1);render()};
+render();
+
+/* ---------- cloud save: Google Apps Script (GitHub Pages build) ----------
+   Same shape as the claude.ai db the page was written for: collection('odpovedi').doc(me).set(S) posts S,
+   collection('odpovedi').get() reads every row (only with the results key in the URL). */
+const SUBMIT_URL='https://script.google.com/macros/s/AKfycbyN9D82q0jdo4FmlUQ6fgxNXiR1k6Vg7EarbqYxfOnSHscXzS6Np09JYpkWtibQ82VjgA/exec';
+(()=>{try{
+ if(!SUBMIT_URL||SUBMIT_URL.indexOf('__')===0)return;
+ const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',IDK='krunchly-dotaznik-id';
+ let id='';try{id=localStorage.getItem(IDK)||''}catch(e){}
+ if(!/^[A-Z0-9]{5}$/.test(id)){id=Array.from({length:5},()=>A[Math.floor(Math.random()*A.length)]).join('');try{localStorage.setItem(IDK,id)}catch(e){}}
+ const key=(location.hash.match(/vysledky=([^&]+)/)||[])[1]||'';
+ db={collection:()=>({
+   doc:()=>({set:o=>fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(Object.assign({},o,{id,step,v:'krunchly-gh-1'})),keepalive:true}),get:async()=>null}),
+   get:async()=>{const r=await fetch(SUBMIT_URL+'?key='+encodeURIComponent(key));const d=await r.json();return (d.rows||[])}})};
+ me=id;isOwner=!!key;if(isOwner)step=STEPS.indexOf('end');
+ render();
+}catch(e){}})();
+</script>
