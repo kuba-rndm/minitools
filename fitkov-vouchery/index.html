@@ -631,7 +631,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     ['rozsvitis', 'Kolik tréninků rozsvítíš?'], ['vsech30', 'Rozsviť všech 30.'], ['policko', 'Za každý trénink jedno políčko'],
     ['misto', 'Silné místo, kde se nikdo necítí nepatřičně']
   ];
-  var YN = [['ano', 'Ano'], ['ne', 'Ne'], ['idk', 'Nevím']];
+  var YN = [['ano', 'Ano'], ['idk', 'Možná'], ['ne', 'Ne']];
   var FOTO = [
     ['iron', 'Ironbow', 'fialová až žlutá', I('f-iron'), [I('f-iron')], 1, true],
     ['oranz', 'Oranžová mono', 'jedna barva', I('f-oranz'), [I('f-oranz')], 1, true],
@@ -653,8 +653,8 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     { id: 'format', eb: 'Začněme něčím aktuálním: vouchery', title: 'Který formát je lepší?', sub: 'Dárkový poukaz do černé obálky. Vyberte formát, který byste dali do ruky vy.' },
     { id: 'g1', eb: 'Začněme něčím aktuálním: vouchery', title: 'Které poukazy se vám líbí?', sub: 'Texty a údaje na poukazech jsou zatím ilustrativní.' },
     { id: 'g2', eb: 'Vouchery: druhý formát', title: 'A teď druhý formát', sub: 'Stejně jako předtím: tři, které se líbí, z nich nejlepší, a jeden nejhorší.' },
-    { id: 'prvky', title: 'Které prvky chcete dál?', sub: 'Osm prvků z poukazů. U každého: ano, ne, nebo nevím. Na velkém náhledu uvidíte, kde je prvek použitý.' },
-    { id: 'slova', title: 'Která slova na poukaz?', sub: 'Obraty z návrhů. U každého: použít ano, ne, nebo nevím.' },
+    { id: 'prvky', title: 'Které prvky chcete dál?', sub: 'Osm prvků z poukazů. U každého: ano, možná, nebo ne. Klidně nehodnoťte všechno, nejvíc nám pomůžou silné názory.' },
+    { id: 'slova', title: 'Která slova na poukaz?', sub: 'Obraty z návrhů. U každého: ano, možná, nebo ne. Klidně nehodnoťte všechno, nejvíc nám pomůžou silné názory.' },
     { id: 'fotka', title: 'Jaká fotka?', sub: 'Jedna nejlepší. Co nejde vůbec, označte ✕ (kolik chcete).' },
     { id: 'svetlo', title: 'Světlá, nebo tmavá?', sub: 'Kam má poukaz celkově táhnout? Klepněte na bod na škále.' },
     { id: 'barvy', title: 'Kolik barev?', sub: 'Jedna volba. Klidně připište, proč.' },
@@ -765,7 +765,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
   function idkBtn(on, key) { return '<button type="button" class="idk" data-idk="' + key + '" aria-pressed="' + !!on + '">Nevím / nemám názor</button>'; }
   function noteBox(id) { var v = S.notes[id] || ''; return '<details class="note"' + (v ? ' open' : '') + '><summary>Přidat poznámku (nepovinné)</summary><textarea id="note" maxlength="400" placeholder="Co vás napadlo, co se vám líbí nebo vadí">' + esc(v) + '</textarea></details>'; }
   function actsBar(vals, cur, k, name) { return '<div class="acts" role="group" aria-label="' + esc(name) + '">' + vals.map(function (v) { return '<button type="button" class="a-' + v[0] + '" data-k="' + k + '" data-val="' + v[0] + '" aria-pressed="' + (cur === v[0]) + '" aria-label="' + esc(v[2] || v[1]) + ': ' + esc(name) + '" title="' + esc(v[2] || v[1]) + '">' + v[1] + '</button>'; }).join('') + '</div>'; }
-  var MK = { like: '✓', best: '★', no: '✕', ano: '✓', ne: '✕', idk: '?' };
+  var MK = { like: '✓', best: '★', no: '✕', ano: '✓', ne: '✕', idk: '~' };
 
   function body(st) {
     var a = S.a, h = '';
@@ -791,7 +791,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     if (st.id === 'prvky') {
       h += '<div class="s-prvky"><div class="tg">' + PRVKY.map(function (p, i) {
         var s = a.prvky[p[0]] || '';
-        return '<div class="tile ' + s + '">' + (s ? '<span class="mark ' + (s === 'ne' ? 'no' : s === 'idk' ? 'no' : '') + '">' + MK[s] + '</span>' : '') + '<button type="button" class="im" data-lb="prvky" data-i="' + i + '" aria-label="Zvětšit: ' + esc(p[1]) + '"><img src="' + I('e-' + p[0]) + '" alt="' + esc(p[1]) + '"></button>' +
+        return '<div class="tile ' + s + '">' + (s ? '<span class="mark ' + (s === 'ne' ? 'no' : '') + '">' + MK[s] + '</span>' : '') + '<button type="button" class="im" data-lb="prvky" data-i="' + i + '" aria-label="Zvětšit: ' + esc(p[1]) + '"><img src="' + I('e-' + p[0]) + '" alt="' + esc(p[1]) + '"></button>' +
           '<div class="cap two"><span class="t">' + esc(p[1]) + '</span></div>' + actsBar(YN, s, p[0], p[1]) + '</div>';
       }).join('') + '</div></div>';
     }
@@ -867,7 +867,7 @@ h2 { font-size: clamp(28px, 3.2vw, 42px); }
     var st = STEPS[S.step], locked = S.status === 'sent', enter = ENTER ? ' enter' : ''; ENTER = false;
     var h = '<div class="top"><span class="brandrow"><span class="brand">FITKOV</span><span class="eyebrow">dárkové poukazy</span></span>' + (S.id ? '<span class="who">' + esc(S.name) + ' · kód ' + esc(S.id) + ' · <span id="saved" class="saved">' + esc(S.saving) + '</span></span>' : '') + '</div>';
     if (st.id === 'start') {
-      h += '<div class="step start' + enter + '"><h1>Poukazy: co dál?</h1><div class="startgrid"><div class="intro"><p class="sub">Zhruba 5 minut. Vybíráte z hotových návrhů dárkových poukazů a říkáte, které prvky, slova a barvy chcete dál. Nic není povinné: kde nemáte názor, klepněte na Nevím. Odpovědi se ukládají samy.</p>' +
+      h += '<div class="step start' + enter + '"><h1>Poukazy: co dál?</h1><div class="startgrid"><div class="intro"><p class="sub">Zhruba 5 minut. Vybíráte z hotových návrhů dárkových poukazů a říkáte, které prvky, slova a barvy chcete dál. Nic není povinné. Hodnoťte hlavně tam, kde máte jasný názor: silné ano a silné ne nám pomůžou nejvíc. Kde názor nemáte, klepněte na Nevím, nebo krok přeskočte. Odpovědi se ukládají samy.</p>' +
         '<p class="sub">Nehodnotíte hotovou věc, ukazujete nám směr. Vyplňuje každý sám, odpovědi ostatních neuvidíte.</p></div><div class="startform">' +
         '<div class="big"><div class="field"><label for="nm">Jak vám máme říkat? Jméno nebo přezdívka.</label><input type="text" id="nm" maxlength="40" value="' + esc(S.name) + '"></div>' +
         '<div class="field"><label>Kdo jste?</label><div class="radio" style="--min:120px">' + ROLE.map(function (o) { return '<button type="button" data-role="' + o[0] + '" aria-pressed="' + (S.role === o[0]) + '"><b>' + o[1] + '</b></button>'; }).join('') + '</div></div>' +
