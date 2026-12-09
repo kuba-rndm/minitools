@@ -119,12 +119,12 @@ footer{font:13px var(--m);color:var(--muted);margin-top:36px}
 </style>
 
 <div class="wrap">
-<div class="eyebrow">Protech Solar · pracovní návrh v2 · 9. 12. 2026</div>
+<div class="eyebrow">Protech Solar · pracovní návrh v3 · 9. 12. 2026</div>
 <h1>Cesta zakázky: obchodní proces a napojení</h1>
 <p class="sub">FVE na rodinný dům od poptávky po předání. Jádro je první specifikace a obchodní nabídka. Kroky jsou očíslované. Klikni na krok, přečti si ho a napiš k němu komentář. Nic z toho ještě není schválené.</p>
-<p class="note"><b>Co je nového ve v2:</b> zapracované komentáře ze 7. 12. Případ vzniká až po vyhodnocení leadu (vzdálenost, obsah, technologie), hned voláme, jestli je poptávka aktuální, výkon a panel se volí před rozmístěním, místo katalogu sestav univerzální balíčky a zaměření se často domlouvá už po prvním hovoru. Změněné kroky ukáže vrstva „Změny ve v2“. Čísla kroků se posunula o jeden (nový krok Výkon a panel), komentáře zůstaly u svých kroků.</p>
+<p class="note"><b>Nové ve v3 (ze schůzky 9. 12.):</b> kritéria leadu (rodinný dům zhruba do hodiny cesty, bez zákazníků s vlastními komponenty), odpověď do 24 hodin, co se děje na zaměření, odbočka renovační pas a bezúročný úvěr, dnešní stav nabídky a follow-upu, péče po předání a nové sekce Typy zákazníků a Firmy. <b>Ve v2:</b> zapracované komentáře ze 7. 12. Případ vzniká až po vyhodnocení leadu (vzdálenost, obsah, technologie), hned voláme, jestli je poptávka aktuální, výkon a panel se volí před rozmístěním, místo katalogu sestav univerzální balíčky a zaměření se často domlouvá už po prvním hovoru. Změněné kroky ukáže vrstva „Změny od v1“. Čísla kroků se posunula o jeden (nový krok Výkon a panel), komentáře zůstaly u svých kroků.</p>
 <h2 style="margin-top:22px">Osa</h2>
-<p>Celá cesta na jeden pohled. Klikni na fázi a mapa pod ní ukáže její kroky. Žlutý proužek vlevo znamená změnu ve v2.</p>
+<p>Celá cesta na jeden pohled. Klikni na fázi a mapa pod ní ukáže její kroky. Žlutý proužek vlevo znamená změnu od v1.</p>
 <div class="scroll osa-s"><div class="osa" id="osa"></div></div>
 <h2>Mapa</h2>
 <p class="note"><b>Dnes funguje základ:</b> údaje z poptávky, plánek střechy, výkresy, prezentace a její kontrola. Vyzkoušené na zakázkách na jednom účtu, u kolegy ještě ne. Cena, sestava, Raynet, Drive a hlídání obchodu zatím nefungují. Montážní karta funguje, ale teď je navíc.</p>
@@ -145,6 +145,22 @@ footer{font:13px var(--m);color:var(--muted);margin-top:36px}
 <h2>Osm cyklů v procesu</h2>
 <p>Tady se bude točit nejvíc času. U každého cyklu je potřeba vědět, kdo ho ukončí.</p>
 <ul class="cyc" id="cycles"></ul>
+
+<h2>Typy zákazníků (rodinné domy)</h2>
+<p>Ze schůzky 9. 12. Za pět let se povědomí hodně posunulo: zhruba každá třetí domácnost ví, že existuje střídač, baterie a panely (odhad z bubliny Protechu).</p>
+<div class="opts">
+ <article><h3>Připravený <span>edukovaný</span></h3><p>Má složku s plány domu, načteno, chce detail a podklady. Víc času na zaměření, technické odpovědi.</p></article>
+ <article><h3>Kutil <span>stavěl nebo rekonstruoval sám</span></h3><p>Řeší statiku, zatékání, jističe a rozvaděč, zná svou elektroinstalaci. Chce slyšet, jak se střecha nepoškodí.</p></article>
+ <article><h3>Laik <span>„co to pro mě udělá a kolik to stojí“</span></h3><p>Málo podkladů, zaměření je zároveň poradenství. I jemu vadí, když mu někdo vrtá do střechy: jistota a důvěra.</p></article>
+</div>
+
+<h2>Firmy: kde se cesta liší</h2>
+<div class="opts">
+ <article><h3>Kdo rozhoduje</h3><p>Technik firmy (rozumí hodně) nebo majitel (ekonomika, dotace). Víc dní na místě, náklady na dopravu a hotel.</p></article>
+ <article><h3>Dotace v oknech</h3><p>Dotace běží jen v časových oknech. Argument: připravit výkon a smlouvu o připojení k distribuci dopředu, levně, ať se dá odbavit, až se okno otevře. Se schválenou dotací je proces jednodušší (daný rozpočet).</p></article>
+ <article><h3>Výkon a technika</h3><p>Stavební povolení od 100 kW, firmy proto často drží výkon pod tím (nebo 50 kW a míň). Baterie: u rodinných domů skoro vždy, u firem méně (spotřeba přes den). Plochá střecha: jeřáb, logistika, ale 200 panelů trvá podobně jako 20 na šikmé střeše domu.</p></article>
+ <article><h3>Poradenství a upsell</h3><p>Doporučit větší výkon podle spotřeby, carporty na parkovišti, nabíjení. Otázka: potřebují podrobný rozpočet v tabulce a jednu stránku pro šéfa?</p></article>
+</div>
 
 <h2>Jak to postavit</h2>
 <p>Mapa je stejná pro všechny tři cesty. Liší se tím, kde proces běží.</p>
@@ -218,9 +234,9 @@ var N={
 popt:[0,0,'',['Poptávka: web,','server, doporučení'],[1],{who:'zákazník',now:'Zdroje potvrzené 7. 12.: web, poptávkový server, doporučení.'}],
 zal:[2,0,'gap',['Zapíše lead;','případ až po ano'],[1],{who:'automatika, obchod zkontroluje',i:'nová zpráva nebo formulář',o:'zapsaný lead; po kladném vyhodnocení obchodní případ, složka ze šablony a indikativní cenová nabídka',now:'Dnes ručně. Ve v2 vzniká obchodní případ až po kladném vyhodnocení (komentář 7. 12.).',ask:'Indikativní nabídka hned po vyhodnocení: z čeho cena? Z balíčků?'}],
 vyt:[2,1,'w',['✓ Vytěží údaje,','vypíše, co chybí'],[1],{who:'AI nástroj',i:'text poptávky a přílohy; znovu po každém nahrání v dotazníku',o:'co víme, co chybí, rozpory',now:'Funguje, když text a přílohy vloží člověk. Samo ze schránky ne.'}],
-d1:[1,2,'dec',['Dobrý lead?','Vzdálenost, obsah'],[0,1],{who:'obchod',g:'Vzdálenost (!), obsah poptávky a technologie. V pilotu FVE na rodinný dům.',no:'SVJ, firma a nabíjení jdou zatím dnešním postupem, nebo slušné odmítnutí.',ask:'Jaká vzdálenost je ještě v pořádku? Které technologie bereme?'}],
+d1:[1,2,'dec',['Dobrý lead?','Vzdálenost, obsah'],[0,1],{who:'obchod s kolegou',g:'Rodinný dům zhruba do hodiny cesty; velká zakázka (třeba nemocnice) kdekoli. Obsah poptávky a technologie. Vyřadit, kdo má komponenty nakoupené sám a chce jen práci (spíš problémy než smysl).',no:'Jiná cesta, nebo slušné odmítnutí.',ask:'Platí hodina cesty jako pravidlo? Cenově citlivé (jinde mají nabídku o 10 tisíc levnější): škrtnout, nebo poslat rychlou nabídku za plnou cenu?'}],
 mimo:[2,2,'',['Jiná cesta, nebo','slušné odmítnutí'],[0],{who:'obchod'}],
-kont:[1,3,'pt',['◐ Hned zavolá:','je to aktuální?'],[1],{who:'obchod',o:'zapsaný hovor a další krok, často rovnou termín osobního zaměření',now:'AI umí připravit tahák a koncept zprávy. Pevný postup a zápis zpět chybí. Nápad ze 7. 12.: hovor nahrávat a přepis rovnou předat AI, která vyplní zápis a dotazník.',ask:'Nahrávání hovorů: čím a jak se souhlasem zákazníka? Do kdy od poptávky voláme?'}],
+kont:[1,3,'pt',['◐ Hned zavolá','(do 24 hodin)'],[1],{who:'obchod',o:'živost poptávky, cenová citlivost, často rovnou termín osobního zaměření; u zákazníka bez představy zároveň poradenství',g:'Do 24 hodin od poptávky. U rodinného domu je poptávka po pár dnech skoro nepoužitelná; u speciálních řešení (nabíjení) jde oslovit i zpětně.',now:'AI umí tahák a koncept zprávy. Pevný postup a zápis zpět chybí. Nápad: hovor nahrávat a přepis předat AI, nebo memo hned po hovoru.',ask:'Nahrávání hovorů: čím a jak se souhlasem zákazníka?'}],
 d2:[2,4,'dec',['Je minimum pro','specifikaci?'],[1],{who:'AI navrhne, obchod potvrdí',g:'L1: požadavek, satelit s měřítkem, Street View. L2: navíc fotky střechy, krytina, spotřeba, jistič.',no:'Cyklus A. Jen se Street View neříkat počet panelů.'}],
 zad:[1,4,'gap',['Vyplní sám, nebo','pošle odkaz'],[1],{who:'obchod',i:'hovor se zákazníkem',o:'dotazník vyplněný při hovoru, nebo odkaz poslaný zákazníkovi; případně domluvený termín zaměření',now:'Koncept žádosti o podklady umí AI. Dotazník zatím není.'}],
 dotaz:[2,4,'gap',['Náš interaktivní','dotazník'],[1],{who:'obchod, zákazník, AI',i:'tři cesty, jdou kombinovat: vyplní obchodník, vyplní zákazník, nebo se jen nahrají libovolné podklady',o:'údaje a soubory na jednom místě; AI z nahraných souborů předvyplní odpovědi a vypíše, co chybí',now:'Postavit. Předlohou je checklist podkladů pro rodinný dům a zaměřovací listy.',ask:'Které otázky jsou povinné a co má zákazník vidět jinak než obchodník?'}],
@@ -230,7 +246,7 @@ vyk:[1,5,'gap',['Výkon a panel:','kWp, skladem'],[2],{who:'obchod, AI doporuč�
 rozm:[2,5,'w',['✓ Rozměry dvěma','nezávislými cestami'],[2],{who:'AI nástroj',i:'katastr, snímky, fotky, výkresy; cílový výkon a rozměr vybraného panelu',now:'Funguje. Snímky z map dodá člověk.'}],
 d3:[2,6,'dec',['Shodují se','do 4 %?'],[2],{who:'AI nástroj',no:'Cyklus B.'}],
 mira:[1,6,'',['Sežene další','míru nebo fotku'],[2],{who:'obchod'}],
-plan:[2,7,'w',['✓ Plánek střechy','a varianty'],[2],{who:'AI nástroj',o:'plánek k potvrzení, seznam K ověření, výkresy',now:'Funguje. Neumí statiku ani návrh hromosvodu; stín vikýře a dva sklony chtějí ruční zásah.'}],
+plan:[2,7,'w',['✓ Plánek střechy','a varianty'],[2],{who:'AI nástroj',o:'plánek k potvrzení, seznam K ověření, výkresy',now:'Dnes u Protechu: rozmístění dělá technik v K2 nebo v PV softwaru z fotek, mapy a půdorysu a pošle ho obchodu na cenu. Nástroj: funguje. Neumí statiku ani návrh hromosvodu; stín vikýře a dva sklony chtějí ruční zásah.'}],
 d4:[1,8,'dec',['Sporná','střecha?'],[2],{who:'obchod',g:'Hromosvod v ploše, stín, statika, nová krytina, zákazník čeká jiný počet panelů.',ask:'Stačí tyhle spouštěče?'}],
 tech:[3,8,'',['Technik','posoudí'],[2],{who:'technik',ask:'Do kdy odpovídá?'}],
 g1:[1,9,'gate',['B1 · Potvrdí','plánek'],[2],{who:'obchod, později vždy technik',g:'Porovnal s fotkou, vybral variantu, prošel K ověření.',no:'Cyklus C.',now:'Potvrzení v plánku funguje.'}],
@@ -245,25 +261,27 @@ deck:[2,14,'w',['✓ Prezentace','nabídky'],[3],{who:'AI nástroj',now:'Funguje
 kontr:[2,15,'w',['✓ B2 · Kontrola','čerstvými agenty'],[3],{who:'AI nástroj',g:'Čísla mají zdroj, nic nevyplněného.',no:'Cyklus D, nejvýš dvě kola.'}],
 g3:[1,16,'gate',['B3 · Projde','nabídku'],[3],{who:'obchod'}],
 jon:[3,16,'gate',['B3 · Schválí','vedení (pilot)'],[3],{who:'vedení',no:'Cyklus E.',ask:'Kdy přestane schvalovat všechno?'}],
-g4:[1,17,'gate',['B4 · Čistá verze,','odeslání'],[3],{who:'obchod',g:'Bez XY, poznámek a cizích dat. Sedí verze a platnost.',now:'Čistou kopii a odeslání dělá člověk.'}],
+g4:[1,17,'gate',['B4 · Čistá verze,','odeslání'],[3],{who:'obchod',g:'Bez XY, poznámek a cizích dat. Sedí verze a platnost.',now:'Dnes: vizualizace + cenová nabídka + podpis v mailu. Čistou kopii a odeslání dělá člověk.'}],
 dost:[0,17,'',['Dostane','nabídku'],[3],{who:'zákazník'}],
-fu:[2,18,'gap',['Hlídá termíny,','píše koncepty'],[4],{who:'automatika, obchod volá a odesílá',g:'Návrh lhůt: za 2 až 3 dny, zhruba za týden.',now:'Nepostaveno.'}],
-d7:[0,19,'dec',['Co udělá','zákazník?'],[4],{who:'zákazník',no:'Chce změnu: cyklus F. Nemlčet: každý případ má další krok, nebo důvod uzavření.'}],
+fu:[2,18,'gap',['Hlídá termíny,','píše koncepty'],[4],{who:'automatika, obchod volá a odesílá',g:'Návrh lhůt: za 2 až 3 dny, zhruba za týden, telefonát za 2 týdny.',now:'Nepostaveno. Dnes: případ se zapíše do Raynetu, ale telefonát po 2 týdnech často nepadne, nic to nehlídá. Jeden z nejdůležitějších úkolů.'}],
+d7:[0,19,'dec',['Co udělá','zákazník?'],[4],{who:'zákazník',now:'Často licitace ceny, výkonu, rozložení panelů nebo velikosti baterie: vzniknou varianty.',no:'Chce změnu: cyklus F. Nemlčet: každý případ má další krok, nebo důvod uzavření.'}],
 konec:[2,19,'gap',['Uzavřít s důvodem,','nebo uspat'],[4],{who:'obchod',o:'důvod ztráty, datum, kdy se vrátit',no:'Uspaný případ se vrací cyklem H.'}],
-zam:[3,20,'gap',['Zaměření','na místě'],[5],{who:'technik, obchod',now:'Termín se často domluví už po prvním hovoru (komentář 7. 12.), tady proběhne samotné zaměření. Zaměřovací listy existují na papíře nebo jako dokument, do nástroje se nenačítají.',ask:'Kdo jezdí? Kdy se zaměřuje před nabídkou a kdy až po ní?'}],
+zam:[3,20,'gap',['Zaměření','na místě'],[5],{who:'technik, obchod',i:'termín se často domluví už při prvním hovoru',o:'vyplněný formulář zaměření a fotky: střecha, zázemí, stav elektroinstalace, připojení z distribuční sítě; příběh zákazníka, co plánuje, financování (úvěr, dotace)',now:'U rodinných domů skoro vždy osobně před podpisem (asi 90 %); bez zaměření jen na osobní doporučení, z fotek. Formulář zaměření je na papíře nebo jako dokument, do nástroje se nenačítá.',ask:'Formulář zaměření dodá Protech (aktuální verze). Kdo jezdí?'}],
+ren:[2,20,'dec',['Renovační pas,','úvěr? (PENB)'],[5],{who:'obchod, kdo dělá renovační pas',i:'průkaz energetické náročnosti budovy (PENB) a podklady ze zaměření',g:'Zákazník dostane bezúročný úvěr (renovační pas).',no:'Bez úvěru často nerealizuje: případ vypadne nebo se uspí.',now:'Nová odbočka (9. 12.), zatím jen u rodinných domů. Kvůli ní musí být podklady ze zaměření úplné.',ask:'Kdo renovační pas dělá a co přesně z PENB potřebujeme?'}],
 d8:[2,21,'dec',['Liší se od','specifikace?'],[5],{who:'AI ukáže rozdíly, technik potvrdí',no:'Cyklus G: nový plánek, cena a znovu brány.'}],
 l3:[2,22,'gap',['Nabídka k podpisu,','znovu přes brány'],[5],{who:'automatika a technik',now:'Šablona k podpisu a smlouvy chybí.'}],
-sml:[0,23,'',['Smlouva','a záloha'],[5],{who:'zákazník, vedení',now:'V návrhu až po zaměření. Starší proces ji má před technickým ověřením.',ask:'Platí nové pořadí? Jak se podepisuje?'}],
+sml:[0,23,'',['Smlouvy','a záloha'],[5],{who:'zákazník, vedení',o:'smlouva o připojení u distribuce, smlouva o dílo, záloha',now:'V návrhu až po zaměření. Starší proces ji má před technickým ověřením.',ask:'Platí nové pořadí? Jak se podepisuje?'}],
 pred:[1,23,'gap',['Předávací list','do realizace'],[6],{who:'obchod',now:'Jen návrh.'}],
-real:[3,24,'',['Realizace, revize,','dokumentace, servis'],[6],{who:'instalace, produkce'}],
+real:[3,24,'',['Realizace, revize,','předání'],[6],{who:'instalace, produkce',now:'Nákup materiálu, termíny etap: střecha, elektroinstalace, revize, předání. U předání hodně administrativy.'}],
 mk:[2,24,'w extra',['✓ Montážní karta','(teď navíc)'],[6],{who:'AI nástroj, technik',now:'Funguje podle návodů K2. Teď není priorita.'}],
+po:[1,25,'gap',['Péče po předání:','3 měsíce, upsell'],[6],{who:'automatika, obchod',now:'Zákazník se nejvíc ozývá do 3 měsíců. Do 1 až 2 let nabídka servisu nebo rozšíření (panely, baterie). Nápady z 9. 12.: automatický mail „je vše v pořádku?“ s tipy (umýt panely po pylu), narozeniny elektrárny, shrnutí sezóny, upozornění na sdílení přetoků. Nic není potřeba pamatovat, systém to připomene i novému obchodníkovi.',ask:'Které zprávy jdou automaticky a kdy volá obchod?'}],
 rep:[2,25,'gap',['Přehled: rychlost,','konverze, ztráty'],[4],{who:'automatika pro vedení',o:'dny do první nabídky, rozpracované případy, co hoří, proč prohráváme',now:'Nepostaveno. Výchozí čísla nikdo nezměřil.'}]
 };
 /* system touchpoints: row:[raynet, drive+tools, pieces] */
 var SYS={0:['Lead; po ano|obchodní případ','Schránka, formulář|Složka ze šablony',[0,1]],1:[null,'Přílohy do složky',[1]],2:['Segment, vlastník,|priorita',null,[0,1]],3:['Aktivita,|další krok','Kalendář',[1]],4:['Fáze: sbíráme|podklady','Odpovědi a|nahrané soubory',[1]],5:[null,'Mapy, katastr, PVGIS',[2]],7:['Odkaz na plánek','Plánek, výkresy',[2]],8:['Úkol technikovi',null,[2]],10:[null,'Katalog sestav',[2]],11:['Fáze: specifikace','Specifikace',[2]],13:[null,'Ceník, koeficienty',[3]],14:[null,'Prezentace',[3]],16:['Schválení,|kdo a kdy',null,[3]],17:['Nabídka, verze,|fáze: odesláno','PDF, e-mail',[3]],18:['Úkoly s termínem','Kalendář',[4]],19:['Prohráno + důvod,|nebo uspáno',null,[4]],20:['Termín zaměření','Zaměřovací list,|fotky',[5]],22:['Nová verze nabídky','PDF k podpisu',[5]],23:['Vyhráno','Smlouva, podpis,|záloha: účetnictví',[5,6]],24:['Projekt, realizace','K2 Base, revize',[6]],25:['Data z fází',null,[4]]};
 Object.keys(SYS).forEach(function(r){[[4,'ry',0,'Raynet'],[5,'dr',1,'Drive a nástroje']].forEach(function(c){var t=SYS[r][c[2]];if(!t)return;
  N[c[1]+r]=[c[0],+r,'sys',t.split('|'),SYS[r][2],{who:c[3],now:'Nenapojeno. V pilotu zapisuje a ukládá člověk.'}]})});
-var V2=['popt','zal','d1','kont','zad','vyk','rozm','sest','d6','dodat','zam'];V2.forEach(function(k){N[k][6]=1});
+var V2=['popt','zal','d1','kont','zad','vyk','rozm','sest','d6','dodat','zam','ren','plan','g4','fu','d7','sml','real','po'];V2.forEach(function(k){N[k][6]=1});
 function pos(id){var n=N[id];return{x:cx(n[0]),y:cy(n[1])}}
 function wOf(id){return N[id][0]>3?LWS[N[id][0]]-14:NW}
 function side(id,s,d){var p=pos(id);d=d||0;
@@ -281,7 +299,7 @@ var E=[
 ['d6','dodat',same('d6','dodat'),'ne'],['d6','cena',sideIn('d6','cena'),'ano'],['dodat','cena',elbow('dodat','cena',30)],['cena','sleva',same('cena','sleva')],['cena','deck',elbow('cena','deck')],
 ['deck','kontr',elbow('deck','kontr')],['kontr','g3',elbow('kontr','g3')],['g3','jon',same('g3','jon'),'pilot'],['g3','g4',elbow('g3','g4'),'v pořádku'],['jon','g4',elbow('jon','g4',40),'schváleno'],
 ['g4','dost',same('g4','dost')],['g4','fu',elbow('g4','fu')],['fu','d7',elbow('fu','d7')],['d7','konec',same('d7','konec'),'ne, ticho'],['d7','zam',elbow('d7','zam'),'vážný zájem'],
-['zam','d8',sideIn('zam','d8')],['d8','l3',elbow('d8','l3'),'ne'],['l3','sml',elbow('l3','sml')],['sml','pred',same('sml','pred')],['pred','real',elbow('pred','real')],['real','mk',same('real','mk')]
+['zam','d8',sideIn('zam','d8')],['zam','ren',same('zam','ren'),'chce úvěr'],['ren','d8',elbow('ren','d8'),'ano'],['d8','l3',elbow('d8','l3'),'ne'],['l3','sml',elbow('l3','sml')],['sml','pred',same('sml','pred')],['pred','real',elbow('pred','real')],['real','mk',same('real','mk')],['real','po',elbow('real','po')]
 ];
 var G1=LX[1]+5, G2=LX[2]+4, G3=LX[3]-4, G4=LX[4]-4;
 var LOOPS=[
@@ -297,7 +315,7 @@ var LOOPS=[
 var VIEWS=[
 {n:'Co dnes funguje',f:function(n){return /(^| )(w|pt)( |$)/.test(n[2])},t:'Dnes funguje základ',h:'Plné žluté kroky fungují, světlé zčásti. Jsou hlavně v první specifikaci a v tvorbě prezentace.',a:'Vyzkoušené na zakázkách na jednom účtu. U kolegy ještě ne.'},
 {n:'Jádro',f:function(n){return n[1]>=5&&n[1]<=17},t:'Jádro: specifikace a obchodní nabídka',h:'Tady začínáme. Nejdřív musí být jasné, co obsahuje první specifikace, kde vzniká cena a kdo schvaluje.',a:'Největší díry: sestavy a ceník.'},
-{n:'Změny ve v2',f:function(n){return n[6]===1},t:'Změny ve v2 (komentáře 7. 12.)',h:'Zvýrazněné kroky jsou upravené nebo nové podle komentářů ze 7. 12.: vyhodnocení leadu, hned zavolat, výkon a panel před rozmístěním, balíčky místo katalogu, termín zaměření už z hovoru.',a:'Otevřené k dospecifikování jsou v každém kroku pod K doladění.'},
+{n:'Změny od v1',f:function(n){return n[6]===1},t:'Změny od v1 (7. a 9. 12.)',h:'Zvýrazněné kroky jsou upravené nebo nové podle komentářů ze 7. 12. a schůzky 9. 12.: vyhodnocení leadu, hovor do 24 hodin, výkon a panel před rozmístěním, balíčky, zaměření, renovační pas, follow-up, péče po předání.',a:'Otevřené k dospecifikování jsou v každém kroku pod K doladění.'},
 {n:'Napojení',f:function(n){return n[2]==='sys'||/(^| )gap( |$)/.test(n[2])},t:'Napojení a automatika',h:'Pravé dva sloupce říkají, co se má kam zapsat a uložit. Raynet drží stav a úkoly, Drive soubory.',a:'Zatím není napojené nic. Co do Raynetu zapisuje automatika sama, je potřeba rozhodnout.'}
 ];
 var PH=[
@@ -308,7 +326,7 @@ var PH=[
 {goal:'Jedna skutečná zakázka od zaměření po smlouvu a předání.',in:'1 zakázka s technikem',done:'Podepsaná smlouva a předávací list, se kterým montáž nemusí volat zpět.',need:'zaměřovací list, šablona k podpisu, smlouva, způsob podpisu',tune:'Co se po zaměření mění a dalo se zjistit dřív?'},
 {goal:'Realizace se připojí na stejná data a vedení vidí přehled.',in:'1 realizace',done:'Přehled ukazuje, co hoří a proč prohráváme.',need:'pravidla plánování, kdo dostává přehled. Montážní karta je teď navíc.',tune:'Co montáži nejčastěji chybí?'}
 ];
-var ORDER=['popt','zal','vyt','d1','mimo','kont','zad','podk','dotaz','d2','vyk','rozm','d3','mira','plan','d4','tech','g1','sest','nacen','spec','d6','dodat','cena','sleva','deck','kontr','g3','jon','g4','dost','fu','d7','konec','zam','d8','l3','sml','pred','real','mk','rep'];
+var ORDER=['popt','zal','vyt','d1','mimo','kont','zad','podk','dotaz','d2','vyk','rozm','d3','mira','plan','d4','tech','g1','sest','nacen','spec','d6','dodat','cena','sleva','deck','kontr','g3','jon','g4','dost','fu','d7','konec','zam','ren','d8','l3','sml','pred','real','mk','po','rep'];
 function num(id){return ORDER.indexOf(id)+1}
 function phaseOf(id){return bandsBefore(N[id][1])}
 var SC=[
@@ -334,6 +352,7 @@ E.forEach(function(e){var g=el('g',{'class':'e'});el('path',{d:d(e[2]),'marker-e
   if(a[1]===b[1]){var dir=b[0]>a[0]?1:-1;if(Math.abs(b[0]-a[0])<40){x=(a[0]+b[0])/2;y=a[1]-13;anc='middle'}else{x=a[0]+dir*6;y=a[1]-6;anc=dir>0?'start':'end'}}else{x=a[0]+7;y=a[1]+14}
   if(e[0]==='jon'){x=cx(3)-8;y=under('jon')-4;anc='end'}
   if(e[0]==='d7'&&e[1]==='zam'){x=cx(1);y=under('d7')-4;anc='middle'}
+  if(e[1]==='ren'){x=(a[0]+b[0])/2;y=a[1]-34;anc='middle'}
   el('text',{x:x,y:y,'text-anchor':anc},g,e[3])}
  edgeEls.push({g:g,a:e[0],b:e[1]})});
 LOOPS.forEach(function(l){var g=el('g',{'class':'e loop'});el('path',{d:d(l[3]),'marker-end':'url(#al)'},g);
@@ -437,12 +456,12 @@ var all_=document.createElement('button');all_.textContent='Všechny komentáře
   navigator.clipboard.writeText(txt).then(function(){m.textContent='Zkopírováno'},function(){m.textContent='Nejde zkopírovat, označ text ručně'})}};
 vbar.appendChild(all_);
 var OSA=[
- [[['Poptávka','web, server, doporučení',''],['✓ AI vytěží údaje','co víme, co chybí','w'],['Dobrý lead?','vzdálenost, obsah, technologie','dec nw'],['◐ Hned zavolat','aktuální? termín zaměření','pt nw'],['Obchodní případ','a indikativní nabídka','gap nw']]],
+ [[['Poptávka','web, server, doporučení',''],['✓ AI vytěží údaje','co víme, co chybí','w'],['Dobrý lead?','do hodiny cesty, bez vlastních komponent','dec nw'],['◐ Hned zavolat','do 24 h, často termín zaměření','pt nw'],['Obchodní případ','a indikativní nabídka','gap nw']]],
  [[['Dotazník a podklady','fotky, snímky z map stačí','gap'],['Výkon a panel','kWp, panel skladem','gap nw'],['✓ Rozměry a plánek','střecha, varianty','w'],['B1 · Potvrdí plánek','sporné: technik','gt'],['Balíček','střídač, baterie','gap nw'],['◐ První specifikace','střecha ano, sestava chybí','pt']]],
  [[['Cena','balíčky, ceník zatím není','gap nw'],['✓ Prezentace','AI nástroj','w'],['✓ B2 · Kontrola','agenti, nejvýš 2 kola','w'],['B3 · Schválení','obchod, v pilotu vedení','gt'],['B4 · Odeslání','čistá verze','gt']]],
- [[['Hlídání termínů','za 2 až 3 dny, za týden','gap'],['Co udělá zákazník?','změna, ticho, zájem','dec']]],
- [[['Zaměření','termín často už z hovoru','gap nw'],['Liší se?','pak nový plánek a cena','dec'],['Smlouva a záloha','po zaměření','']]],
- [[['Předávací list','do realizace','gap'],['Realizace','revize, servis',''],['Přehled pro vedení','rychlost, ztráty','gap']]]
+ [[['Hlídání termínů','dnes nehlídá nikdo, telefonát za 2 týdny','gap nw'],['Co udělá zákazník?','změna, ticho, zájem','dec']]],
+ [[['Zaměření','kafe, příběh, střecha, elektro','gap nw'],['Renovační pas?','bezúročný úvěr, PENB','dec nw'],['Liší se?','pak nový plánek a cena','dec'],['Smlouvy a záloha','připojení, o dílo','nw']]],
+ [[['Předávací list','do realizace','gap'],['Realizace','revize, servis',''],['Péče po předání','3 měsíce, upsell, narozeniny','gap nw'],['Přehled pro vedení','rychlost, ztráty','gap']]]
 ];
 var osa=document.getElementById('osa');
 OSA.forEach(function(c,ix){var b=document.createElement('button');b.className='col';b.setAttribute('aria-label','Fáze '+STAGES[ix][1]+': ukázat v mapě');
