@@ -773,7 +773,18 @@ const SUBMIT_URL='https://script.google.com/macros/s/AKfycbyN9D82q0jdo4FmlUQ6fgx
    doc:()=>({set:o=>fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify(Object.assign({},o,{id,step,v:'krunchly-gh-1'})),keepalive:true}),get:async()=>null}),
    get:async()=>{const r=await fetch(SUBMIT_URL+'?key='+encodeURIComponent(key));const d=await r.json();return (d.rows||[])}})};
- me=id;isOwner=!!key;if(isOwner)step=STEPS.indexOf('end');
+ me=id;isOwner=!!key;if(isOwner){step=STEPS.indexOf('end');db.collection=(f=>()=>Object.assign(f(),{doc:()=>({set:async()=>{},get:async()=>null})}))(db.collection)}
  render();
+ /* autosave (Kuba 15. 12.: "všechny dotazníky ať se ukládají do tabulky, automaticky, a průběžně"):
+    every answer already upserts the row (persist -> queueRemote); also save on each step change,
+    flush a pending save when the tab hides, and resend answers kept in this browser on open and on reconnect. */
+ if(!isOwner){
+  const flush=()=>{if(rt){clearTimeout(rt);rt=null;saveRemote()}};
+  ['next','back'].forEach(b=>{const el=document.getElementById(b);if(el)el.addEventListener('click',()=>{if(S.ts)queueRemote()})});
+  addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+  addEventListener('pagehide',flush);
+  addEventListener('online',()=>{if(S.ts)saveRemote()});
+  if(S.ts)saveRemote();
+ }
 }catch(e){}})();
 </script>
