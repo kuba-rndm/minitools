@@ -814,7 +814,11 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
     each('[data-idk]', function (e) { e.addEventListener('click', function () { var q = e.dataset.idk; if (q === 'pismo') a.pismo = { like: [], idk: !a.pismo.idk }; else a[q] = a[q] === 'idk' ? '' : 'idk'; ch(); }); });
     var vo = document.getElementById('volne'); if (vo) vo.addEventListener('input', function () { a.volne = vo.value; save(); });
     var again = document.getElementById('restart'); if (again) again.addEventListener('click', function () { S.id = null; S.status = 'draft'; S.remote = null; S.step = 0; S.a = blank(); S.notes = {}; lsSet(LS + 'last', ''); render(); });
-    var sd = document.getElementById('send'); if (sd) sd.addEventListener('click', function () { S.status = 'sent'; S.remote = null; save(true); render(); window.scrollTo(0, 0); });
+    var sd = document.getElementById('send'); if (sd) sd.addEventListener('click', function () {
+      S.status = 'sent'; S.remote = null; clearTimeout(timer); save(true); render(); window.scrollTo(0, 0);
+      /* no-cors gives no answer, and one send was lost in testing: repeat it (the backend keeps a sent row as sent) */
+      if (hasRemote()) [2500, 8000].forEach(function (ms) { setTimeout(function () { push(docOf()); }, ms); });
+    });
   }
 
   /* --- results for Kuba: #vysledky=KEY reads the Sheet, counts per question (rows with form 'identita' only).
