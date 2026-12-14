@@ -658,7 +658,11 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
   function docOf() { return { v: VER, form: FORM, name: S.name, role: S.role, rolePos: S.rolePos, id: S.id, step: S.step, a: S.a, notes: S.notes, status: S.status, updatedAt: new Date().toISOString() }; }
   function hasRemote() { return !!SUBMIT_URL && !PREVIEW; }
   var timer = null;
-  function push(d) { return fetch(SUBMIT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), keepalive: true }); }
+  /* Autosave (Kuba 15. 12.: every questionnaire saves to the sheet automatically and continuously). One row per id, updated in place.
+     Posts go one at a time, so an older state can never land after a newer one. */
+  var pushQ = Promise.resolve();
+  function post(d) { return fetch(SUBMIT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), keepalive: true }); }
+  function push(d) { var r = pushQ.then(function () { return post(d); }); pushQ = r.catch(function () {}); return r; }
   function save(now) {
     if (!S.id || PREVIEW) return;
     lsSet(LS + S.id, JSON.stringify(docOf()));
@@ -669,6 +673,15 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
       push(docOf()).then(function () { S.saving = 'Uloženo ✓'; S.remote = true; paintSaved(); afterRemote(); }, function () { S.saving = 'Uloženo v tomto prohlížeči'; S.remote = false; paintSaved(); afterRemote(); });
     };
     if (now) go(); else timer = setTimeout(go, 1200);
+  }
+  /* leaving or hiding the page: send what is pending right away */
+  function flush() { if (timer && S.id && hasRemote()) { clearTimeout(timer); timer = null; post(docOf()); } }
+  window.addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
+  /* on open: every draft kept in this browser is sent once more (answers that never reached the sheet get there now) */
+  function resendLocal() {
+    if (!hasRemote()) return;
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(LS) === 0 && k !== LS + 'last') { var d = JSON.parse(localStorage.getItem(k)); if (d && d.id && d.form === FORM) push(d); } }); } catch (e) {}
   }
   function afterRemote() { if (S.view === 'flow' && S.status === 'sent' && STEPS[S.step].id === 'konec') render(); }
   function paintSaved() { var e = document.getElementById('saved'); if (e) e.textContent = S.saving; }
@@ -772,7 +785,7 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
     }
     if (st.id === 'konec') {
       h += '<div class="field" style="max-width:1000px"><label for="volne">Váš komentář</label><textarea id="volne" maxlength="2000" style="min-height:140px">' + esc(a.volne) + '</textarea></div>';
-      if (S.status !== 'sent') h += '<div class="big" style="max-width:1000px"><p class="sub">Po odeslání už odpovědi nejdou měnit. Ještě se můžete vrátit na kterýkoli krok.</p><div><button type="button" class="btn" id="send">Odeslat odpovědi</button></div></div>';
+      if (S.status !== 'sent') h += '<div class="big" style="max-width:1000px"><p class="sub">Odpovědi už máme, ukládají se průběžně. Tlačítkem jen dáte vědět, že máte hotovo; pak už nejdou měnit.</p><div><button type="button" class="btn" id="send">Hotovo</button></div></div>';
     }
     return h;
   }
@@ -805,7 +818,7 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
     var st = STEPS[S.step], locked = S.status === 'sent', enter = ENTER ? ' enter' : ''; ENTER = false;
     var h = '<div class="top"><span class="brandrow"><span class="brand">fitkov<i>°</i></span><span class="eyebrow">identita · sedm rozhodnutí</span></span>' + (S.id ? '<span class="who">' + esc(S.name) + ' · kód ' + esc(S.id) + ' · <span id="saved" class="saved">' + esc(S.saving) + '</span></span>' : '') + '</div>';
     if (st.id === 'start') {
-      h += '<div class="step start' + enter + '"><h1>Sedm rozhodnutí</h1><div class="startgrid"><div class="intro"><p class="sub">Zhruba 5 až 7 minut. Sedm rozhodnutí podle prezentace: logo, písmo loga, vlastnosti písma, blok, koncept v prostoru, teplotní pruh a navigace. Na konci tři rychlé přehledy experimentů, tam jen reagujete. U každé klepnete na jednu možnost, kde nemáte názor, klepněte na Nevím. Ke každé otázce můžete připsat komentář. Odpovědi se ukládají samy.</p>' +
+      h += '<div class="step start' + enter + '"><h1>Sedm rozhodnutí</h1><div class="startgrid"><div class="intro"><p class="sub">Zhruba 5 až 7 minut. Sedm rozhodnutí podle prezentace: logo, písmo loga, vlastnosti písma, blok, koncept v prostoru, teplotní pruh a navigace. Na konci tři rychlé přehledy experimentů, tam jen reagujete. U každé klepnete na jednu možnost, kde nemáte názor, klepněte na Nevím. Ke každé otázce můžete připsat komentář. Odpovědi se ukládají samy a průběžně, nic nemusíte odesílat.</p>' +
         '<p class="sub">Vyplnit to může každý zvlášť, nebo spolu za jedním počítačem. Když spolu, napište do jména všechny.</p></div><div class="startform">' +
         '<div class="big"><div class="field"><label for="nm">Jak vám máme říkat? Jméno, přezdívka, nebo víc jmen.</label><input type="text" id="nm" maxlength="60" value="' + esc(S.name) + '"></div>' +
         '<div class="field"><label>Kdo jste?</label><div class="radio" style="--min:120px">' + ROLE.map(function (o) { return '<button type="button" data-role="' + o[0] + '" aria-pressed="' + (S.role === o[0]) + '"><b>' + o[1] + '</b></button>'; }).join('') + '</div></div>' +
@@ -895,6 +908,13 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
   }
   window.addEventListener('hashchange', route);
   if (PREVIEW) { S.id = 'NAHLED'; S.name = 'Náhled'; S.step = Math.max(0, Math.min(N, +Q.get('nahled') || 0)); }
+  if (!PREVIEW) {
+    resendLocal();
+    /* the id lives in this browser: an unfinished draft opens where it was left */
+    var last = lsGet(LS + 'last'), ld = null;
+    try { ld = last ? JSON.parse(lsGet(LS + last)) : null; } catch (e) {}
+    if (ld && ld.status !== 'sent' && !/^#vysledky=/.test(location.hash)) { S.id = ld.id; S.name = ld.name; S.role = ld.role || ''; S.rolePos = ld.rolePos || ''; S.step = Math.max(1, Math.min(N, ld.step || 1)); S.a = merge(ld.a); S.notes = ld.notes || {}; S.status = 'draft'; S.saving = 'Uloženo ✓'; }
+  }
   route();
 })();
 </script>
