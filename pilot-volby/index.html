@@ -34,14 +34,24 @@ h1.q{font:700 clamp(24px,2.6vw,34px)/1.05 var(--sg);letter-spacing:-.02em;margin
 .grid{display:grid;gap:12px}
 .g5{grid-template-columns:repeat(5,1fr)}
 .g6{grid-template-columns:repeat(3,1fr)}
-.g2{grid-template-columns:repeat(2,minmax(0,420px))}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.rate{padding:8px 11px 11px;display:grid;gap:4px}
+.rr{display:grid;grid-template-columns:64px repeat(3,1fr);gap:3px;align-items:center;font:500 12px var(--sg)}
+.rr button{border:1px solid var(--line);background:none;min-height:32px;font:700 15px/1 var(--sg)}
+.rr button.m{font:500 12px var(--sg)}
+.rr button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flags{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.flags button{border:1px dashed rgba(25,24,25,.35);background:none;border-radius:14px;padding:4px 9px;font-size:12px;min-height:28px}
+.flags button[aria-pressed=true]{background:#99361f;color:#fff;border:1px solid #99361f}
 .card{background:var(--card);border:2px solid transparent;display:flex;flex-direction:column;position:relative;transition:border-color .15s}
 .card.yes{border-color:var(--ink)}
 .card.no .pic,.card.no .sw,.card.no .apps{filter:grayscale(1);opacity:.4}
 .card.fav{border-color:var(--ink);box-shadow:0 0 0 3px var(--blue)}
 .pic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;cursor:zoom-in;background:#ece9e2}
 .pic.logo{aspect-ratio:682/394;object-fit:contain}
-.pic.tall{aspect-ratio:1/1;object-position:center 30%}
+.pic.bar{aspect-ratio:4/3;object-position:center 40%}
+.pic.taska{aspect-ratio:516/472;object-fit:contain;background:#efe7dc}
 .ct{padding:9px 11px 0;flex:1}
 .ct h3{font:700 18px/1.15 var(--sg)}
 .ct h3 b{display:inline-block;min-width:18px}
@@ -85,8 +95,8 @@ dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw}
 dialog img{display:block;max-width:94vw;max-height:90vh}
 dialog::backdrop{background:rgba(0,0,0,.82)}
 @media(max-width:1180px){.g5{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:900px){.g5,.g6{grid-template-columns:repeat(2,1fr)}.two,.intro{grid-template-columns:1fr}.g2{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.g5,.g6,.g2{grid-template-columns:1fr}main{padding:16px 16px 100px}.hin,.fin{padding-inline:16px}.brand small{display:none}.mosaic{display:none}}
+@media(max-width:900px){#out{max-height:none}.g5,.g6,.g3,.g4{grid-template-columns:repeat(2,1fr)}.two,.intro{grid-template-columns:1fr}}
+@media(max-width:560px){.g5,.g6,.g3,.g4{grid-template-columns:1fr}main{padding:16px 16px 100px}.hin,.fin{padding-inline:16px}.brand small{display:none}.mosaic{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -99,12 +109,12 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 <span class="base">verze 1 · základ, doplníme po prezentaci 17. 12.</span>
 <h1>Vyberte směr. Asi 5 minut.</h1>
 <p class="sub">Všechno tady je z prezentace. U každé možnosti stačí jedno kliknutí a jednu z nich můžete označit jako favorita. Obrázek zvětšíte kliknutím.</p>
-<ol class="steps"><li>Logotyp: jak pojmenovat místa</li><li>Barvy</li><li>Koncept pro Terminal</li><li>Menu u baru</li><li>Mlsná letuška: obal</li><li>Letenka černobíle</li></ol>
+<ol class="steps"><li>Logotyp: jak pojmenovat místa</li><li>Barvy</li><li>Koncept pro Terminal</li><li>Menu u baru</li><li>Taška s sebou</li><li>Letenka černobíle</li></ol>
 <label class="l">Kdo vyplňuje</label>
 <div class="chips" id="who"></div>
 <input type="text" id="name" aria-label="Jméno" placeholder="nebo napište jméno" style="margin-top:8px;max-width:380px">
 </div>
-<div class="mosaic" aria-hidden="true"><img src="img/k1.jpg" alt=""><img src="img/l-d.jpg" alt=""><img src="img/k2.jpg" alt=""><img src="img/letenka.jpg" alt=""><img src="img/k5.jpg" alt=""><img src="img/l-a.jpg" alt=""></div>
+<div class="mosaic" aria-hidden="true"><img src="img/k1.jpg" alt=""><img src="img/t-b2.jpg" alt=""><img src="img/k2.jpg" alt=""><img src="img/letenka.jpg" alt=""><img src="img/k5.jpg" alt=""><img src="img/bar-c.jpg" alt=""></div>
 </div>
 </section>
 
@@ -126,26 +136,26 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 
 <section data-t="koncept">
 <p class="kick">3 / 6 · pilot terminal</p>
-<h1 class="q">Který koncept pro Terminal?</h1>
-<p class="sub">Každý na stejných čtyřech věcech: menu u baru, navigace, výstrč, kelímek s sebou. Velké obrázky jsou AI vizualizace nálady, ne hotový návrh.</p>
-<div class="legend"></div>
+<h1 class="q">Jak hodnotíte jednotlivé koncepty?</h1>
+<p class="sub">Každý zvlášť: nápad, vizuál a potenciál pro Terminal. Ukázané na stejných čtyřech věcech: menu u baru, navigace, výstrč, kelímek. Velké obrázky jsou AI vizualizace nálady.</p>
+<div class="legend" data-mode="rate"></div>
 <div class="grid g5" id="q-koncept"></div>
 </section>
 
 <section data-t="menu">
 <p class="kick">4 / 6 · menu u baru</p>
 <h1 class="q">Kam dvě 65" televize v hliníkovém rámu?</h1>
-<p class="sub">Zakresleno do vaší vizualizace baru. Položky na obrazovkách jsou ilustrační.</p>
+<p class="sub">Tři pozice zakreslené do vaší vizualizace baru. Položky na obrazovkách jsou ilustrační.</p>
 <div class="legend"></div>
-<div class="grid g2" id="q-menu"></div>
+<div class="grid g3" id="q-menu"></div>
 </section>
 
-<section data-t="letuška">
-<p class="kick">5 / 6 · mlsná letuška od pilotu</p>
-<h1 class="q">Jak má vypadat obal a výdej sladkého?</h1>
-<p class="sub">Pět nápadů z jiných oborů než kavárny. Žlutá je zástupná, odstín vezmeme z guidelines letušky.</p>
+<section data-t="taška">
+<p class="kick">5 / 6 · obal s sebou</p>
+<h1 class="q">Jak odlišit místa na tašce s sebou?</h1>
+<p class="sub">Jeden papírový obal pro všechny, místo přidá samolepku, hlášku nebo razítko. Mlsná letuška má všude žlutou (odstín z jejích guidelines). Hlášky a kódy jsou návrh.</p>
 <div class="legend"></div>
-<div class="grid g5" id="q-letuska"></div>
+<div class="grid g4" id="q-taska"></div>
 </section>
 
 <section data-t="letenka">
@@ -206,18 +216,21 @@ const Q={
   ['5','příletová hala pražské kávy','první kafe po příjezdu, u východu mapa kaváren']]},
  menu:{t:'Menu u baru',items:[
   ['a','na stěně nad policemi','za baristou, klidná stěna'],
-  ['b','ze stropu nad koncem baru','blíž pokladně, lidi se nezastaví ve dveřích']]},
- letuska:{t:'Letuška',items:[
-  ['a','palubní vozík','výloha terminalu'],
-  ['b','klenotnictví','štítek v espresso baru'],
-  ['c','letecká pošta','výdej objednávek, průhledně'],
-  ['d','tón v tónu','výrazná žlutá'],
-  ['e','konzervativně','levný pytlík, černé písmo, žlutá samolepka']]}
+  ['b','ze stropu nad pokladnou','blíž pokladně, lidi se nezastaví ve dveřích'],
+  ['c','kolmo k baru','visí ze stropu, čte se z fronty']]},
+ taska:{t:'Taška s sebou',items:[
+  ['a','různé písmo, stejná samolepka','každé místo své písmo, samolepka s letadélkem'],
+  ['b','jedno písmo, samolepka s kódem','PNK, TRM, ESB, MLS na samolepce'],
+  ['b2','jedno písmo a hláška','„s sebou, prosím. musím letět.“ a barevná samolepka'],
+  ['c','jen pilot a razítko místa','logo pilot a barevné razítko s kódem']]}
 };
 const WHERE=['účtenka','menu','štítek','kelímek','věrnostní pas'];
 const WHO=['Karolína','Martin'];
-let S={step:0,who:'',name:'',v:{},fav:{},let:'',where:[],note:''};
+let S={step:0,who:'',name:'',v:{},fav:{},r:{},flag:{},let:'',where:[],note:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+S.r=S.r||{};S.flag=S.flag||{};
+// concept ratings: three criteria on a three-step scale plus quick flags
+const CRIT=[['napad','nápad'],['vizual','vizuál'],['potencial','potenciál']],SC=[['-1','−','slabé'],['0','ok','ok'],['1','+','silné']],FLAGS=['chci něco jiného','ošklivé','nezajímá mě'];
 S.id=S.id||Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');
 const $=id=>document.getElementById(id);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
@@ -227,19 +240,21 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}$('sav
 function zoom(src){const d=$('zoom');d.firstElementChild.src=src;d.showModal()}
 $('zoom').onclick=()=>$('zoom').close();
 const zimg=(src,cls,alt)=>{const i=el('img',cls);i.src='img/'+src+'.jpg';i.alt=alt||'';i.loading='lazy';i.onclick=()=>zoom('img/'+src+'-z.jpg');return i};
-document.querySelectorAll('.legend').forEach(l=>l.innerHTML=V.map(([n,ic])=>`<span>${ic}${n}</span>`).join('')+'<span><b>★</b>favorit, jen jeden</span>');
+document.querySelectorAll('.legend').forEach(l=>l.innerHTML=l.dataset.mode==='rate'?'<span><b>−</b>slabé</span><span><b>ok</b></span><span><b>+</b>silné</span><span>štítek, když něco nesedí</span><span><b>★</b>favorit, jen jeden</span>':V.map(([n,ic])=>`<span>${ic}${n}</span>`).join('')+'<span><b>★</b>favorit, jen jeden</span>');
+function rateBox(k){const w=el('div','rate');w.draw=()=>{w.innerHTML='';const r=S.r[k]=S.r[k]||{};CRIT.forEach(([ck,cn])=>{const row=el('div','rr',`<span>${cn}</span>`);SC.forEach(([v,l,t])=>{const b=el('button',l==='ok'?'m':'',l);b.type='button';b.title=t;b.setAttribute('aria-label',k+' '+cn+': '+t);b.setAttribute('aria-pressed',r[ck]===v);b.onclick=()=>{r[ck]=r[ck]===v?'':v;save();paintAll()};row.append(b)});w.append(row)});
+ const f=el('div','flags');const fl=S.flag[k]=S.flag[k]||[];FLAGS.forEach(t=>{const b=el('button','',t);b.type='button';b.setAttribute('aria-pressed',fl.includes(t));b.onclick=()=>{S.flag[k]=fl.includes(t)?fl.filter(x=>x!==t):[...fl,t];if(S.flag[k].length&&S.fav.koncept===k)S.fav.koncept='';save();paintAll()};f.append(b)});w.append(f)};w.draw();return w}
 const cards={};
 function voteRow(q,k){const w=el('div','vote');w.draw=()=>{w.innerHTML='';V.forEach(([n,ic])=>{const b=el('button','',ic+n);b.type='button';b.setAttribute('aria-pressed',(S.v[q]||{})[k]===n);b.setAttribute('aria-label',k+': '+n);b.onclick=()=>{S.v[q]=S.v[q]||{};S.v[q][k]=S.v[q][k]===n?'':n;if(S.v[q][k]==='Ne'&&S.fav[q]===k)S.fav[q]='';save();paintAll()};w.append(b)})};w.draw();return w}
-function card(q,k,title,desc,media){const c=el('div','card');c.dataset.k=k;
+function card(q,k,title,desc,media,rate){const c=el('div','card');c.dataset.k=k;
  const st=el('button','star','<span>★</span>');st.type='button';st.setAttribute('aria-label','favorit '+k);st.onclick=()=>{S.fav[q]=S.fav[q]===k?'':k;if(S.fav[q]===k){S.v[q]=S.v[q]||{};if(!S.v[q][k]||S.v[q][k]==='Ne')S.v[q][k]='Ano'}save();paintAll()};
- const ct=el('div','ct',`<h3><b>${k}</b> ${title}</h3><p>${desc}</p>`);ct.prepend(st);c.append(...media,ct);c.st=st;c.vr=voteRow(q,k);c.append(c.vr);(cards[q]=cards[q]||[]).push(c);return c}
-function paintAll(){Object.entries(cards).forEach(([q,cs])=>cs.forEach(c=>{const v=(S.v[q]||{})[c.dataset.k];c.classList.toggle('yes',v==='Ano');c.classList.toggle('no',v==='Ne');c.classList.toggle('fav',S.fav[q]===c.dataset.k);c.st.setAttribute('aria-pressed',S.fav[q]===c.dataset.k);c.vr.draw()}))}
+ const ct=el('div','ct',`<h3><b>${k}</b> ${title}</h3><p>${desc}</p>`);ct.prepend(st);c.append(...media,ct);c.st=st;c.vr=rate?rateBox(k):voteRow(q,k);c.append(c.vr);(cards[q]=cards[q]||[]).push(c);return c}
+function paintAll(){Object.entries(cards).forEach(([q,cs])=>cs.forEach(c=>{const v=(S.v[q]||{})[c.dataset.k];const fl=q==='koncept'?(S.flag[c.dataset.k]||[]):[];c.classList.toggle('yes',v==='Ano'&&q!=='koncept');c.classList.toggle('no',v==='Ne'||fl.includes('ošklivé')||fl.includes('nezajímá mě'));c.classList.toggle('fav',S.fav[q]===c.dataset.k);c.st.setAttribute('aria-pressed',S.fav[q]===c.dataset.k);c.vr.draw()}))}
 const lum=h=>parseInt(h.slice(1,3),16)*.3+parseInt(h.slice(3,5),16)*.59+parseInt(h.slice(5,7),16)*.11;
 Q.logo.items.forEach(([k,t,d])=>$('q-logo').append(card('logo',k,t,d,[zimg('logo-'+k,'pic logo','logotyp, cesta '+k)])));
 Q.barvy.items.forEach(([k,t,d,cols])=>$('q-barvy').append(card('barvy',k,t,d,[el('div','sw',cols.map(([h,n])=>`<i class="${/modrá|petrolej|nebe/.test(n)?'k':''}" style="background:${h};color:${lum(h)<140?'#f4ede3':'#191819'}">${n}</i>`).join(''))])));
-Q.koncept.items.forEach(([k,t,d])=>{const apps=el('div','apps');[['menu','menu u baru'],['navigace','navigace'],['vystrc','výstrč'],['kelimek','kelímek']].forEach(([a,n])=>apps.append(zimg('k'+k+'-'+a,'','koncept '+k+', '+n)));$('q-koncept').append(card('koncept',k,t,d,[zimg('k'+k,'pic','koncept '+k+': '+t),apps]))});
-Q.menu.items.forEach(([k,t,d])=>$('q-menu').append(card('menu',k,t,d,[zimg('bar-'+k,'pic tall','televize '+t)])));
-Q.letuska.items.forEach(([k,t,d])=>$('q-letuska').append(card('letuska',k,t,d,[zimg('l-'+k,'pic','letuška '+k+': '+t)])));
+Q.koncept.items.forEach(([k,t,d])=>{const apps=el('div','apps');[['menu','menu u baru'],['navigace','navigace'],['vystrc','výstrč'],['kelimek','kelímek']].forEach(([a,n])=>apps.append(zimg('k'+k+'-'+a,'','koncept '+k+', '+n)));$('q-koncept').append(card('koncept',k,t,d,[zimg('k'+k,'pic','koncept '+k+': '+t),apps],true))});
+Q.menu.items.forEach(([k,t,d])=>$('q-menu').append(card('menu',k,t,d,[zimg('bar-'+k,'pic bar','televize '+t)])));
+Q.taska.items.forEach(([k,t,d])=>$('q-taska').append(card('taska',k,t,d,[zimg('t-'+k,'pic taska','taška s sebou '+k+': '+t)])));
 paintAll();
 $('letenka').onclick=()=>zoom('img/letenka-z.jpg');
 function letenka(){const w=$('q-letenka');w.innerHTML='';V.forEach(([n,ic])=>{const b=el('button','',ic+n);b.type='button';b.setAttribute('aria-pressed',S.let===n);b.onclick=()=>{S.let=S.let===n?'':n;save();letenka()};w.append(b)});
@@ -251,6 +266,7 @@ who();
 function summary(){const o=['PILOT: VOLBA SMĚRU (verze 1)','Vyplnil(a): '+(S.who||S.name||'neuvedeno'),''];
  Object.entries(Q).forEach(([q,d])=>{const vv=S.v[q]||{};const name=k=>k+' '+d.items.find(i=>i[0]===k)[1];
   o.push(d.t.toUpperCase()+(S.fav[q]?'  ★ favorit: '+name(S.fav[q]):''));
+  if(q==='koncept'){d.items.forEach(([k])=>{const r=S.r[k]||{},fl=S.flag[k]||[];const parts=CRIT.filter(([ck])=>r[ck]).map(([ck,cn])=>cn+' '+SC.find(x=>x[0]===r[ck])[2]);o.push('  '+name(k)+': '+([...parts,...fl].join(', ')||'bez hodnocení'))});o.push('');return}
   let any=false;V.forEach(([n])=>{const l=d.items.filter(i=>vv[i[0]]===n).map(i=>name(i[0]));if(l.length){any=true;o.push('  '+n+': '+l.join(', '))}});
   if(!any&&!S.fav[q])o.push('  bez odpovědi');o.push('')});
  o.push('LETENKA ČERNOBÍLE: '+(S.let||'bez odpovědi')+(S.where.length?' · kde: '+S.where.join(', '):''),'','Poznámka: '+(S.note||'bez poznámky'));return o.join('\n')}
