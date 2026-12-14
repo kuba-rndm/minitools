@@ -665,12 +665,13 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
   function push(d) { var r = pushQ.then(function () { return post(d); }); pushQ = r.catch(function () {}); return r; }
   function save(now) {
     if (!S.id || PREVIEW) return;
-    lsSet(LS + S.id, JSON.stringify(docOf()));
+    lsSet(LS + S.id, JSON.stringify(docOf())); lsSet(LS + 'last', S.id);
     S.saving = hasRemote() ? 'Ukládám…' : 'Uloženo v tomto prohlížeči';
     paintSaved(); clearTimeout(timer);
     var go = function () {
       if (!hasRemote()) { S.remote = false; afterRemote(); return; }
-      push(docOf()).then(function () { S.saving = 'Uloženo ✓'; S.remote = true; paintSaved(); afterRemote(); }, function () { S.saving = 'Uloženo v tomto prohlížeči'; S.remote = false; paintSaved(); afterRemote(); });
+      var d = docOf();
+      push(d).then(function () { lsSet(LS + 'ok-' + d.id, d.updatedAt); S.saving = 'Uloženo ✓'; S.remote = true; paintSaved(); afterRemote(); }, function () { S.saving = 'Uloženo v tomto prohlížeči'; S.remote = false; paintSaved(); afterRemote(); });
     };
     if (now) go(); else timer = setTimeout(go, 1200);
   }
@@ -678,10 +679,18 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
   function flush() { if (timer && S.id && hasRemote()) { clearTimeout(timer); timer = null; post(docOf()); } }
   window.addEventListener('pagehide', flush);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
-  /* on open: every draft kept in this browser is sent once more (answers that never reached the sheet get there now) */
+  /* on open: a draft kept in this browser that never reached the sheet is sent once. It waits a few seconds, so a save
+     still travelling from the previous visit lands first and cannot overwrite the newer state. */
   function resendLocal() {
     if (!hasRemote()) return;
-    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(LS) === 0 && k !== LS + 'last') { var d = JSON.parse(localStorage.getItem(k)); if (d && d.id && d.form === FORM) push(d); } }); } catch (e) {}
+    setTimeout(function () {
+      try { Object.keys(localStorage).forEach(function (k) {
+        if (k.indexOf(LS) !== 0 || k === LS + 'last' || k.indexOf(LS + 'ok-') === 0) return;
+        var d = JSON.parse(localStorage.getItem(k)), ok = localStorage.getItem(LS + 'ok-' + (d && d.id));
+        if (d && d.id && d.form === FORM && d.id !== S.id && (!ok || ok < d.updatedAt)) push(d).then(function () { lsSet(LS + 'ok-' + d.id, d.updatedAt); });
+        if (d && d.id === S.id && (!ok || ok < d.updatedAt)) save(true);
+      }); } catch (e) {}
+    }, 4000);
   }
   function afterRemote() { if (S.view === 'flow' && S.status === 'sent' && STEPS[S.step].id === 'konec') render(); }
   function paintSaved() { var e = document.getElementById('saved'); if (e) e.textContent = S.saving; }
