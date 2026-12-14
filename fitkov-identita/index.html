@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="googlebot" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer">
-<title>FITKOV identita: šest rozhodnutí</title>
+<title>FITKOV identita: sedm rozhodnutí</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wdth,wght@62..125,500..900&family=Hanken+Grotesk:wght@800&family=Onest:wght@800&family=Manrope:wght@800&family=Geist:wght@800&family=Host+Grotesk:wght@800&family=Funnel+Display:wght@800&family=Red+Hat+Display:wght@900&family=Unbounded:wght@800&family=Anybody:wdth,wght@75,800&display=swap">
 <style>
 
@@ -505,22 +505,23 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
 .s-pruh { --n: 3; --ar: 4 / 3; --mw: 1200px; }
 .s-nav { --n: 2; --ar: 16 / 9; --mw: 1100px; }
 .s-font { --n: 5; --ar: 2 / 1; }
-.s-par { --n: 3; --ar: 3 / 1; --mw: 900px; }
+.s-par { --ar: 5 / 2; --mw: 1240px; }
+.parhd { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; } .parhd b { font-size: var(--tl); }
 @media (max-width: 899px) {
   .s-logo, .s-blok, .s-font { --n: 2; }
   .s-pruh { --n: 1; --ar: 16 / 9; }
   .s-paleta, .s-nav { --n: 1; }
 }
-@media (max-width: 420px) { .s-par { --n: 3; } .s-par .txt b { font-size: var(--tm); } }
+@media (max-width: 899px) { .s-par .tg { grid-template-columns: repeat(var(--nm), minmax(0, 1fr)); } }
 
 /* live font samples */
 .fs { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--ink); white-space: nowrap; line-height: 1; font-weight: 800; letter-spacing: -0.04em; font-size: clamp(30px, 3.2vw, 46px); }
 .fs .rg { display: inline-block; width: .2em; height: .2em; border: .055em solid var(--accent); border-radius: 50%; box-sizing: border-box; margin-left: .04em; align-self: flex-start; margin-top: .14em; }
 .fs .in { display: inline-flex; align-items: flex-start; }
-.s-par .fs { font-family: 'Archivo'; font-size: clamp(24px, 3vw, 40px); }
+.s-par .fs { font-family: 'Archivo'; font-size: clamp(28px, 2.8vw, 40px); }
 .parh { font-family: var(--mono); font-size: var(--ts); letter-spacing: .08em; text-transform: uppercase; color: var(--zar); margin-top: 8px; }
 .parrow { display: flex; flex-direction: column; gap: 8px; }
-.pargrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; max-width: 1376px; }
+.pargrid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 1240px; }
 .pargrid .idkmini { font: inherit; font-size: var(--ts); background: transparent; color: var(--ink2); border: 1px solid var(--line); padding: 6px 12px; min-height: 36px; cursor: pointer; align-self: flex-start; }
 .pargrid .idkmini[aria-pressed="true"] { background: var(--ink2); color: var(--dark); }
 @media (max-width: 899px) { .pargrid { grid-template-columns: 1fr; } }
@@ -573,17 +574,18 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
      Every payload carries v 'identita-1' and form 'identita' so the rows can be told apart. */
   var SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbwKhY8n47d0F1w7Z0YzsKq9ZhP2HLDBC9UQRRr_7VIvD3_IxhyRZwAaDnwu8V54G2-e/exec';
   if (SUBMIT_URL.indexOf('__') === 0) SUBMIT_URL = '';
-  var MAILTO = 'me@kubanovak.cz', LS = 'fki1-', VER = 'identita-1', FORM = 'identita';
+  var MAILTO = 'me@kubanovak.cz', LS = 'fki1-', VER = 'identita-2', FORM = 'identita';
   var Q = new URLSearchParams(location.search), PREVIEW = Q.has('nahled'); /* ?nahled=N opens step N without saving */
   var $app = document.getElementById('app');
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
   /* --- content (swap options here; codes are what gets saved) --- */
   var ROLE = [['majitel', 'Majitel'], ['mmp', 'MMP'], ['jiny', 'Někdo jiný']];
+  /* Logo variants after Kuba's comments (deck 14. 12. 15:10); C and G are out. */
   var LOGO = [
     ['A', 'Stupeň za slovem', 'Výchozí verze.', 'výchozí'], ['B', 'Stupeň v i', 'Stupeň místo tečky nad i.'],
-    ['D', 'Pixel v i', 'Oranžový čtvereček nad i.'], ['E', 'Bez stupně', 'Jen slovo.'],
-    ['F', 'Malý stupeň', 'Stupeň za slovem, menší.'], ['G', 'Stupeň jako o', 'Oranžový kroužek místo o.']
+    ['D', 'Pixel v i', 'Oranžový čtvereček nad i.'], ['F', 'Větší stupeň', 'Stupeň za slovem, větší.'],
+    ['E', 'Bez stupně', 'Jen slovo.'], ['H', 'Bez stupně, celé oranžové', 'Jen slovo, v oranžové.']
   ];
   /* Shortlist from the font canvas (Kuba 14. 12.): 10 fonts, overall character and shape. [code, name, css family, note, extra css] */
   var FONTS = [
@@ -591,14 +593,14 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
     ['03', 'Onest', "'Onest'", 'geometričtější'], ['04', 'Manrope', "'Manrope'", 'zaoblené konce'],
     ['05', 'Geist', "'Geist'", 'technické, rovné řezy'], ['06', 'Host Grotesk', "'Host Grotesk'", 'užší, vyšší x'],
     ['07', 'Funnel Display', "'Funnel Display'", 'výrazné detaily', 'letter-spacing:-0.03em'], ['08', 'Red Hat Display', "'Red Hat Display'", 'kulaté o, široké', 'font-weight:900;letter-spacing:-0.03em'],
-    ['09', 'Anybody', "'Anybody'", 'úzké, technické', 'font-stretch:75%;letter-spacing:-0.02em'], ['10', 'Unbounded', "'Unbounded'", 'široké, displejové', 'letter-spacing:-0.03em;font-size:.8em']
+    ['09', 'Unbounded', "'Unbounded'", 'široké, displejové', 'letter-spacing:-0.03em;font-size:.8em'], ['10', 'Anybody', "'Anybody'", 'úzké, technické', 'font-stretch:75%;letter-spacing:-0.02em']
   ];
-  /* Parameter matrix on one variable font (Archivo: width 62..125, weight 500..900). */
+  /* Parameter matrix on one variable font (Archivo), values as on the deck's matrix (pismo/matice.png). [key, name, ends, options] */
   var PARAMS = [
-    ['sirka', 'Šířka', [['uzsi', 'Užší', 'font-stretch:75%'], ['stred', 'Jako dnes', 'font-stretch:100%'], ['sirsi', 'Širší', 'font-stretch:118%']]],
-    ['vyska', 'Výška', [['nizsi', 'Nižší', 'transform:scaleY(.86)'], ['stred', 'Jako dnes', ''], ['vyssi', 'Vyšší', 'transform:scaleY(1.16)']]],
-    ['tloustka', 'Tloušťka', [['tenci', 'Tenčí', 'font-weight:600'], ['stred', 'Jako dnes', 'font-weight:800'], ['tlustsi', 'Tlustší', 'font-weight:900']]],
-    ['blizkost', 'Blízkost písmen', [['volneji', 'Volněji', 'letter-spacing:0'], ['stred', 'Jako dnes', 'letter-spacing:-0.035em'], ['tesneji', 'Těsněji', 'letter-spacing:-0.075em']]]
+    ['tloustka', 'Tloušťka', 'tenčí až tlustší', [['600', '600', 'font-weight:600'], ['700', '700', 'font-weight:700'], ['800', '800', 'font-weight:800'], ['900', '900', 'font-weight:900']]],
+    ['sirka', 'Šířka', 'užší až širší', [['75', '75', 'font-stretch:75%'], ['87', '87', 'font-stretch:87%'], ['100', '100', 'font-stretch:100%'], ['112', '112', 'font-stretch:112%'], ['125', '125', 'font-stretch:125%']]],
+    ['blizkost', 'Blízkost písmen', 'těsněji až volněji', [['-0.07', '-0,07 em', 'letter-spacing:-0.07em'], ['-0.04', '-0,04 em', 'letter-spacing:-0.04em'], ['-0.01', '-0,01 em', 'letter-spacing:-0.01em'], ['+0.02', '+0,02 em', 'letter-spacing:0.02em']]],
+    ['vyska', 'Výška', 'nižší až vyšší', [['85', '85 %', 'transform:scaleY(.85)'], ['100', '100 %', ''], ['115', '115 %', 'transform:scaleY(1.15)'], ['130', '130 %', 'transform:scaleY(1.3)']]]
   ];
   var BLOK = [['1', 'Jen rohy', 'Nejméně informací. Obraz mluví sám.'], ['2', 'Rohy a popisky', 'Jako voucher A: zóna nahoře, co tam děláš dole.'],
     ['3', 'Zóna v barvě', 'Jako voucher B: štítek a rohy v barvě zóny.'], ['4', 'Celý rámeček a data', 'Nejvíc informací, plný rámeček.']];
@@ -610,11 +612,12 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
   var STEPS = [
     { id: 'start' },
     { id: 'logo', no: '01', title: 'Které logo?', sub: 'Jedna volba. Klepnutím vyberete, ⤢ zvětší.' },
-    { id: 'pismo', no: '02', title: 'Písmo loga', sub: 'Nahoře celkový charakter: vyberte nejvýš dvě písma. Dole jednotlivé vlastnosti, u každé jedna volba.' },
-    { id: 'blok', no: '03', title: 'Blok: kolik informací?', sub: 'Čtyři verze bloku vizuálního systému. Jedna volba.' },
-    { id: 'paleta', no: '04', title: 'Paleta v prostoru', sub: 'Stejný sál ve dvou paletách. Jedna volba.' },
-    { id: 'pruh', no: '05', title: 'Teplotní pruh', sub: 'Drobný kód na hraně: vlevo, dole nebo nahoře. Chcete ho?' },
-    { id: 'nav', no: '06', title: 'Navigace: jak ukázat, kde je plno', sub: 'Cedule ukazuje cíl a obsazenost. Dílky, nebo plynulá škála?' },
+    { id: 'pismo', no: '02', title: 'Písmo loga', sub: 'Celkový charakter a tvar. Vyberte nejvýš dvě písma.' },
+    { id: 'parametry', no: '03', title: 'Vlastnosti písma loga', sub: 'Všechno na jednom písmu (Archivo), aby šly vlastnosti porovnat. U každé jedna volba.' },
+    { id: 'blok', no: '04', title: 'Blok: kolik informací?', sub: 'Čtyři verze bloku vizuálního systému. Jedna volba.' },
+    { id: 'paleta', no: '05', title: 'Paleta v prostoru', sub: 'Stejný sál ve dvou paletách. Jedna volba.' },
+    { id: 'pruh', no: '06', title: 'Teplotní pruh', sub: 'Drobný kód na hraně: vlevo, dole nebo nahoře. Chcete ho?' },
+    { id: 'nav', no: '07', title: 'Navigace: jak ukázat, kde je plno', sub: 'Cedule ukazuje cíl a obsazenost. Dílky, nebo plynulá škála?' },
     { id: 'konec', title: 'Cokoli dalšího?', sub: 'Nepovinné. Co chybí, co vadí, co bychom měli vědět.' }
   ];
   var N = STEPS.length - 1;
@@ -671,7 +674,7 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
     return '<div class="cd"><div class="tp">' + ind + '<span class="lv">středně</span></div><div class="bl"><span class="fl">↑ 1. PATRO</span><span class="nm">Posilovna</span></div></div>';
   }
   function fontSample(f) { return '<span class="fs" style="font-family:' + f[2] + '"><span class="in" style="' + (f[4] || '') + '">fitkov<span class="rg"></span></span></span>'; }
-  function parSample(css) { return '<span class="fs"><span class="in" style="font-weight:800;letter-spacing:-0.035em;' + css + '">fitkov<span class="rg"></span></span></span>'; }
+  function parSample(css) { return '<span class="fs"><span class="in" style="font-weight:800;letter-spacing:-0.04em;' + css + '">fitkov<span class="rg"></span></span></span>'; }
 
   /* --- big view: one picture large, choose it there, arrows to the others --- */
   function openLb(id, i) {
@@ -717,17 +720,19 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
     if (st.id === 'nav') h += pickTiles('nav', NAV, function (o) { return navMock(o[0]); }, 's-nav');
     if (st.id === 'pismo') {
       var P = a.pismo;
-      h += '<p class="parh">Charakter a tvar: nejvýš dvě</p><div class="s-font"><div class="tg">' + FONTS.map(function (f) {
+      h += '<div class="s-font"><div class="tg">' + FONTS.map(function (f) {
         var on = !P.idk && P.like.indexOf(f[0]) >= 0;
         return '<div class="tile" role="button" tabindex="0" data-font="' + f[0] + '" aria-pressed="' + on + '"><span class="im">' + fontSample(f) + (on ? '<span class="mark">✓</span>' : '') + '</span>' +
           '<span class="txt"><b><span class="c">' + f[0] + '</span>' + esc(f[1]) + '</b><span class="sub">' + esc(f[3]) + '</span></span></div>';
       }).join('') + '</div></div>' +
         '<div class="rowx"><span class="status"><b>Vybráno: ' + (P.idk ? 'nevím' : P.like.length + ' ze 2') + '</b>. Klepnutí vybere, druhé zruší.</span><button type="button" class="btn ghost idkopt" data-idk="pismo" aria-pressed="' + P.idk + '">Nevím / nemám názor</button></div>';
-      h += '<p class="parh">Vlastnosti písma, na jednom písmu (Archivo)</p><div class="pargrid">' + PARAMS.map(function (p) {
-        var v = a.param[p[0]] || '';
-        return '<div class="parrow"><b>' + esc(p[1]) + '</b><div class="s-par"><div class="tg' + (v && v !== 'idk' ? ' dim' : '') + '">' + p[2].map(function (o) {
+    }
+    if (st.id === 'parametry') {
+      h += '<div class="pargrid">' + PARAMS.map(function (p) {
+        var v = a.param[p[0]] || '', n = p[3].length;
+        return '<div class="parrow"><div class="parhd"><b>' + esc(p[1]) + '</b><span class="sub">' + esc(p[2]) + '</span></div><div class="s-par" style="--n:' + n + ';--nm:' + (n > 4 ? 3 : 2) + '"><div class="tg' + (v && v !== 'idk' ? ' dim' : '') + '">' + p[3].map(function (o) {
           var on = v === o[0];
-          return '<div class="tile" role="button" tabindex="0" data-par="' + p[0] + '" data-k="' + o[0] + '" aria-pressed="' + on + '"><span class="im">' + parSample(o[2]) + '</span><span class="txt"><b>' + esc(o[1]) + '</b></span></div>';
+          return '<div class="tile" role="button" tabindex="0" data-par="' + p[0] + '" data-k="' + o[0] + '" aria-pressed="' + on + '"><span class="im">' + parSample(o[2]) + (on ? '<span class="mark">✓</span>' : '') + '</span><span class="txt"><b>' + esc(o[1]) + '</b></span></div>';
         }).join('') + '</div></div><button type="button" class="idkmini" data-par="' + p[0] + '" data-k="idk" aria-pressed="' + (v === 'idk') + '">Nevím</button></div>';
       }).join('') + '</div>';
     }
@@ -743,11 +748,11 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
     L.push('FITKOV identita · ' + S.name + (S.role ? ' (' + lab(ROLE, S.role) + (S.rolePos ? ', ' + S.rolePos : '') + ')' : '') + ' · kód ' + S.id);
     L.push('1 Logo: ' + (a.logo && a.logo !== 'idk' ? a.logo + ' ' : '') + yn(a.logo, LOGO));
     L.push('2 Písmo: ' + (a.pismo.idk ? 'nevím' : a.pismo.like.map(function (k) { return k + ' ' + lab(FONTS, k); }).join(', ')));
-    PARAMS.forEach(function (p) { L.push('  ' + p[1] + ': ' + yn(a.param[p[0]], p[2])); });
-    L.push('3 Blok: ' + yn(a.blok, BLOK));
-    L.push('4 Paleta: ' + yn(a.paleta, PALETA));
-    L.push('5 Teplotní pruh: ' + yn(a.pruh, PRUH));
-    L.push('6 Navigace: ' + yn(a.nav, NAV));
+    PARAMS.forEach(function (p) { L.push('3 ' + p[1] + ': ' + yn(a.param[p[0]], p[3])); });
+    L.push('4 Blok: ' + yn(a.blok, BLOK));
+    L.push('5 Paleta: ' + yn(a.paleta, PALETA));
+    L.push('6 Teplotní pruh: ' + yn(a.pruh, PRUH));
+    L.push('7 Navigace: ' + yn(a.nav, NAV));
     Object.keys(S.notes).forEach(function (k) { if (S.notes[k]) L.push('Komentář ' + k + ': ' + S.notes[k]); });
     if (a.volne) L.push('Komentář na konec: ' + a.volne);
     return L.join('\n');
@@ -762,9 +767,9 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
   function render() {
     if (S.view === 'res') return renderRes();
     var st = STEPS[S.step], locked = S.status === 'sent', enter = ENTER ? ' enter' : ''; ENTER = false;
-    var h = '<div class="top"><span class="brandrow"><span class="brand">fitkov<i>°</i></span><span class="eyebrow">identita · šest rozhodnutí</span></span>' + (S.id ? '<span class="who">' + esc(S.name) + ' · kód ' + esc(S.id) + ' · <span id="saved" class="saved">' + esc(S.saving) + '</span></span>' : '') + '</div>';
+    var h = '<div class="top"><span class="brandrow"><span class="brand">fitkov<i>°</i></span><span class="eyebrow">identita · sedm rozhodnutí</span></span>' + (S.id ? '<span class="who">' + esc(S.name) + ' · kód ' + esc(S.id) + ' · <span id="saved" class="saved">' + esc(S.saving) + '</span></span>' : '') + '</div>';
     if (st.id === 'start') {
-      h += '<div class="step start' + enter + '"><h1>Šest rozhodnutí</h1><div class="startgrid"><div class="intro"><p class="sub">Zhruba 5 minut. Šest otázek přesně podle prezentace: logo, písmo loga, blok, paleta v prostoru, teplotní pruh a navigace. U každé klepnete na jednu možnost, kde nemáte názor, klepněte na Nevím. Ke každé otázce můžete připsat komentář. Odpovědi se ukládají samy.</p>' +
+      h += '<div class="step start' + enter + '"><h1>Sedm rozhodnutí</h1><div class="startgrid"><div class="intro"><p class="sub">Zhruba 5 minut. Sedm otázek podle prezentace: logo, písmo loga, vlastnosti písma, blok, paleta v prostoru, teplotní pruh a navigace. U každé klepnete na jednu možnost, kde nemáte názor, klepněte na Nevím. Ke každé otázce můžete připsat komentář. Odpovědi se ukládají samy.</p>' +
         '<p class="sub">Vyplnit to může každý zvlášť, nebo spolu za jedním počítačem. Když spolu, napište do jména všechny.</p></div><div class="startform">' +
         '<div class="big"><div class="field"><label for="nm">Jak vám máme říkat? Jméno, přezdívka, nebo víc jmen.</label><input type="text" id="nm" maxlength="60" value="' + esc(S.name) + '"></div>' +
         '<div class="field"><label>Kdo jste?</label><div class="radio" style="--min:120px">' + ROLE.map(function (o) { return '<button type="button" data-role="' + o[0] + '" aria-pressed="' + (S.role === o[0]) + '"><b>' + o[1] + '</b></button>'; }).join('') + '</div></div>' +
@@ -826,8 +831,8 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
       h += '<table class="cmp"><tr><th>Kdo</th><th>Role</th><th>Kód</th><th>Stav</th></tr>' + R.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + esc((r.role ? lab(ROLE, r.role) : '') + (r.rolePos ? ', ' + r.rolePos : '')) + '</td><td>' + esc(r.id) + '</td><td>' + (r.status === 'sent' ? 'odesláno' : 'krok ' + r.step + ' z ' + N) + '</td></tr>'; }).join('') + '</table>';
       h += one('logo', LOGO, '01 Logo');
       h += '<h2>02 Písmo loga</h2>' + tbl('Charakter (nejvýš 2)', FONTS.map(function (f) { return [f[0] + ' ' + f[1], by(function (r) { return r.a.pismo.like.indexOf(f[0]) >= 0; })]; }).concat([['Nevím', by(function (r) { return r.a.pismo.idk; })]])) +
-        PARAMS.map(function (p) { return tbl(p[1], p[2].map(function (o) { return [o[1], by(function (r) { return (r.a.param || {})[p[0]] === o[0]; })]; }).concat([['Nevím', by(function (r) { return (r.a.param || {})[p[0]] === 'idk'; })]])); }).join('');
-      h += one('blok', BLOK, '03 Blok') + one('paleta', PALETA, '04 Paleta v prostoru') + one('pruh', PRUH, '05 Teplotní pruh') + one('nav', NAV, '06 Navigace');
+        '<h2>03 Vlastnosti písma</h2>' + PARAMS.map(function (p) { return tbl(p[1], p[3].map(function (o) { return [o[1], by(function (r) { return (r.a.param || {})[p[0]] === o[0]; })]; }).concat([['Nevím', by(function (r) { return (r.a.param || {})[p[0]] === 'idk'; })]])); }).join('');
+      h += one('blok', BLOK, '04 Blok') + one('paleta', PALETA, '05 Paleta v prostoru') + one('pruh', PRUH, '06 Teplotní pruh') + one('nav', NAV, '07 Navigace');
       var texts = []; R.forEach(function (r) {
         Object.keys(r.notes || {}).forEach(function (k) { if (r.notes[k]) texts.push([r.name, k + ': ' + r.notes[k]]); });
         if (r.a.volne) texts.push([r.name, 'na konec: ' + r.a.volne]);
