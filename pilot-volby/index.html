@@ -171,8 +171,8 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 <div>
 <label class="l" for="note" style="margin-top:4px">Co vám chybí, co nesmí zmizet, co vás štve</label>
 <textarea id="note"></textarea>
-<div class="acts"><button class="btn main" id="copy" type="button">Zkopírovat shrnutí</button><button class="btn" id="send" type="button">Otevřít e-mail</button><span id="msg" role="status" style="font-size:12px"></span></div>
-<p class="sub" style="font-size:12px;margin-top:10px">Odpovědi se průběžně ukládají v tomhle prohlížeči. Shrnutí pošlete Kubovi, jak je vám nejpohodlnější: e-mailem, nebo ho vložte do zprávy.</p>
+<div class="acts"><button class="btn" id="copy" type="button">Zkopírovat shrnutí</button><span id="msg" role="status" style="font-size:12px"></span></div>
+<p class="sub" style="font-size:12px;margin-top:10px">Odpovědi se ukládají samy, průběžně. Nic dalšího není potřeba, upravit je můžete kdykoli.</p>
 </div>
 <div id="out"></div>
 </div>
@@ -183,7 +183,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 <script>
 const KEY='pilot-volby-1';
 // Cloud save: Google Apps Script web app (same mechanics as the other questionnaires). Empty = this browser only.
-const SUBMIT_URL='';
+const SUBMIT_URL='https://script.google.com/macros/s/AKfycbwm0ICaM_Sjcsp-4CAPHNl4swaI2Y0fzxe2TKQDfdeilaGILB3UQ5_vhreG_SWUXWj62Q/exec'; // Apps Script 'Pilot dotaznik backend', deployment 'Pilot dotaznik v1' (15. 12.)
 const V=[['Ano','<i>✓</i>'],['Pohrát si','<i class="rb"></i>'],['Ne','<i>✕</i>'],['Probrat','<i>?</i>']];
 const Q={
  logo:{t:'Logotyp',items:[
@@ -222,8 +222,10 @@ S.id=S.id||Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.ran
 const $=id=>document.getElementById(id);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 let T;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}$('saved').textContent='Uloženo v prohlížeči';
- if(!SUBMIT_URL)return;clearTimeout(T);T=setTimeout(()=>fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:S.id,name:S.who||S.name,status:S.sent?'sent':'draft',step:S.step,state:S,summary:summary()})}).then(()=>$('saved').textContent='Uloženo',()=>$('saved').textContent='Neuloženo online, zkopírujte shrnutí'),1200)}
+const touched=()=>!!(S.who||S.name||S.note||Object.keys(S.v).some(q=>Object.values(S.v[q]).some(Boolean))||Object.values(S.fav).some(Boolean)||Object.values(S.r).some(r=>Object.values(r).some(Boolean))||Object.values(S.flag).some(f=>f.length)||Object.values(S.mo).some(Boolean));
+function post(){return fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:S.id,name:S.who||S.name,status:S.sent?'sent':'draft',step:S.step,state:S,summary:summary()})}).then(()=>$('saved').textContent='Uloženo',()=>$('saved').textContent='Neuloženo online, zkopírujte shrnutí')}
+function save(now){S.synced=S.synced||false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}$('saved').textContent='Uloženo v prohlížeči';
+ if(!SUBMIT_URL||!touched())return;clearTimeout(T);if(now)post();else T=setTimeout(()=>{T=null;post()},1200)}
 function zoom(src){const d=$('zoom');d.firstElementChild.src=src;d.showModal()}
 $('zoom').onclick=()=>$('zoom').close();
 const zimg=(src,cls,alt)=>{const i=el('img',cls);i.src='img/'+src+'.jpg';i.alt=alt||'';i.loading='lazy';i.onclick=()=>zoom('img/'+src+'-z.jpg');return i};
@@ -257,12 +259,19 @@ const secs=[...document.querySelectorAll('section')],N=secs.length-1;
 function go(i){S.step=Math.max(0,Math.min(N,i));secs.forEach((s,j)=>s.classList.toggle('on',j===S.step));
  $('bar').style.width=(S.step/N*100)+'%';$('stepn').textContent=S.step&&S.step<N?S.step+' / 5':secs[S.step].dataset.t;
  $('prev').style.visibility=S.step?'visible':'hidden';$('next').style.display=S.step<N?'':'none';$('next').textContent=S.step===0?'Začít':S.step===N-1?'Ke shrnutí':'Další';
- if(S.step===N)$('out').textContent=summary();save();window.scrollTo(0,0)}
+ if(S.step===N){$('out').textContent=summary();S.sent=true}save(S.step===N);window.scrollTo(0,0)}
 $('prev').onclick=()=>go(S.step-1);$('next').onclick=()=>go(S.step+1);
 $('copy').onclick=()=>navigator.clipboard.writeText(summary()).then(()=>$('msg').textContent='Zkopírováno',()=>$('msg').textContent='Označte text vpravo a zkopírujte ručně');
-$('send').onclick=()=>{S.sent=true;save();location.href='mailto:?subject='+encodeURIComponent('pilot: volba směru')+'&body='+encodeURIComponent(summary())};
 document.addEventListener('keydown',e=>{if($('zoom').open||/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(S.step+1);if(e.key==='ArrowLeft')go(S.step-1)});
 go(S.step);
+// flush a pending save when the tab closes
+addEventListener('pagehide',()=>{if(SUBMIT_URL&&T&&touched()){clearTimeout(T);T=null;try{navigator.sendBeacon(SUBMIT_URL,new Blob([JSON.stringify({id:S.id,name:S.who||S.name,status:S.sent?'sent':'draft',step:S.step,state:S,summary:summary()})],{type:'text/plain;charset=utf-8'}))}catch(e){}}});
+// recovery: answers saved in this browser before online saving existed are sent once on load
+if(SUBMIT_URL&&!S.synced&&touched()){post().then(()=>{S.synced=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}})}
+// results view for Kuba: <page>#vysledky=<key>, rows from the sheet side by side
+const RK=(location.hash.match(/vysledky=([^&]+)/)||[])[1];
+if(RK&&SUBMIT_URL){document.querySelector('main').innerHTML='<h1 class="q">Odpovědi</h1><p class="sub" id="rs">Načítám…</p><div class="grid g3" id="rows"></div>';document.querySelector('footer').remove();
+ fetch(SUBMIT_URL+'?key='+encodeURIComponent(RK)).then(r=>r.json()).then(d=>{const rows=d.rows||[];$('rs').textContent=rows.length+' odpovědí';rows.forEach(r=>{const c=el('div','panel');c.append(el('h3','',(r.name||'bez jména')+' · '+r.status),el('p','sub',new Date(r.at).toLocaleString('cs')),el('pre','',''));c.lastChild.textContent=r.summary;c.lastChild.style.cssText='white-space:pre-wrap;font:12px/1.5 Roboto';$('rows').append(c)})},()=>$('rs').textContent='Nepodařilo se načíst.')}
 </script>
 </body>
 </html>
