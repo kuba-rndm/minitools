@@ -501,7 +501,7 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
 
 .s-logo { --n: 3; --ar: 6317 / 2775; }
 .s-blok { --n: 4; --ar: 768 / 1008; --mw: 1100px; }
-.s-koncept { --n: 3; --ar: 1200 / 1354; }
+.s-koncept { --n: 2; --ar: 2200 / 1231; --mw: 1240px; }
 .s-pruh { --n: 3; --ar: 4 / 3; --mw: 1200px; }
 .s-nav { --n: 2; --ar: 16 / 9; --mw: 1100px; }
 .s-font { --n: 5; --ar: 2 / 1; }
@@ -574,7 +574,7 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
      Every payload carries v 'identita-1' and form 'identita' so the rows can be told apart. */
   var SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbwKhY8n47d0F1w7Z0YzsKq9ZhP2HLDBC9UQRRr_7VIvD3_IxhyRZwAaDnwu8V54G2-e/exec';
   if (SUBMIT_URL.indexOf('__') === 0) SUBMIT_URL = '';
-  var MAILTO = 'me@kubanovak.cz', LS = 'fki1-', VER = 'identita-3', FORM = 'identita';
+  var MAILTO = 'me@kubanovak.cz', LS = 'fki1-', VER = 'identita-4', FORM = 'identita';
   var Q = new URLSearchParams(location.search), PREVIEW = Q.has('nahled'); /* ?nahled=N opens step N without saving */
   var $app = document.getElementById('app');
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -604,8 +604,8 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
   ];
   var BLOK = [['1', 'Jen rohy', 'Nejméně informací. Obraz mluví sám.'], ['2', 'Rohy a popisky', 'Jako voucher A: zóna nahoře, co tam děláš dole.'],
     ['3', 'Zóna v barvě', 'Jako voucher B: štítek a rohy v barvě zóny.'], ['4', 'Celý rámeček a data', 'Nejvíc informací, plný rámeček.']];
-  /* Interior concepts (deck 14. 12. evening, replaces the palette question; copper is out). Picture = sál above, posilovna below. */
-  var KONCEPT = [['A', 'Postava', 'Termo postava na panelu, jeden velký obraz na zónu.'], ['B', 'Věta', 'Na dubu jen logo nebo věta (Už ses rozehřál?), jméno zóny na dveřích.'], ['C', 'Energoměr', 'Světelné spáry svítí v termostupnici podle obsazenosti.']];
+  /* Interior concepts, numbered as in the deck (14. 12. evening; replaces the palette question, copper is out). One view each: the big hall. */
+  var KONCEPT = [['1', 'Postava', 'Samotná termo postava na dubu.'], ['2', 'Čtverce', 'Postava složená z velkých čtverců.'], ['3', 'Věta', 'Na dubu jen logo nebo věta (Už ses rozehřál?), jméno zóny na dveřích.'], ['4', 'Energoměr', 'Světelné spáry svítí v termostupnici podle obsazenosti.']];
   var PRUH = [['ano', 'Ano, na všem', 'Pruh na hraně jako stálý podpis značky.'], ['nekde', 'Jen někde', 'Na vybraných věcech, jinde bez něj.'], ['ne', 'Ne', 'Bez pruhu, značku nesou jiné kódy.']];
   var NAV = [['dilky', 'Dílky', 'Obsazenost po krocích, jasně odpočitatelná.'], ['plynula', 'Plynulá škála', 'Obsazenost jako plynulý přechod barev.']];
   var TC = ['#2E1065', '#6B1D8A', '#B5207A', '#E5482B', '#F39A1D', '#F5D23D', '#FFF8E0'];
@@ -616,7 +616,7 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
     { id: 'pismo', no: '02', title: 'Písmo loga', sub: 'Celkový charakter a tvar. Vyberte nejvýš dvě písma.' },
     { id: 'parametry', no: '03', title: 'Vlastnosti písma loga', sub: 'Všechno na jednom písmu (Archivo), aby šly vlastnosti porovnat. U každé jedna volba.' },
     { id: 'blok', no: '04', title: 'Blok: kolik informací?', sub: 'Čtyři verze bloku vizuálního systému. Jedna volba.' },
-    { id: 'koncept', no: '05', title: 'Koncept v prostoru', sub: 'Tři způsoby, jak značka žije v interiéru. Nahoře sál, dole posilovna. Jedna volba, ⤢ zvětší.' },
+    { id: 'koncept', no: '05', title: 'Koncept v prostoru', sub: 'Čtyři způsoby, jak značka žije v interiéru, všechny ve velkém sále. Jedna volba, ⤢ zvětší.' },
     { id: 'pruh', no: '06', title: 'Teplotní pruh', sub: 'Drobný kód na hraně: vlevo, dole nebo nahoře. Chcete ho?' },
     { id: 'nav', no: '07', title: 'Navigace: jak ukázat, kde je plno', sub: 'Cedule ukazuje cíl a obsazenost. Dílky, nebo plynulá škála?' },
     { id: 'konec', title: 'Cokoli dalšího?', sub: 'Nepovinné. Co chybí, co vadí, co bychom měli vědět.' }
@@ -661,7 +661,7 @@ h2 { font-size: clamp(28px, 3.4vw, 46px); }
   var IMG = {
     logo: function (o) { return '<img src="img/logo-' + o[0] + '.svg" alt="Logo ' + esc(o[0] + ', ' + o[1]) + '">'; },
     blok: function (o) { return '<img src="img/blok-' + o[0] + '.jpg" alt="Blok verze ' + o[0] + '">'; },
-    koncept: function (o) { return '<img src="img/koncept-' + o[0] + '.jpg" alt="Koncept ' + esc(o[0] + ' ' + o[1]) + ': sál a posilovna">'; }
+    koncept: function (o) { return '<img src="img/koncept-' + o[0] + '.jpg" alt="Koncept ' + esc(o[0] + ' ' + o[1]) + ' ve velkém sále">'; }
   };
   var BIG = { logo: function (o) { return 'img/logo-' + o[0] + '.svg'; }, blok: function (o) { return 'img/blok-' + o[0] + '.jpg'; }, koncept: function (o) { return 'img/koncept-' + o[0] + '.jpg'; } };
   function strip(cls) { return '<div class="' + cls + '">' + TC.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</div>'; }
