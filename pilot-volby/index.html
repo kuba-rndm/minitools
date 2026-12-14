@@ -36,6 +36,13 @@ h1.q{font:700 clamp(24px,2.6vw,34px)/1.05 var(--sg);letter-spacing:-.02em;margin
 .g6{grid-template-columns:repeat(3,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
+.mo .pic{aspect-ratio:16/10}
+.mo .ct{padding:8px 11px 0}
+.mo .ct h3{font-size:15px}
+.lk{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:8px 11px 11px}
+.lk button{border:1px solid var(--line);background:none;min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px}
+.lk button b{font:700 18px/1 var(--sg)}
+.lk button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rate{padding:8px 11px 11px;display:grid;gap:4px}
 .rr{display:grid;grid-template-columns:64px repeat(3,1fr);gap:3px;align-items:center;font:500 12px var(--sg)}
 .rr button{border:1px solid var(--line);background:none;min-height:32px;font:700 15px/1 var(--sg)}
@@ -51,7 +58,7 @@ h1.q{font:700 clamp(24px,2.6vw,34px)/1.05 var(--sg);letter-spacing:-.02em;margin
 .pic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;cursor:zoom-in;background:#ece9e2}
 .pic.logo{aspect-ratio:682/394;object-fit:contain}
 .pic.bar{aspect-ratio:4/3;object-position:center 40%}
-.pic.taska{aspect-ratio:516/472;object-fit:contain;background:#efe7dc}
+.pic.pouch{aspect-ratio:1240/670}
 .ct{padding:9px 11px 0;flex:1}
 .ct h3{font:700 18px/1.15 var(--sg)}
 .ct h3 b{display:inline-block;min-width:18px}
@@ -109,17 +116,17 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 <span class="base">verze 1 · základ, doplníme po prezentaci 17. 12.</span>
 <h1>Vyberte směr. Asi 5 minut.</h1>
 <p class="sub">Všechno tady je z prezentace. U každé možnosti stačí jedno kliknutí a jednu z nich můžete označit jako favorita. Obrázek zvětšíte kliknutím.</p>
-<ol class="steps"><li>Logotyp: jak pojmenovat místa</li><li>Barvy</li><li>Koncept pro Terminal</li><li>Menu u baru</li><li>Taška s sebou</li><li>Letenka černobíle</li></ol>
+<ol class="steps"><li>Logotyp: jak pojmenovat místa</li><li>Barvy</li><li>Koncepty pro Terminal</li><li>Obal s sebou</li><li>Osm drobností: líbí, nelíbí</li></ol>
 <label class="l">Kdo vyplňuje</label>
 <div class="chips" id="who"></div>
 <input type="text" id="name" aria-label="Jméno" placeholder="nebo napište jméno" style="margin-top:8px;max-width:380px">
 </div>
-<div class="mosaic" aria-hidden="true"><img src="img/k1.jpg" alt=""><img src="img/t-b2.jpg" alt=""><img src="img/k2.jpg" alt=""><img src="img/letenka.jpg" alt=""><img src="img/k5.jpg" alt=""><img src="img/bar-c.jpg" alt=""></div>
+<div class="mosaic" aria-hidden="true"><img src="img/k1.jpg" alt=""><img src="img/m2.jpg" alt=""><img src="img/k2.jpg" alt=""><img src="img/m1.jpg" alt=""><img src="img/k5.jpg" alt=""><img src="img/py-a.jpg" alt=""></div>
 </div>
 </section>
 
 <section data-t="logotyp">
-<p class="kick">1 / 6 · house of pilot</p>
+<p class="kick">1 / 5 · house of pilot</p>
 <h1 class="q">Jak se mají jmenovat místa vedle loga?</h1>
 <p class="sub">Pět cest, každá na všech čtyřech místech: café Pankrác, terminal Smíchov, espresso bar, Mlsná letuška.</p>
 <div class="legend"></div>
@@ -127,7 +134,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 </section>
 
 <section data-t="barvy">
-<p class="kick">2 / 6 · barvy</p>
+<p class="kick">2 / 5 · barvy</p>
 <h1 class="q">Která paleta? Modrá terminalu je ve všech.</h1>
 <p class="sub">Barvy jsou návrh, odstíny doladíme na vzornících. Široký pruh je modrá, ostatní ji doplňují.</p>
 <div class="legend"></div>
@@ -135,42 +142,26 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 </section>
 
 <section data-t="koncept">
-<p class="kick">3 / 6 · pilot terminal</p>
+<p class="kick">3 / 5 · pilot terminal</p>
 <h1 class="q">Jak hodnotíte jednotlivé koncepty?</h1>
 <p class="sub">Každý zvlášť: nápad, vizuál a potenciál pro Terminal. Ukázané na stejných čtyřech věcech: menu u baru, navigace, výstrč, kelímek. Velké obrázky jsou AI vizualizace nálady.</p>
 <div class="legend" data-mode="rate"></div>
 <div class="grid g5" id="q-koncept"></div>
 </section>
 
-<section data-t="menu">
-<p class="kick">4 / 6 · menu u baru</p>
-<h1 class="q">Kam dvě 65" televize v hliníkovém rámu?</h1>
-<p class="sub">Tři pozice zakreslené do vaší vizualizace baru. Položky na obrazovkách jsou ilustrační.</p>
+<section data-t="obal">
+<p class="kick">4 / 5 · obal s sebou</p>
+<h1 class="q">Jak má vypadat pytlík s sebou?</h1>
+<p class="sub">Jeden levný papírový pytlík pro všechny, místo přidá potisk, razítko nebo samolepku. Ukázané na café, terminalu a letušce. Fotka pytlíků je AI podklad, potisk je náš návrh.</p>
 <div class="legend"></div>
-<div class="grid g3" id="q-menu"></div>
+<div class="grid g3" id="q-obal"></div>
 </section>
 
-<section data-t="taška">
-<p class="kick">5 / 6 · obal s sebou</p>
-<h1 class="q">Jak odlišit místa na tašce s sebou?</h1>
-<p class="sub">Jeden papírový obal pro všechny, místo přidá samolepku, hlášku nebo razítko. Mlsná letuška má všude žlutou (odstín z jejích guidelines). Hlášky a kódy jsou návrh.</p>
-<div class="legend"></div>
-<div class="grid g4" id="q-taska"></div>
-</section>
-
-<section data-t="letenka">
-<p class="kick">6 / 6 · tiskoviny</p>
-<h1 class="q">Letenka černobíle jako layout tiskovin?</h1>
-<p class="sub">Charakter dá papír a zpracování místo barev: perforace, slepotisk, matná černá.</p>
-<div class="two">
-<img class="pic" id="letenka" src="img/letenka.jpg" alt="letenka černobíle: účtenka, menu, štítek, kelímek a pas" style="aspect-ratio:1920/1180">
-<div class="panel">
-<h3>Líbí se?</h3>
-<div class="vote" id="q-letenka" style="padding:0"></div>
-<h3>Kde ji chcete vidět?</h3>
-<div class="chips" id="where"></div>
-</div>
-</div>
+<section data-t="drobnosti">
+<p class="kick">5 / 5 · drobnosti</p>
+<h1 class="q">Osm drobností. Co se vám líbí?</h1>
+<p class="sub">Nápady, materiály a detaily z prezentace. Stačí líbí, nebo nelíbí. Obrázek zvětšíte kliknutím.</p>
+<div class="grid g4" id="q-moments"></div>
 </section>
 
 <section data-t="shrnutí">
@@ -214,21 +205,17 @@ const Q={
   ['3','trup','broušený hliník a nýty, písmo v rozích'],
   ['4','barva podle nabídky','káva, jídlo a sladké mají každé svou barvu'],
   ['5','příletová hala pražské kávy','první kafe po příjezdu, u východu mapa kaváren']]},
- menu:{t:'Menu u baru',items:[
-  ['a','na stěně nad policemi','za baristou, klidná stěna'],
-  ['b','ze stropu nad pokladnou','blíž pokladně, lidi se nezastaví ve dveřích'],
-  ['c','kolmo k baru','visí ze stropu, čte se z fronty']]},
- taska:{t:'Taška s sebou',items:[
-  ['a','různé písmo, stejná samolepka','každé místo své písmo, samolepka s letadélkem'],
-  ['b','jedno písmo, samolepka s kódem','PNK, TRM, ESB, MLS na samolepce'],
-  ['b2','jedno písmo a hláška','„s sebou, prosím. musím letět.“ a barevná samolepka'],
-  ['c','jen pilot a razítko místa','logo pilot a barevné razítko s kódem']]}
+ obal:{t:'Obal s sebou',items:[
+  ['a','hláška a razítko','„zabalit prosím. musím letět.“ a razítko místa'],
+  ['b','konzervativně','jen jméno místa a barevná samolepka s letadélkem'],
+  ['c','výrazně v barvě','celý pytlík v barvě místa, letuška žlutá']]}
 };
+const MOM=[['m1','letenka černobíle','účtenka, menu a štítky jako letenka'],['m2','pas pražských kaváren','razítka sbírat, káva zdarma'],['m3','mapa kaváren na stěně','u východu, kam dál v Praze'],['m4','klapací tabule','jeden kus, který se fotí'],['m5','Praha kreslená na baru','ruční kresba na čele baru'],['m6','žluté barové stoličky','barva v jednom detailu'],['m7','samolepka na kelímku','letadélko na obyčejném kelímku'],['m8','vozík s dorty ve výloze','palubní vozík pro letušku']];
 const WHERE=['účtenka','menu','štítek','kelímek','věrnostní pas'];
 const WHO=['Karolína','Martin'];
-let S={step:0,who:'',name:'',v:{},fav:{},r:{},flag:{},let:'',where:[],note:''};
+let S={step:0,who:'',name:'',v:{},fav:{},r:{},flag:{},mo:{},note:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-S.r=S.r||{};S.flag=S.flag||{};
+S.r=S.r||{};S.flag=S.flag||{};S.mo=S.mo||{};
 // concept ratings: three criteria on a three-step scale plus quick flags
 const CRIT=[['napad','nápad'],['vizual','vizuál'],['potencial','potenciál']],SC=[['-1','−','slabé'],['0','ok','ok'],['1','+','silné']],FLAGS=['chci něco jiného','ošklivé','nezajímá mě'];
 S.id=S.id||Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');
@@ -253,13 +240,9 @@ const lum=h=>parseInt(h.slice(1,3),16)*.3+parseInt(h.slice(3,5),16)*.59+parseInt
 Q.logo.items.forEach(([k,t,d])=>$('q-logo').append(card('logo',k,t,d,[zimg('logo-'+k,'pic logo','logotyp, cesta '+k)])));
 Q.barvy.items.forEach(([k,t,d,cols])=>$('q-barvy').append(card('barvy',k,t,d,[el('div','sw',cols.map(([h,n])=>`<i class="${/modrá|petrolej|nebe/.test(n)?'k':''}" style="background:${h};color:${lum(h)<140?'#f4ede3':'#191819'}">${n}</i>`).join(''))])));
 Q.koncept.items.forEach(([k,t,d])=>{const apps=el('div','apps');[['menu','menu u baru'],['navigace','navigace'],['vystrc','výstrč'],['kelimek','kelímek']].forEach(([a,n])=>apps.append(zimg('k'+k+'-'+a,'','koncept '+k+', '+n)));$('q-koncept').append(card('koncept',k,t,d,[zimg('k'+k,'pic','koncept '+k+': '+t),apps],true))});
-Q.menu.items.forEach(([k,t,d])=>$('q-menu').append(card('menu',k,t,d,[zimg('bar-'+k,'pic bar','televize '+t)])));
-Q.taska.items.forEach(([k,t,d])=>$('q-taska').append(card('taska',k,t,d,[zimg('t-'+k,'pic taska','taška s sebou '+k+': '+t)])));
+Q.obal.items.forEach(([k,t,d])=>$('q-obal').append(card('obal',k,t,d,[zimg('py-'+k,'pic pouch','pytlík '+k+': '+t)])));
+MOM.forEach(([k,t,d])=>{const c=el('div','card mo');const lk=el('div','lk');const draw=()=>{lk.innerHTML='';[['like','✓','líbí'],['no','✕','nelíbí']].forEach(([v,ic,l])=>{const b=el('button','',`<b>${ic}</b>${l}`);b.type='button';b.setAttribute('aria-pressed',S.mo[k]===v);b.setAttribute('aria-label',t+': '+l);b.onclick=()=>{S.mo[k]=S.mo[k]===v?'':v;save();draw()};lk.append(b)});c.classList.toggle('yes',S.mo[k]==='like');c.classList.toggle('no',S.mo[k]==='no')};c.append(zimg(k,'pic',t),el('div','ct',`<h3>${t}</h3><p>${d}</p>`),lk);draw();$('q-moments').append(c)});
 paintAll();
-$('letenka').onclick=()=>zoom('img/letenka-z.jpg');
-function letenka(){const w=$('q-letenka');w.innerHTML='';V.forEach(([n,ic])=>{const b=el('button','',ic+n);b.type='button';b.setAttribute('aria-pressed',S.let===n);b.onclick=()=>{S.let=S.let===n?'':n;save();letenka()};w.append(b)});
- $('where').innerHTML='';WHERE.forEach(t=>{const b=el('button','chip',t);b.type='button';b.setAttribute('aria-pressed',S.where.includes(t));b.onclick=()=>{S.where=S.where.includes(t)?S.where.filter(x=>x!==t):[...S.where,t];save();letenka()};$('where').append(b)})}
-letenka();
 function who(){$('who').innerHTML='';WHO.forEach(n=>{const b=el('button','chip',n);b.type='button';b.setAttribute('aria-pressed',S.who===n);b.onclick=()=>{S.who=S.who===n?'':n;save();who()};$('who').append(b)})}
 who();
 ['name','note'].forEach(k=>{$(k).value=S[k]||'';$(k).oninput=()=>{S[k]=$(k).value;save();if(k==='note')$('out').textContent=summary()}});
@@ -269,10 +252,10 @@ function summary(){const o=['PILOT: VOLBA SMĚRU (verze 1)','Vyplnil(a): '+(S.wh
   if(q==='koncept'){d.items.forEach(([k])=>{const r=S.r[k]||{},fl=S.flag[k]||[];const parts=CRIT.filter(([ck])=>r[ck]).map(([ck,cn])=>cn+' '+SC.find(x=>x[0]===r[ck])[2]);o.push('  '+name(k)+': '+([...parts,...fl].join(', ')||'bez hodnocení'))});o.push('');return}
   let any=false;V.forEach(([n])=>{const l=d.items.filter(i=>vv[i[0]]===n).map(i=>name(i[0]));if(l.length){any=true;o.push('  '+n+': '+l.join(', '))}});
   if(!any&&!S.fav[q])o.push('  bez odpovědi');o.push('')});
- o.push('LETENKA ČERNOBÍLE: '+(S.let||'bez odpovědi')+(S.where.length?' · kde: '+S.where.join(', '):''),'','Poznámka: '+(S.note||'bez poznámky'));return o.join('\n')}
+ const ml=MOM.filter(m=>S.mo[m[0]]==='like').map(m=>m[1]),mn=MOM.filter(m=>S.mo[m[0]]==='no').map(m=>m[1]);o.push('DROBNOSTI','  líbí: '+(ml.join(', ')||'nic'),'  nelíbí: '+(mn.join(', ')||'nic'),'','Poznámka: '+(S.note||'bez poznámky'));return o.join('\n')}
 const secs=[...document.querySelectorAll('section')],N=secs.length-1;
 function go(i){S.step=Math.max(0,Math.min(N,i));secs.forEach((s,j)=>s.classList.toggle('on',j===S.step));
- $('bar').style.width=(S.step/N*100)+'%';$('stepn').textContent=S.step&&S.step<N?S.step+' / 6':secs[S.step].dataset.t;
+ $('bar').style.width=(S.step/N*100)+'%';$('stepn').textContent=S.step&&S.step<N?S.step+' / 5':secs[S.step].dataset.t;
  $('prev').style.visibility=S.step?'visible':'hidden';$('next').style.display=S.step<N?'':'none';$('next').textContent=S.step===0?'Začít':S.step===N-1?'Ke shrnutí':'Další';
  if(S.step===N)$('out').textContent=summary();save();window.scrollTo(0,0)}
 $('prev').onclick=()=>go(S.step-1);$('next').onclick=()=>go(S.step+1);
